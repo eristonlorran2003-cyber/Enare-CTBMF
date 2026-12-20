@@ -83,6 +83,18 @@ button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px;margin:14px 0}.prow{display:flex;align-items:center;gap:4px;font-size:14px}.prow b{width:30px;text-align:right;flex:none}.prow button{min-height:30px;min-width:24px;padding:0 5px;font-size:13px;border-radius:6px}.prow button.on{background:var(--blue);color:#fff;border-color:var(--blue)}.prow.ok b{color:var(--ok)}.prow.ko b{color:var(--red)}.prow i{font-style:normal;font-size:12px;color:var(--soft);width:20px}.plinks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.plinks a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}.plinks a.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 10px 34px;border-bottom:1px solid var(--line)}.go{min-height:36px;padding:4px 12px;font-size:14px}
 
+.sim{border-top:1px solid var(--line);margin-top:8px}
+.srow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.srow>span:first-child{flex:1;min-width:0;display:flex;flex-direction:column}
+.srow .sc{display:flex;flex-direction:column;align-items:flex-end}
+.bars>div>span{gap:10px}
+.bars>div>span>span:last-child{white-space:nowrap}
+.srow small{display:block;color:var(--soft);font-size:12px}
+.srow .sc{text-align:right;font-weight:700;width:58px;flex:none}
+.srow .st{width:72px;flex:none;text-align:right;font-size:13px;color:var(--red);font-weight:600}
+.srow.ok .st{color:var(--ok)}
+.abar{position:relative}
+.abar em{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
 .late{color:var(--red);font-size:13px;font-weight:600;white-space:nowrap}
 .nx{margin:4px 0}.nx span{color:var(--soft);display:inline-block;min-width:12em}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
@@ -364,7 +376,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <div class="rs" id="r-bio"><h3>Imagem, biossegurança e ética</h3>
 <ul>
 <li><b>Unidades Hounsfield:</b> ar −1000, água 0, osso cortical acima de +1000. Pixel é 2D; voxel é o volume 3D. TCFC tem voxel isotrópico, dose menor e boa resolução para osso, mas não dá HU confiável e mostra mal tecido mole. FOV (campo de visão): quanto menor, menor a dose e maior a resolução.</li>
-<li><b>Spaulding:</b> artigo crítico (penetra tecido: fórceps, brocas cirúrgicas) → esterilização; semicrítico (toca mucosa: espelho, moldeira) → esterilização ou desinfecção de alto nível; não crítico (toca pele íntegra) → limpeza e desinfecção de nível baixo ou intermediário. O processamento de produtos segue a RDC 15/2012 da Anvisa.</li>
+<li><b>Spaulding:</b> artigo crítico (penetra tecido: fórceps, brocas cirúrgicas) → esterilização; semicrítico (toca mucosa: espelho, moldeira) → esterilização ou desinfecção de alto nível; não crítico (toca pele íntegra) → limpeza e desinfecção de nível baixo ou intermediário. Para serviços odontológicos, a norma cobrada é a RDC 1002/2025 da Anvisa (caiu em 3 questões da prova de 2026); a RDC 15/2012 trata do processamento de produtos para saúde em geral.</li>
 <li><b>NR-32:</b> proibido reencapar ou desconectar agulhas com as mãos; perfurocortantes em recipiente rígido no local de uso; vacinação gratuita contra hepatite B, tétano e difteria; proibido usar adornos e comer no posto de trabalho.</li>
 <li><b>Código de Ética Odontológica (Resolução CFO 118/2012):</b> penas de advertência confidencial, censura confidencial, censura pública, suspensão do exercício por até 30 dias e cassação (com referendo do CFO), podendo somar multa. O prontuário pertence ao paciente, fica sob guarda do profissional, e deve ser entregue em cópia quando solicitado.</li>
 </ul></div>
@@ -612,7 +624,7 @@ const F=[
 ["f135","ger","Hipossalivação no idoso","A causa principal são os medicamentos (anti-hipertensivos, antidepressivos). Aumenta cárie radicular e candidose."],
 ["f136","ger","Paciente com Alzheimer","Consultas curtas, de manhã, com o cuidador; prevenção intensiva enquanto ainda colabora."],
 ["f137","ger","Paciente com Parkinson","Atender cerca de 1 hora após a dose de levodopa; tremor dificulta a higiene; sialorreia ou xerostomia."],
-["f138","ger","Etapas do processamento de produtos","Limpeza, inspeção, preparo e acondicionamento, esterilização e armazenamento, com rastreabilidade (RDC 15/2012 da Anvisa)."],
+["f138","ger","Etapas do processamento de produtos","Limpeza, inspeção, preparo e acondicionamento, esterilização e armazenamento, com rastreabilidade. Norma dos serviços odontológicos: RDC 1002/2025 da Anvisa (cobrada em 2026)."],
 ["f139","ger","Retirada do EPI","Começa pelas luvas (mais contaminadas) e termina pela máscara, com higiene das mãos no fim."],
 ["f140","ger","Atestado pelo cirurgião-dentista","Pode atestar estado de saúde e afastamento no âmbito da odontologia (Lei 5.081/1966)."],
 ["f141","ger","Dieta e cárie","A frequência de consumo de açúcar pesa mais que a quantidade total."],
@@ -721,8 +733,8 @@ const weekOf=s=>Math.floor(diffD(s,START)/7)+1;
 
 /* Estado: local + nuvem */
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
-const S={ans:load("enare-q-v1"),box:load("enare-fc-v2"),aula:load("enare-aula-v1"),rev:load("enare-rev-v1"),task:load("enare-task-v1"),prova:load("enare-prova-v1"),erro:load("enare-erro-v1"),cf:load("enare-cf-v1")};
-const LK={ans:"enare-q-v1",box:"enare-fc-v2",aula:"enare-aula-v1",rev:"enare-rev-v1",task:"enare-task-v1",prova:"enare-prova-v1",erro:"enare-erro-v1",cf:"enare-cf-v1"};
+const S={ans:load("enare-q-v1"),box:load("enare-fc-v2"),aula:load("enare-aula-v1"),rev:load("enare-rev-v1"),task:load("enare-task-v1"),prova:load("enare-prova-v1"),erro:load("enare-erro-v1"),cf:load("enare-cf-v1"),log:load("enare-log-v1")};
+const LK={ans:"enare-q-v1",box:"enare-fc-v2",aula:"enare-aula-v1",rev:"enare-rev-v1",task:"enare-task-v1",prova:"enare-prova-v1",erro:"enare-erro-v1",cf:"enare-cf-v1",log:"enare-log-v1"};
 {const old=load("enare-fc-v1");for(const k in old)if(!(k in S.box))S.box[k]=[old[k],TODAY]}
 let db=null,uid=null;const timers={};
 function save(kind){
@@ -843,7 +855,7 @@ function qBars(){
 }
 $("qbox").addEventListener("click",e=>{
  const o=e.target.closest(".opt"), L=qList(), q=L[st.qi];
- if(o&&q&&!(q[0] in S.ans)){S.ans[q[0]]=+o.dataset.i;save("ans");if(S.ans[q[0]]!==q[3])errAdd("q|"+q[0],{a:S.ans[q[0]]});qDraw();return}
+ if(o&&q&&!(q[0] in S.ans)){S.ans[q[0]]=+o.dataset.i;save("ans");logQ(q[1],S.ans[q[0]]===q[3]);if(S.ans[q[0]]!==q[3])errAdd("q|"+q[0],{a:S.ans[q[0]]});qDraw();return}
  const co=e.target.closest("[data-cfopen]");if(co){st.cfq=co.dataset.cfopen;qDraw();return}
  const db=e.target.closest("[data-doubt]");if(db){errAdd("q|"+db.dataset.doubt,{a:S.ans[db.dataset.doubt],duv:true});qDraw();hDraw();return}
  if(cfClick(e,()=>{st.cfq=null;qDraw()}))return;
@@ -865,17 +877,18 @@ function tasksFor(day){
  if(w<1||w>36)return L;
  const aulasDay=AULAS.filter(a=>a.date===day);
  aulasDay.forEach(a=>L.push({kind:"aula",a}));
+ if(day>=TODAY){const cu=catchUp().map;AULAS.forEach(a=>{if(cu[a.id]===day)L.push({kind:"aula",a,rep:true})})}
  if(w===1&&dow>=1&&dow<=4)L.push({kind:"task",k:"diag",t:"Prova FGV 2026 (diagnóstico): questões "+((dow-1)*25+1)+" a "+dow*25+", sem consulta, marcando o tempo",go:["provas","2026"],gl:"Abrir a prova"});
  if(w===1&&dow===5)L.push({kind:"task",k:"diag5",t:"Corrigir o diagnóstico e anotar as áreas com menos de 50% de acerto",go:["provas","2026"],gl:"Corrigir na aba Provas"});
  if(w>=2&&w<=28&&dow===3)L.push({kind:"task",k:"q",t:"15 questões de "+(QA(w)==="all"?"todas as áreas":AREAS[QA(w)])+", com correção",go:["questoes",QA(w),"new"]});
- if(w>=2&&w<=28&&dow===5)L.push({kind:"task",k:"q",t:"15 questões mistas, com correção, e caderno de erros",go:["questoes","all","new"]});
+ if(w>=2&&w<=28&&dow===5){const wk=weakArea();L.push(wk?{kind:"task",k:"q",t:"Reforço: 10 questões de "+AREAS[wk.k]+" (sua área mais fraca, "+Math.round(wk.p*100)+"%) e 5 mistas, com correção",go:["questoes",wk.k,"all"]}:{kind:"task",k:"q",t:"15 questões mistas, com correção, e caderno de erros",go:["questoes","all","new"]})}
  if(w<=25&&dow===6)L.push({kind:"task",k:"qs",t:"10 questões de SUS",go:["questoes","sus","new"]});
  if(w===18&&dow>=2&&dow<=5)L.push({kind:"task",k:"sim",t:"Prova FGV 2025: questões "+((dow-2)*25+1)+" a "+(dow-1)*25,go:["provas","2025"],gl:"Abrir a prova"});
  if(w===27&&dow>=2&&dow<=5)L.push({kind:"task",k:"sim",t:"Prova FGV 2024: questões "+((dow-2)*25+1)+" a "+(dow-1)*25,go:["provas","2024"],gl:"Abrir a prova"});
  if(w===28&&dow>=1&&dow<=5)L.push({kind:"task",k:"err",t:"Caderno de erros e 15 questões de SUS",go:["questoes","sus","all"]});
- if(SIM[w]&&dow>=1&&dow<=4)L.push({kind:"task",k:"sim",t:"Simulado ("+SIM[w]+"): questões "+((dow-1)*25+1)+" a "+dow*25});
+ if(SIM[w]&&dow>=1&&dow<=4){const sy=(SIM[w].match(/20\d\d/)||[])[0];L.push(Object.assign({kind:"task",k:"sim",t:"Simulado ("+SIM[w]+"): questões "+((dow-1)*25+1)+" a "+dow*25},sy?{go:["provas",sy],gl:dow===1?"Abrir a prova e iniciar o cronômetro":"Abrir a prova"}:{}))}
  if(SIM[w]&&dow===5)L.push({kind:"task",k:"cor",t:"Corrigir o simulado e anotar os erros por área"});
- if(SIM[w]&&dow===6)L.push({kind:"task",k:"ref",t:"Reforço da área mais fraca do simulado: resumo e flashcards dela"});
+ if(SIM[w]&&dow===6){const wk=weakArea();L.push(wk?{kind:"task",k:"ref",t:"Reforço de "+AREAS[wk.k]+" (sua área mais fraca, "+Math.round(wk.p*100)+"%): flashcards e questões dela",go:["questoes",wk.k,"all"]}:{kind:"task",k:"ref",t:"Reforço da área mais fraca do simulado: resumo e flashcards dela"})}
  if(w===33&&dow===0)L.push({kind:"task",k:"full",t:"Prova inteira de uma vez, no tempo oficial"});
  if(w===35&&dow>=1&&dow<=6)L.push({kind:"task",k:"fin",t:"Resumos, flashcards e caderno de erros (sem conteúdo novo)"});
  if(w===36&&dow>=1&&dow<=5)L.push({kind:"task",k:"fin",t:"Tabelas de doses, profilaxias, classificações e leis do SUS"});
@@ -884,12 +897,12 @@ function tasksFor(day){
 }
 const chk=(id,on,label)=>'<label class="it"><input type="checkbox" id="'+id+'"'+(on?' checked':'')+'><span>'+label+'</span></label>';
 function hDraw(){
- const w=weekOf(TODAY), late=AULAS.filter(a=>a.date<TODAY&&!S.aula[a.id]), today=tasksFor(TODAY), rv=revDue(), due=dueList().length;
+ const w=weekOf(TODAY), cu0=catchUp().map, late=AULAS.filter(a=>a.date<TODAY&&!S.aula[a.id]&&cu0[a.id]!==TODAY), today=tasksFor(TODAY), rv=revDue(), due=dueList().length;
  let h='<p class="when">'+fmt(TODAY).replace(/^./,c=>c.toUpperCase())+' · '+(w<1?'o plano começa em 4 de janeiro (faltam '+diffD(START,TODAY)+' dias)':w>36?'plano concluído':'semana '+w+' de 36')+'</p>';
  h+='<h3>Hoje</h3>';
  if(!today.length)h+='<p class="muted">'+(w<1?'Sem tarefa do plano ainda. Se quiser adiantar, faça os flashcards do filtro "Aulas que já vi".':'Dia livre no plano.')+'</p>';
  today.forEach(t=>{
-  if(t.kind==="aula")h+=chk("a_"+t.a.id,!!S.aula[t.a.id],'<b>Aula:</b> '+esc(t.a.t));
+  if(t.kind==="aula")h+=chk("a_"+t.a.id,!!S.aula[t.a.id],(t.rep?'<b>Reposição:</b> ':'<b>Aula:</b> ')+esc(t.a.t)+(t.rep?' <span class="late">era de '+fmt(t.a.date)+'</span>':''));
   else{const id=TODAY+"|"+t.k;h+=chk("t_"+id,!!S.task[id],esc(t.t))+(t.go?'<div class="acts"><button class="go" data-go="'+t.go.join(",")+'">'+(t.gl||"Abrir questões")+'</button></div>':'')}
  });
  h+='<div class="it fc"><span><b>Flashcards:</b> '+due+' para hoje (15 min)</span><button class="go pri" data-go="flashcards">Fazer agora</button></div>';
@@ -899,13 +912,26 @@ function hDraw(){
   rv.forEach(r=>{h+=chk("r_"+r.a.id+"|"+r.k,false,'<b>'+r.k+(r.k===1?' dia':' dias')+':</b> '+esc(r.a.t)+(r.due<TODAY?' <span class="late">atrasada</span>':''))+'<div class="acts"><button class="go" data-go="resumo,'+r.a.r+'">Ler resumo</button><button class="go" data-go="fcarea,'+r.a.area+'">Flashcards da área</button></div>'});
  }
  if(late.length){
-  h+='<h3>Atrasadas</h3><p class="muted">Aulas de dias anteriores que ainda não foram marcadas. Faça na ordem; não precisa compensar tudo num dia.</p>';
-  late.slice(0,6).forEach(a=>{h+=chk("a_"+a.id,false,esc(a.t)+' <span class="late">'+fmt(a.date)+'</span>')});
+  const cu=catchUp();
+  h+='<h3>Atrasadas</h3><p class="muted">O plano remarcou cada aula atrasada para uma quarta, sexta ou sábado (uma por dia), na ordem. Se fizer antes, é só marcar aqui.'+(cu.left>0?' '+cu.left+' não couberam até a semana 35: nesses casos, faça duas num dia de folga.':'')+'</p>';
+  late.slice(0,6).forEach(a=>{h+=chk("a_"+a.id,false,esc(a.t)+' <span class="late">'+(cu.map[a.id]?(cu.map[a.id]===TODAY?'reposição hoje':'remarcada: '+fmt(cu.map[a.id])):'era de '+fmt(a.date))+'</span>')});
   if(late.length>6)h+='<p class="muted">E mais '+(late.length-6)+'.</p>';
  }
- const nx=[];for(let i=1;i<=6&&nx.length<3;i++){const d=addD(TODAY,i);tasksFor(d).forEach(t=>nx.push([d,t.kind==="aula"?t.a.t:t.t]))}
+ const nx=[];for(let i=1;i<=6&&nx.length<3;i++){const d=addD(TODAY,i);tasksFor(d).forEach(t=>nx.push([d,t.kind==="aula"?(t.rep?"Reposição: ":"")+t.a.t:t.t]))}
  if(nx.length)h+='<h3>Próximos dias</h3>'+nx.slice(0,4).map(([d,t])=>'<p class="nx"><span>'+fmt(d)+'</span> '+esc(t)+'</p>').join("");
+ h+=evoHTML();
  $("hbox").innerHTML=h;stats();
+}
+function evoHTML(){
+ const R=areaStats(),tot=Object.values(R).reduce((s,v)=>[s[0]+v[0],s[1]+v[1]],[0,0]);
+ let h='<h3>Minha evolução</h3>';
+ if(!tot[1])return h+'<p class="muted">Aparece quando você responder questões do banco ou corrigir uma prova oficial.</p>';
+ h+='<p class="muted">Acerto geral: <b>'+pct(tot[0],tot[1])+'%</b> em '+tot[1]+' questões (banco desta página e provas oficiais corrigidas). O traço marca 80%, perto da nota de corte de CTBMF; o mínimo do ENARE é 50%.</p><div class="bars">';
+ h+=Object.keys(AREAS).filter(k=>R[k]).map(k=>{const [r,t]=R[k],v=pct(r,t);return '<div><span><span>'+AREAS[k]+'</span><span>'+v+'% de '+t+'</span></span><div class="bar abar"><i'+(v<50?' class="r"':'')+' style="width:'+v+'%"></i><em style="left:80%"></em></div></div>'}).join("")+'</div>';
+ const W={};for(const key in S.log){const d=key.slice(0,10),dt=pd(d);dt.setDate(dt.getDate()-((dt.getDay()+6)%7));const wk=ymd(dt),o=S.log[key];W[wk]=W[wk]||[0,0];for(const a in o){W[wk][0]+=o[a][0];W[wk][1]+=o[a][1]}}
+ const ws=Object.keys(W).sort().slice(-8);
+ if(ws.length){const wk=weakArea();h+='<p class="muted" style="margin-top:14px"><b>Por semana</b> (contando a partir desta atualização)</p><div class="bars">'+ws.map(k=>{const [r,t]=W[k],v=pct(r,t),dt=pd(k);return '<div><span><span>Semana de '+dt.getDate()+'/'+(dt.getMonth()+1)+'</span><span>'+v+'% de '+t+'</span></span><div class="bar abar"><i'+(v<50?' class="r"':'')+' style="width:'+v+'%"></i><em style="left:80%"></em></div></div>'}).join("")+'</div>'+(wk?'<p class="muted">Área mais fraca agora: <b>'+AREAS[wk.k]+'</b> ('+Math.round(wk.p*100)+'%). As questões de sexta-feira passam a reforçar essa área.</p>':'')}
+ return h;
 }
 $("hbox").addEventListener("change",e=>{
  const id=e.target.id, on=e.target.checked;
@@ -928,7 +954,7 @@ $("hbox").addEventListener("click",e=>{
 
 function route(){
  const h=location.hash.slice(1); const v=["hoje","questoes","flashcards","resumos","provas","erros"].includes(h)?h:(h.startsWith("r-")?"resumos":st.view);
- st.view=v;
+ const chg=st.view!==v;st.view=v;if(chg&&v==="hoje"&&typeof hDraw==="function")try{hDraw()}catch(e){}
  document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id===v));
  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(h.startsWith("r-"))$(h)?.scrollIntoView();
@@ -995,6 +1021,48 @@ $("ebox").addEventListener("click",ev=>{
 let eT=null;$("ebox").addEventListener("input",ev=>{const t=ev.target.closest("[data-en]");if(!t)return;const e=S.erro[t.dataset.en];if(!e)return;e.n=t.value;clearTimeout(eT);eT=setTimeout(()=>save("erro"),600)});
 /* Provas oficiais FGV */
 const PV=[{"y": "2026", "t": "ENARE 2026/2027", "d": "13/09/2026", "k": "EAACBACDEDADDCBECAEABECBBBDEEDCBCDEDACDACEECDED*AEAABCECADDAADDBCBBEECAE*BCDADEBDBCCBCBBE*CC*CBDAEBB", "p": "https://enare2026.conhecimento.fgv.br/docs/32fa57ca8c68815886c6f53bda98b467.pdf?v=c4a61d2c", "g": "https://enare2026.conhecimento.fgv.br/docs/2362157cb66683f18d4a01d7cb30d878-definitivo.pdf?v=0fe19b86"}, {"y": "2025", "t": "ENARE 2025/2026", "d": "2025", "k": "DCACCDDDAEACBEBEBDDAABEEBEDEECDACCB*EEEACDD*BCACECB*BDBBEDCEBECE*BCAECADEBDEDACDBBBCCEDCABDBCDDADADB", "p": "https://storage.googleapis.com/website-enare-2025/assets/provas/res-multi/odontologia-cns015-tipo-1.pdf", "g": "https://storage.googleapis.com/website-enare-2025/assets/provas/gabaritos/enare2025-multiprofissional-gabaritos-definitivos.pdf"}, {"y": "2024", "t": "ENARE 2024/2025", "d": "20/10/2024", "k": "*CBAECEEDBCAEBBDCBDECDBDACEAECCEAEECCBDEEDBABECEEDBDDDADAEDEEAECBBAAEBBEDBBBDABADCBCBAEEEBEBBADEDCAE", "p": "https://mapa-vagas-enare-ebserh.conhecimento.fgv.br/provas-gabaritos/multiuni/Provas/ODONTOLOGIA%20(ODONTOT01).pdf", "g": "https://mapa-vagas-enare-ebserh.conhecimento.fgv.br/provas-gabaritos/multiuni/ENARE2024%20Gabarito%20Definitivo%20-%20Multi_Uniprofissional.pdf"}];
+
+/* Áreas das questões oficiais (u=SUS, c=cirurgia, e=estomato, s=sistêmico, h=hospitalar, g=geral) */
+const PA={"2024": "uuuuuuuuuuuuuuuuuuuuccesssgggghhheegggggceessssgggsggcccccccccsssgeehcccccccccscsgghhhhssssshggggecs", "2025": "uuuuuuuuuuuuuuuuuuuusscccccccccssccsccschgggggggggssshhhsssseeeeeeeeeeeeeeeeeeeehhhhhhhgggsghcsscsgs", "2026": "uuuuuuuuuuuuuuuuuuuucccccssssccccccchhccggggggggggghghgcggggeceeeeeeeeeeecceeheegsggsssssshgcgghssse"};
+const PAK={u:"sus",c:"cir",e:"est",s:"sis",h:"hosp",g:"ger"};
+function pAreas(p,a){const R={};const m=PA[p.y]||"";for(let i=0;i<100;i++){const ar=PAK[m[i]]||(i<20?"sus":"ger"),k=p.k[i],x=a[i+1];R[ar]=R[ar]||[0,0];R[ar][1]++;if(k==="*"||(x&&x===k))R[ar][0]++}return R}
+/* Registro diário de acertos (para a evolução por semana) */
+function logQ(area,ok){const k=TODAY+"|q";const o=S.log[k]=S.log[k]||{};const v=o[area]=o[area]||[0,0];v[1]++;if(ok)v[0]++;save("log")}
+function logP(p,a){S.log[TODAY+"|p|"+p.y]=pAreas(p,a);save("log")}
+function areaStats(){const R={};const add=(k,r,t)=>{R[k]=R[k]||[0,0];R[k][0]+=r;R[k][1]+=t};
+ Q.forEach(q=>{if(q[0] in S.ans)add(q[1],S.ans[q[0]]===q[3]?1:0,1)});
+ PV.forEach(p=>{const a=S.prova[p.y];if(a&&a.done){const x=pAreas(p,a);for(const k in x)add(k,x[k][0],x[k][1])}});
+ return R}
+function weakArea(){const R=areaStats();let best=null;for(const k in R){const [r,t]=R[k];if(t<10||k==="sus")continue;const p=r/t;if(!best||p<best.p)best={k,p,t}}return best&&best.p<0.8?best:null}
+const pct=(r,t)=>t?Math.round(100*r/t):0;
+/* Notas de corte CTBMF, ENARE 2025 (lista final após a 3ª oportunidade): [programa, cidade, vagas, menor nota aprovada na ampla, menor nota aprovada em qualquer cota] */
+const CUT=[["HC-UFMG", "Belo Horizonte/MG", 2, 84, 69], ["HUOL-UFRN", "Natal/RN", 2, 84, 80], ["Hosp. Mun. Arthur Ribeiro de Saboya", "São Paulo/SP", 2, 82, 68], ["HC-UFU", "Uberlândia/MG", 3, 82, 77], ["HUWC-UFC", "Fortaleza/CE", 2, 82, 72], ["Hosp. Geral Roberto Santos", "Salvador/BA", 2, 81, 72], ["Hosp. João XXIII", "Belo Horizonte/MG", 4, 81, 75], ["UFPR", "Curitiba/PR", 2, 81, 72], ["ESP-PB", "João Pessoa/PB", 2, 80, 76], ["Hosp. José Martiniano de Alencar (ESP-CE)", "Fortaleza/CE", 2, 80, 70], ["HULW-UFPB", "João Pessoa/PB", 2, 80, 75], ["HU-UFSC", "Florianópolis/SC", 1, 80, 80], ["UFRJ", "Rio de Janeiro/RJ", 2, 79, 69], ["Hosp. Mun. Cármino Caricchio", "São Paulo/SP", 2, 78, 70], ["Hosp. Mun. Fernando Mauro Pires da Rocha", "São Paulo/SP", 2, 78, 74], ["HU-UFPI", "Teresina/PI", 2, 78, 65], ["Hosp. Nossa Senhora da Conceição", "Porto Alegre/RS", 2, 78, 69], ["HU-UFMA", "São Luís/MA", 2, 78, 73], ["Hosp. Geral de Fortaleza", "Fortaleza/CE", 3, 78, 75], ["Hosp. Mun. Alípio Corrêa Netto", "São Paulo/SP", 2, 77, 69], ["HUMAP-UFMS", "Campo Grande/MS", 2, 77, 68], ["Hosp. Est. São Lucas (ICEPi)", "Vitória/ES", 3, 77, 70], ["SMS Rio de Janeiro", "Rio de Janeiro/RJ", 8, 77, 64], ["Hosp. Geral Clériston Andrade (UEFS)", "Feira de Santana/BA", 4, 77, 72], ["UFPel", "Pelotas/RS", 2, 76, 69], ["UFPA", "Belém/PA", 3, 76, 71]];
+function lastScore(){let best=null;PV.forEach(p=>{const a=S.prova[p.y];if(a&&a.done){const s=pScore(p,a);if(!best||a.done>best.d)best={y:p.y,d:a.done,t:s.t}}});return best}
+function simList(n){
+ if(!(n>=0&&n<=100))return '<p class="muted">Digite um número de acertos entre 0 e 100.</p>';
+ const L=CUT.slice().sort((a,b)=>b[3]-a[3]),ok=L.filter(c=>n>=c[3]),okq=L.filter(c=>n>=c[4]),vg=ok.reduce((s,c)=>s+c[2],0),min=Math.min(...L.map(c=>c[3]));
+ let h='<p><b>'+(n<50?'Com '+n+' acertos você seria eliminado: o mínimo do ENARE é 50.':ok.length?'Com '+n+' acertos, você passaria em '+ok.length+' de '+L.length+' programas de CTBMF na ampla concorrência.':'Com '+n+' acertos, ainda não passaria em nenhum programa de CTBMF na ampla. Faltam '+(min-n)+' acertos para o corte mais baixo ('+min+').')+'</b></p>';
+ if(n>=50&&!ok.length&&okq.length)h+='<p class="muted">Pelas cotas, essa nota já teria alcançado o último aprovado em '+okq.length+' programa'+(okq.length>1?'s':'')+'.</p>';
+ h+='<div class="sim">'+L.map(c=>{const pass=n>=c[3];return '<div class="srow'+(pass?' ok':'')+'"><span><b>'+esc(c[0])+'</b><small>'+esc(c[1])+' · '+c[2]+(c[2]>1?' vagas':' vaga')+'</small></span><span class="sc">'+c[3]+'<small>cota: '+c[4]+'</small></span><span class="st">'+(pass?'passaria':'faltam '+(c[3]-n))+'</span></div>'}).join("")+'</div>';
+ return h;
+}
+function simDraw(){
+ const ls=lastScore();if(st.simn===undefined||st.simn===null)st.simn=ls?ls.t:"";
+ let h='<h3>Onde eu passaria?</h3><p class="muted">Compara a sua nota com a <b>menor nota aprovada</b> em cada programa de CTBMF no ENARE 2025 (lista final, depois da 3ª oportunidade de escolha). Notas de 0 a 100 acertos.</p>';
+ h+='<label class="muted" for="simn">Acertos na prova (0 a 100)</label><div class="row" style="justify-content:flex-start;gap:8px;margin:4px 0 8px"><input id="simn" type="number" inputmode="numeric" min="0" max="100" value="'+esc(st.simn)+'" style="width:90px;font-size:18px;padding:8px;border:1px solid var(--line);border-radius:8px">'+(ls?'<button id="simlast">Usar prova '+ls.y+' ('+ls.t+')</button>':'')+'</div>';
+ h+='<div id="simlist">'+(st.simn===""?'<p class="muted">Corrija uma prova acima ou digite a nota de um simulado.</p>':simList(+st.simn))+'</div>';
+ h+='<p class="muted">Cuidado ao ler: (1) só existe um ano de notas de corte publicado neste formato, e elas mudam de um ano para outro; (2) onde você entra depende da ordem em que escolhe os programas, porque quem tem nota maior escolhe antes; (3) prova que você já viu dá nota mais alta que a real; (4) "cota" é a menor nota entre todas as cotas, não a da sua cota.</p>';
+ return h;
+}
+/* Reposição de aulas atrasadas: uma por dia nas quartas, sextas e sábados */
+function catchUp(){
+ const map={},open=[];AULAS.forEach(a=>{if(a.date>=TODAY)return;if(S.aula[a.id]===TODAY)map[a.id]=TODAY;else if(!S.aula[a.id])open.push(a)});
+ const end=addD(START,35*7);let i=0,d=Object.keys(map).length?addD(TODAY,1):TODAY;
+ while(d<=end&&i<open.length){const dow=pd(d).getDay();if(weekOf(d)>=1&&(dow===3||dow===5||dow===6))map[open[i++].id]=d;d=addD(d,1)}
+ return {map,left:open.length-i};
+}
+setInterval(()=>{const el=$("ptime");if(el&&el.dataset.t0){const m=Math.floor((Date.now()-+el.dataset.t0)/60000);el.textContent=tFmt(m)+(m>=300?" (passou das 5 horas)":" de 5h00")}},20000);
+const tFmt=m=>Math.floor(m/60)+"h"+String(m%60).padStart(2,"0");
 $("py").innerHTML=PV.map(p=>'<option value="'+p.y+'">'+p.t+'</option>').join("");
 if(!st.py)st.py="2026";$("py").value=st.py;
 $("py").onchange=e=>{st.py=e.target.value;st.pshow=false;pDraw()};
@@ -1005,24 +1073,30 @@ function pDraw(){
  let h='<span class="tag">'+esc(p.t)+' · Odontologia · Tipo 1</span><h2 style="margin:10px 0 4px">Prova oficial da FGV</h2>';
  h+='<div class="plinks"><a class="pri" href="'+p.p+'" target="_blank" rel="noopener">Abrir caderno (PDF oficial)</a><a href="'+p.g+'" target="_blank" rel="noopener">Gabarito oficial</a></div>';
  h+='<p class="muted">Marcadas: '+sc.n+' de 100.'+(show?' <b>Resultado: '+sc.t+' de 100</b> (Gerais '+sc.g+'/20 · Odontologia '+sc.e+'/80). Mínimo do ENARE: 50.':'')+'</p>';
+ if(!a.done){h+=a.t0?'<div class="it fc"><span><b>Simulado:</b> <span id="ptime" data-t0="'+a.t0+'">'+tFmt(Math.floor((Date.now()-a.t0)/60000))+' de 5h00</span></span><button id="pstop">Parar cronômetro</button></div>':'<div class="it fc"><span><b>Modo simulado:</b> 5 horas, como no dia da prova</span><button class="pri" id="pstart">Iniciar cronômetro</button></div>'}
+ if(show){const R=pAreas(p,a);h+='<h3>Nota por área</h3>'+(a.dur?'<p class="muted">Tempo usado: '+tFmt(a.dur)+' de 5h00.</p>':'')+'<div class="bars">'+Object.keys(AREAS).filter(k=>R[k]).map(k=>{const [r,t]=R[k],v=pct(r,t);return '<div><span><span>'+AREAS[k]+'</span><span>'+r+' de '+t+' ('+v+'%)</span></span><div class="bar abar"><i'+(v<50?' class="r"':'')+' style="width:'+v+'%"></i><em style="left:80%"></em></div></div>'}).join("")+'</div><p class="muted">O traço marca 80%, perto da nota de corte de CTBMF. Áreas abaixo de 50% ficam em vermelho e entram no reforço da sexta-feira no Hoje.</p>'}
  h+='<div class="pgrid">';
  for(let i=1;i<=100;i++){const m=a[i],k=p.k[i-1];const cls=show&&m?((k==="*"||m===k)?" ok":" ko"):"";
   h+='<div class="prow'+cls+'"><b>'+i+'</b>'+"ABCDE".split("").map(L=>'<button data-pq="'+i+'" data-pl="'+L+'" class="'+(m===L?"on":"")+'" aria-label="Questão '+i+' letra '+L+'">'+L+'</button>').join("")+(show?'<i title="gabarito">'+(k==="*"?"anul.":k)+'</i>':'')+'</div>'}
  h+='</div><div class="acts" style="padding-left:0;border:0">'+(show?'<button id="phide">Esconder gabarito</button>':'<button class="pri" id="pcor">Corrigir</button>')+'<button id="pclr">Apagar respostas desta prova</button></div>';
  $("pbox").innerHTML=h;
  let b='';PV.forEach(x=>{const ax=S.prova[x.y]||{};if(ax.done){const s=pScore(x,ax);b+='<div><span><b>'+x.y+'</b><b>'+s.t+' de 100</b></span><div class="bar"><i'+(s.t<50?' class="r"':'')+' style="width:'+s.t+'%"></i></div></div>'}});
- $("pbars").innerHTML=b?'<h3>Seus resultados</h3>'+b:'';
+ $("pbars").innerHTML=(b?'<h3>Seus resultados</h3>'+b:'')+simDraw();
 }
 $("pbox").addEventListener("click",e=>{
  const p=PV.find(x=>x.y===st.py)||PV[0];const a=S.prova[p.y]=S.prova[p.y]||{};
  const t=e.target.closest("button");if(!t)return;
  if(t.dataset.pq){const q=t.dataset.pq;a[q]=a[q]===t.dataset.pl?undefined:t.dataset.pl;if(!a[q])delete a[q];save("prova");pDraw();return}
- if(t.id==="pcor"){a.done=TODAY;for(let i=1;i<=100;i++){const m=a[i],k=p.k[i-1];if(m&&k!=="*"&&m!==k){const id="p|"+p.y+"|"+i;if(!S.erro[id]||S.erro[id].a!==m)errAdd(id,{a:m})}}save("prova");pDraw();$("pbox").scrollIntoView({block:"start"})}
+ if(t.id==="pcor"){a.done=TODAY;if(a.t0){a.dur=Math.round((Date.now()-a.t0)/60000);delete a.t0}logP(p,a);st.simn=null;for(let i=1;i<=100;i++){const m=a[i],k=p.k[i-1];if(m&&k!=="*"&&m!==k){const id="p|"+p.y+"|"+i;if(!S.erro[id]||S.erro[id].a!==m)errAdd(id,{a:m})}}save("prova");pDraw();$("pbox").scrollIntoView({block:"start"})}
  else if(t.id==="phide"){delete a.done;st.pshow=false;save("prova");pDraw()}
+ else if(t.id==="pstart"){a.t0=Date.now();save("prova");pDraw()}
+ else if(t.id==="pstop"){delete a.t0;save("prova");pDraw()}
  else if(t.id==="pclr"){S.prova[p.y]={};save("prova");pDraw()}
 });
+$("pbars").addEventListener("input",e=>{if(e.target.id!=="simn")return;st.simn=e.target.value;$("simlist").innerHTML=st.simn===""?'':simList(+st.simn)});
+$("pbars").addEventListener("click",e=>{if(e.target.id==="simlast"){const ls=lastScore();if(ls){st.simn=ls.t;pDraw()}}});
 /* Backup */
-function bkData(){return JSON.stringify({app:"enare-ctbmf",em:TODAY,ans:S.ans,box:S.box,aula:S.aula,rev:S.rev,task:S.task,prova:S.prova,erro:S.erro,cf:S.cf})}
+function bkData(){return JSON.stringify({app:"enare-ctbmf",em:TODAY,ans:S.ans,box:S.box,aula:S.aula,rev:S.rev,task:S.task,prova:S.prova,erro:S.erro,cf:S.cf,log:S.log})}
 function bkShow(mode){$("bkBox").hidden=false;$("bkGo").hidden=mode!=="in";$("bkPick").hidden=mode!=="in";$("bkLbl").textContent=mode==="in"?"Cole aqui o texto do backup ou escolha o arquivo:":"Seu backup (copie este texto e guarde, por exemplo nas Notas):";$("bkTxt").value=mode==="in"?"":bkData()}
 $("bkOut").onclick=()=>{bkShow("out");const t=bkData();
  const fn="backup-enare-"+TODAY+".json";
