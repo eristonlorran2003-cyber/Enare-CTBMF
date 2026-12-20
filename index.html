@@ -32,6 +32,7 @@ header p{margin:0;max-width:70ch;color:#dfe6fb}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:4px;padding:0 max(5vw,16px);overflow-x:auto}
 nav.tabs a{flex:none;padding:14px 16px;color:var(--soft);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;min-height:48px}
+@media(max-width:520px){nav.tabs .wrap{gap:0;padding:0 8px}nav.tabs a{padding:14px 9px;font-size:15px}}
 nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--red)}
 section.view{display:none}section.view.on{display:block}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 12px}
@@ -98,7 +99,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <a href="#questoes" data-v="questoes">Questões</a>
 <a href="#flashcards" data-v="flashcards">Flashcards</a>
 <a href="#resumos" data-v="resumos">Resumos</a>
-<a href="#provas" data-v="provas">Provas FGV</a>
+<a href="#provas" data-v="provas">Provas</a>
 </div></nav>
 
 <main>
