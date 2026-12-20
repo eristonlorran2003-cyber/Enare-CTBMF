@@ -78,6 +78,7 @@ button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
 .it{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);min-height:44px;cursor:pointer}
 .it input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
 .it.fc{justify-content:space-between;align-items:center;cursor:default}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px;margin:14px 0}.prow{display:flex;align-items:center;gap:4px;font-size:14px}.prow b{width:30px;text-align:right;flex:none}.prow button{min-height:30px;min-width:24px;padding:0 5px;font-size:13px;border-radius:6px}.prow button.on{background:var(--blue);color:#fff;border-color:var(--blue)}.prow.ok b{color:var(--ok)}.prow.ko b{color:var(--red)}.prow i{font-style:normal;font-size:12px;color:var(--soft);width:20px}.plinks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.plinks a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}.plinks a.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 10px 34px;border-bottom:1px solid var(--line)}.go{min-height:36px;padding:4px 12px;font-size:14px}
 
 .late{color:var(--red);font-size:13px;font-weight:600;white-space:nowrap}
@@ -97,6 +98,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <a href="#questoes" data-v="questoes">Questões</a>
 <a href="#flashcards" data-v="flashcards">Flashcards</a>
 <a href="#resumos" data-v="resumos">Resumos</a>
+<a href="#provas" data-v="provas">Provas FGV</a>
 </div></nav>
 
 <main>
@@ -128,6 +130,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <div class="board">
 <div class="card" id="fcbox"></div>
 <aside class="side"><h3>Caixas de revisão</h3><div class="bars" id="fbars"></div><p class="muted">Em "Para hoje" aparecem os cartões que vencem hoje e até 20 novos dos temas que você já estudou. Os 179 cartões já estão prontos e cobrem os temas que mais caíram de 2024 a 2026. Errou: o cartão volta para a caixa 1 e reaparece logo. Acertou: sobe uma caixa e demora mais a voltar. Da caixa 4 em diante conta como dominado.</p></aside>
+</div>
+</div></section>
+
+<section class="view band" id="provas"><div class="wrap">
+<div class="tools"><label for="py" class="muted">Prova</label><select id="py"></select></div>
+<div class="board">
+<div class="card" id="pbox"></div>
+<aside class="side"><h3>Como usar</h3><p>Abra o caderno oficial da FGV, resolva no papel ou na tela e marque aqui a letra de cada questão. A correção usa o gabarito definitivo oficial (caderno Tipo 1). Questão anulada conta ponto para todos.</p><p class="muted">Questões 1 a 20: Conhecimentos Gerais (SUS). 21 a 100: Odontologia. As provas são as oficiais da FGV; o texto das questões não é reproduzido aqui, só o link para o caderno.</p><div class="bars" id="pbars"></div></aside>
 </div>
 </div></section>
 
@@ -700,8 +710,8 @@ const weekOf=s=>Math.floor(diffD(s,START)/7)+1;
 
 /* Estado: local + nuvem */
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
-const S={ans:load("enare-q-v1"),box:load("enare-fc-v2"),aula:load("enare-aula-v1"),rev:load("enare-rev-v1"),task:load("enare-task-v1")};
-const LK={ans:"enare-q-v1",box:"enare-fc-v2",aula:"enare-aula-v1",rev:"enare-rev-v1",task:"enare-task-v1"};
+const S={ans:load("enare-q-v1"),box:load("enare-fc-v2"),aula:load("enare-aula-v1"),rev:load("enare-rev-v1"),task:load("enare-task-v1"),prova:load("enare-prova-v1")};
+const LK={ans:"enare-q-v1",box:"enare-fc-v2",aula:"enare-aula-v1",rev:"enare-rev-v1",task:"enare-task-v1",prova:"enare-prova-v1"};
 {const old=load("enare-fc-v1");for(const k in old)if(!(k in S.box))S.box[k]=[old[k],TODAY]}
 let db=null,uid=null;const timers={};
 function save(kind){
@@ -841,13 +851,13 @@ function tasksFor(day){
  if(w<1||w>36)return L;
  const aulasDay=AULAS.filter(a=>a.date===day);
  aulasDay.forEach(a=>L.push({kind:"aula",a}));
- if(w===1&&dow>=1&&dow<=4)L.push({kind:"task",k:"diag",t:"Prova FGV 2026 (diagnóstico): questões "+((dow-1)*25+1)+" a "+dow*25+", sem consulta, marcando o tempo"});
- if(w===1&&dow===5)L.push({kind:"task",k:"diag5",t:"Corrigir o diagnóstico e anotar as áreas com menos de 50% de acerto"});
+ if(w===1&&dow>=1&&dow<=4)L.push({kind:"task",k:"diag",t:"Prova FGV 2026 (diagnóstico): questões "+((dow-1)*25+1)+" a "+dow*25+", sem consulta, marcando o tempo",go:["provas","2026"],gl:"Abrir a prova"});
+ if(w===1&&dow===5)L.push({kind:"task",k:"diag5",t:"Corrigir o diagnóstico e anotar as áreas com menos de 50% de acerto",go:["provas","2026"],gl:"Corrigir na aba Provas"});
  if(w>=2&&w<=28&&dow===3)L.push({kind:"task",k:"q",t:"15 questões de "+(QA(w)==="all"?"todas as áreas":AREAS[QA(w)])+", com correção",go:["questoes",QA(w),"new"]});
  if(w>=2&&w<=28&&dow===5)L.push({kind:"task",k:"q",t:"15 questões mistas, com correção, e caderno de erros",go:["questoes","all","new"]});
  if(w<=25&&dow===6)L.push({kind:"task",k:"qs",t:"10 questões de SUS",go:["questoes","sus","new"]});
- if(w===18&&dow>=2&&dow<=5)L.push({kind:"task",k:"sim",t:"Prova FGV 2025: questões "+((dow-2)*25+1)+" a "+(dow-1)*25});
- if(w===27&&dow>=2&&dow<=5)L.push({kind:"task",k:"sim",t:"Prova FGV 2024: questões "+((dow-2)*25+1)+" a "+(dow-1)*25});
+ if(w===18&&dow>=2&&dow<=5)L.push({kind:"task",k:"sim",t:"Prova FGV 2025: questões "+((dow-2)*25+1)+" a "+(dow-1)*25,go:["provas","2025"],gl:"Abrir a prova"});
+ if(w===27&&dow>=2&&dow<=5)L.push({kind:"task",k:"sim",t:"Prova FGV 2024: questões "+((dow-2)*25+1)+" a "+(dow-1)*25,go:["provas","2024"],gl:"Abrir a prova"});
  if(w===28&&dow>=1&&dow<=5)L.push({kind:"task",k:"err",t:"Caderno de erros e 15 questões de SUS",go:["questoes","sus","all"]});
  if(SIM[w]&&dow>=1&&dow<=4)L.push({kind:"task",k:"sim",t:"Simulado ("+SIM[w]+"): questões "+((dow-1)*25+1)+" a "+dow*25});
  if(SIM[w]&&dow===5)L.push({kind:"task",k:"cor",t:"Corrigir o simulado e anotar os erros por área"});
@@ -866,7 +876,7 @@ function hDraw(){
  if(!today.length)h+='<p class="muted">'+(w<1?'Sem tarefa do plano ainda. Se quiser adiantar, faça os flashcards do filtro "Aulas que já vi".':'Dia livre no plano.')+'</p>';
  today.forEach(t=>{
   if(t.kind==="aula")h+=chk("a_"+t.a.id,!!S.aula[t.a.id],'<b>Aula:</b> '+esc(t.a.t));
-  else{const id=TODAY+"|"+t.k;h+=chk("t_"+id,!!S.task[id],esc(t.t))+(t.go?'<div class="acts"><button class="go" data-go="'+t.go.join(",")+'">Abrir questões</button></div>':'')}
+  else{const id=TODAY+"|"+t.k;h+=chk("t_"+id,!!S.task[id],esc(t.t))+(t.go?'<div class="acts"><button class="go" data-go="'+t.go.join(",")+'">'+(t.gl||"Abrir questões")+'</button></div>':'')}
  });
  h+='<div class="it fc"><span><b>Flashcards:</b> '+due+' para hoje (15 min)</span><button class="go pri" data-go="flashcards">Fazer agora</button></div>';
  if(rv.length){
@@ -895,20 +905,49 @@ $("hbox").addEventListener("click",e=>{
  if(p[0]==="flashcards"){st.fp="hoje";st.ft="all";$("fp").value="hoje";$("ft").value="all";st.fcur=null;location.hash="flashcards"}
  else if(p[0]==="fcarea"){st.fp="all";st.ft=p[1];$("fp").value="all";$("ft").value=p[1];st.fcur=null;location.hash="flashcards"}
  else if(p[0]==="resumo"){location.hash=p[1]}
+ else if(p[0]==="provas"){st.py=p[1];$("py").value=p[1];location.hash="provas"}
  else if(p[0]==="questoes"){st.qt=p[1];st.qf=p[2];st.qi=0;$("qt").value=p[1];$("qf").value=p[2];location.hash="questoes"}
  drawAll();
 });
 
 function route(){
- const h=location.hash.slice(1); const v=["hoje","questoes","flashcards","resumos"].includes(h)?h:(h.startsWith("r-")?"resumos":st.view);
+ const h=location.hash.slice(1); const v=["hoje","questoes","flashcards","resumos","provas"].includes(h)?h:(h.startsWith("r-")?"resumos":st.view);
  st.view=v;
  document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id===v));
  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(h.startsWith("r-"))$(h)?.scrollIntoView();
 }
-function drawAll(){hDraw();qDraw();fDraw()}
+function drawAll(){hDraw();qDraw();fDraw();pDraw()}
+/* Provas oficiais FGV */
+const PV=[{"y": "2026", "t": "ENARE 2026/2027", "d": "13/09/2026", "k": "EAACBACDEDADDCBECAEABECBBBDEEDCBCDEDACDACEECDED*AEAABCECADDAADDBCBBEECAE*BCDADEBDBCCBCBBE*CC*CBDAEBB", "p": "https://enare2026.conhecimento.fgv.br/docs/32fa57ca8c68815886c6f53bda98b467.pdf?v=c4a61d2c", "g": "https://enare2026.conhecimento.fgv.br/docs/2362157cb66683f18d4a01d7cb30d878-definitivo.pdf?v=0fe19b86"}, {"y": "2025", "t": "ENARE 2025/2026", "d": "2025", "k": "DCACCDDDAEACBEBEBDDAABEEBEDEECDACCB*EEEACDD*BCACECB*BDBBEDCEBECE*BCAECADEBDEDACDBBBCCEDCABDBCDDADADB", "p": "https://storage.googleapis.com/website-enare-2025/assets/provas/res-multi/odontologia-cns015-tipo-1.pdf", "g": "https://storage.googleapis.com/website-enare-2025/assets/provas/gabaritos/enare2025-multiprofissional-gabaritos-definitivos.pdf"}, {"y": "2024", "t": "ENARE 2024/2025", "d": "20/10/2024", "k": "*CBAECEEDBCAEBBDCBDECDBDACEAECCEAEECCBDEEDBABECEEDBDDDADAEDEEAECBBAAEBBEDBBBDABADCBCBAEEEBEBBADEDCAE", "p": "https://mapa-vagas-enare-ebserh.conhecimento.fgv.br/provas-gabaritos/multiuni/Provas/ODONTOLOGIA%20(ODONTOT01).pdf", "g": "https://mapa-vagas-enare-ebserh.conhecimento.fgv.br/provas-gabaritos/multiuni/ENARE2024%20Gabarito%20Definitivo%20-%20Multi_Uniprofissional.pdf"}];
+$("py").innerHTML=PV.map(p=>'<option value="'+p.y+'">'+p.t+'</option>').join("");
+if(!st.py)st.py="2026";$("py").value=st.py;
+$("py").onchange=e=>{st.py=e.target.value;st.pshow=false;pDraw()};
+function pScore(p,a){let g=0,e=0,n=0;for(let i=0;i<100;i++){const k=p.k[i],m=a[i+1];if(m)n++;const ok=k==="*"||(m&&m===k);if(ok){if(i<20)g++;else e++}}return{g,e,t:g+e,n}}
+function pDraw(){
+ const p=PV.find(x=>x.y===st.py)||PV[0];const a=S.prova[p.y]||{};const show=!!(st.pshow||a.done);
+ const sc=pScore(p,a);
+ let h='<span class="tag">'+esc(p.t)+' · Odontologia · Tipo 1</span><h2 style="margin:10px 0 4px">Prova oficial da FGV</h2>';
+ h+='<div class="plinks"><a class="pri" href="'+p.p+'" target="_blank" rel="noopener">Abrir caderno (PDF oficial)</a><a href="'+p.g+'" target="_blank" rel="noopener">Gabarito oficial</a></div>';
+ h+='<p class="muted">Marcadas: '+sc.n+' de 100.'+(show?' <b>Resultado: '+sc.t+' de 100</b> (Gerais '+sc.g+'/20 · Odontologia '+sc.e+'/80). Mínimo do ENARE: 50.':'')+'</p>';
+ h+='<div class="pgrid">';
+ for(let i=1;i<=100;i++){const m=a[i],k=p.k[i-1];const cls=show&&m?((k==="*"||m===k)?" ok":" ko"):"";
+  h+='<div class="prow'+cls+'"><b>'+i+'</b>'+"ABCDE".split("").map(L=>'<button data-pq="'+i+'" data-pl="'+L+'" class="'+(m===L?"on":"")+'" aria-label="Questão '+i+' letra '+L+'">'+L+'</button>').join("")+(show?'<i title="gabarito">'+(k==="*"?"anul.":k)+'</i>':'')+'</div>'}
+ h+='</div><div class="acts" style="padding-left:0;border:0">'+(show?'<button id="phide">Esconder gabarito</button>':'<button class="pri" id="pcor">Corrigir</button>')+'<button id="pclr">Apagar respostas desta prova</button></div>';
+ $("pbox").innerHTML=h;
+ let b='';PV.forEach(x=>{const ax=S.prova[x.y]||{};if(ax.done){const s=pScore(x,ax);b+='<div><span><b>'+x.y+'</b><b>'+s.t+' de 100</b></span><div class="bar"><i'+(s.t<50?' class="r"':'')+' style="width:'+s.t+'%"></i></div></div>'}});
+ $("pbars").innerHTML=b?'<h3>Seus resultados</h3>'+b:'';
+}
+$("pbox").addEventListener("click",e=>{
+ const p=PV.find(x=>x.y===st.py)||PV[0];const a=S.prova[p.y]=S.prova[p.y]||{};
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.pq){const q=t.dataset.pq;a[q]=a[q]===t.dataset.pl?undefined:t.dataset.pl;if(!a[q])delete a[q];save("prova");pDraw();return}
+ if(t.id==="pcor"){a.done=TODAY;save("prova");pDraw();$("pbox").scrollIntoView({block:"start"})}
+ else if(t.id==="phide"){delete a.done;st.pshow=false;save("prova");pDraw()}
+ else if(t.id==="pclr"){S.prova[p.y]={};save("prova");pDraw()}
+});
 /* Backup */
-function bkData(){return JSON.stringify({app:"enare-ctbmf",em:TODAY,ans:S.ans,box:S.box,aula:S.aula,rev:S.rev,task:S.task})}
+function bkData(){return JSON.stringify({app:"enare-ctbmf",em:TODAY,ans:S.ans,box:S.box,aula:S.aula,rev:S.rev,task:S.task,prova:S.prova})}
 function bkShow(mode){$("bkBox").hidden=false;$("bkGo").hidden=mode!=="in";$("bkPick").hidden=mode!=="in";$("bkLbl").textContent=mode==="in"?"Cole aqui o texto do backup ou escolha o arquivo:":"Seu backup (copie este texto e guarde, por exemplo nas Notas):";$("bkTxt").value=mode==="in"?"":bkData()}
 $("bkOut").onclick=()=>{bkShow("out");const t=bkData();
  const fn="backup-enare-"+TODAY+".json";
