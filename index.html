@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ENARE">
+<meta name="theme-color" content="#1e3a9f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Estudo ENARE CTBMF</title>
+<meta name="claude:search" content="Página de estudo para a prova de Odontologia do ENARE com foco em Cirurgia e Traumatologia Bucomaxilofacial. Mostra a tarefa do dia de um plano semanal, agenda revisões de 1, 7 e 30 dias, e tem resumos de alto rendimento com tabelas, flashcards com repetição espaçada e um banco de questões comentadas no estilo FGV, com placar por área. Funciona como um caderno de revisão, um app de flashcards e um simulado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#111827,#e8edf5);--soft:light-dark(#5b6472,#9aa6b8);--line:light-dark(#e3e7ee,#243049);--blue:light-dark(#1f3fa8,#1f3fa8);--pale:light-dark(#eef2fc,#141e33);--red:light-dark(#d63a3a,#ff6b6b);--ok:light-dark(#0f7a4a,#4cd393);--card:light-dark(#ffffff,#111a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--blue);color:#fff}
+header h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:800}
+header p{margin:0;max-width:70ch;color:#dfe6fb}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:30px;line-height:1}
+.stats span{font-size:14px;color:#cfd8f6}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;padding:0 max(5vw,16px);overflow-x:auto}
+nav.tabs a{flex:none;padding:14px 16px;color:var(--soft);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;min-height:48px}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+section.view{display:none}section.view.on{display:block}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 12px}
+h3{font-size:20px;margin:28px 0 8px}
+p,li{max-width:75ch}
+table{border-collapse:collapse;width:100%;margin:10px 0 18px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--pale);font-weight:600}
+.scroll{overflow-x:auto}
+.links{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 0 18px}
+.links a{flex:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px}
+.rs{border-top:1px solid var(--line);padding-top:6px;margin-top:22px}
+.tip{background:var(--pale);border-radius:10px;padding:12px 14px;margin:12px 0}
+.tip b{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 18px}
+select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button{cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;align-items:start}
+@media(max-width:820px){.board{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);min-height:300px;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px rgba(20,40,100,.35)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--blue);background:var(--pale);padding:3px 10px;border-radius:999px;align-self:flex-start}
+:root[data-theme=dark] .tag{color:#aabdff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#aabdff}}
+.front{font-size:clamp(20px,2.6vw,26px);line-height:1.3;font-weight:600;margin:16px 0}
+.back{border-top:1px dashed var(--line);padding-top:14px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:18px}
+.side h3{margin-top:0}
+.bars div{margin:8px 0}
+.bars span{display:flex;justify-content:space-between;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+.bar i.r{background:var(--red)}
+.opt{display:flex;gap:10px;text-align:left;width:100%;font-weight:400;margin:6px 0;padding:12px 14px;align-items:flex-start}
+.opt b{flex:none}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.com{margin-top:14px;padding:14px;border-radius:10px;background:var(--pale)}
+.stem{font-size:18px;margin:14px 0 8px}
+.muted{color:var(--soft);font-size:14px}
+.when{margin:0 0 4px;color:var(--soft);font-weight:600}
+#hbox h3{margin:22px 0 6px}#hbox h3:first-of-type{margin-top:8px}
+.it{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);min-height:44px;cursor:pointer}
+.it input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.it.fc{justify-content:space-between;align-items:center;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 10px 34px;border-bottom:1px solid var(--line)}.go{min-height:36px;padding:4px 12px;font-size:14px}
+
+.late{color:var(--red);font-size:13px;font-weight:600;white-space:nowrap}
+.nx{margin:4px 0}.nx span{color:var(--soft);display:inline-block;min-width:12em}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Estudo ENARE CTBMF</h1>
+<p>O que fazer hoje, revisões de 1, 7 e 30 dias, flashcards, questões comentadas e resumos dos temas que mais caíram nas provas FGV de 2024 a 2026, ligados ao plano semanal e às aulas do Revisa Hub.</p>
+<div class="stats" id="stats"></div>
+</div></header>
+<nav class="tabs" aria-label="Seções"><div class="wrap">
+<a href="#hoje" data-v="hoje">Hoje</a>
+<a href="#questoes" data-v="questoes">Questões</a>
+<a href="#flashcards" data-v="flashcards">Flashcards</a>
+<a href="#resumos" data-v="resumos">Resumos</a>
+</div></nav>
+
+<main>
+<section class="view band" id="hoje"><div class="wrap">
+<div class="board">
+<div class="card" id="hbox"></div>
+<aside class="side"><h3>Como funciona</h3><p>Marque cada aula quando assistir. A página agenda sozinha as revisões de 1, 7 e 30 dias e libera os flashcards dos temas que você já viu.</p><p>Os cartões que você acerta voltam cada vez mais tarde (1, 3, 7, 14, 30 e 60 dias); os que você erra voltam no mesmo dia.</p><p class="muted" id="sync" role="status">Carregando seu progresso…</p><div id="bk"><h3>Backup do progresso</h3><p class="muted">Guarde uma cópia do que você já fez. Serve para levar o progresso para a versão no celular ou para outro aparelho.</p><div class="acts"><button type="button" id="bkOut">Salvar backup</button><button type="button" id="bkIn">Restaurar backup</button></div><div id="bkBox" hidden><label for="bkTxt" class="muted" id="bkLbl"></label><textarea id="bkTxt" rows="5" style="width:100%;box-sizing:border-box;font:13px/1.4 monospace;border:1px solid var(--line);border-radius:10px;padding:8px;margin:8px 0"></textarea><div class="acts"><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden><button type="button" id="bkPick">Escolher arquivo</button><button type="button" id="bkGo">Restaurar agora</button></div></div><p class="muted" id="bkMsg" role="status"></p></div></aside>
+</div>
+</div></section>
+<section class="view band" id="questoes"><div class="wrap">
+<div class="tools">
+<label for="qt" class="muted">Área</label><select id="qt"></select>
+<select id="qf"><option value="all">Todas</option><option value="new">Não respondidas</option><option value="wrong">Só as que errei</option><option value="vi">Aulas que já vi</option></select>
+<button id="qreset">Zerar respostas</button>
+</div>
+<div class="board">
+<div class="card" id="qbox"></div>
+<aside class="side"><h3>Seu acerto por área</h3><div class="bars" id="qbars"></div><p class="muted">Questões autorais no formato FGV (5 alternativas), baseadas nos temas cobrados em 2024–2026. Suas respostas ficam salvas neste navegador.</p></aside>
+</div>
+</div></section>
+
+<section class="view band" id="flashcards"><div class="wrap">
+<div class="tools">
+<label for="ft" class="muted">Área</label><select id="ft"></select>
+<select id="fp"><option value="hoje">Para hoje</option><option value="all">Todos os cartões</option><option value="1">Só o que caiu nas 3 provas</option><option value="2">Caiu em 2 das 3 provas</option><option value="vi">Aulas que já vi (revisão)</option></select>
+<button id="freset">Recomeçar caixas</button>
+<button id="fcopy">Copiar para o Anki</button><span class="muted" id="fmsg" role="status"></span>
+</div>
+<div class="board">
+<div class="card" id="fcbox"></div>
+<aside class="side"><h3>Caixas de revisão</h3><div class="bars" id="fbars"></div><p class="muted">Em "Para hoje" aparecem os cartões que vencem hoje e até 20 novos dos temas que você já estudou. Os 179 cartões já estão prontos e cobrem os temas que mais caíram de 2024 a 2026. Errou: o cartão volta para a caixa 1 e reaparece logo. Acertou: sobe uma caixa e demora mais a voltar. Da caixa 4 em diante conta como dominado.</p></aside>
+</div>
+</div></section>
+
+<section class="view band" id="resumos"><div class="wrap">
+<h2>Resumos de alto rendimento</h2>
+<p>O essencial de cada tema da Prioridade 1 e 2 do guia, em tabelas para revisar na véspera. Onde a banca cita um livro, a regra segue esse livro.</p>
+<div class="links scroll">
+<a href="#r-vi">Já vi: revisão</a><a href="#r-anest">Anestesia</a><a href="#r-emerg">Emergências</a><a href="#r-sist">Paciente sistêmico</a><a href="#r-farma">Farmacologia</a><a href="#r-trauma">Trauma facial</a><a href="#r-inf">Infecções</a><a href="#r-exo">Exodontia</a><a href="#r-anat">Anatomia e ATM</a><a href="#r-pato">Cistos e tumores</a><a href="#r-estoma">Estomatologia</a><a href="#r-hosp">Hospitalar</a><a href="#r-iadt">IADT 2020</a><a href="#r-perio">Periodontia</a><a href="#r-bio">Imagem, biossegurança, ética</a><a href="#r-sus">SUS</a>
+</div>
+
+<div class="rs" id="r-vi"><h3>Revisão das aulas que você já viu</h3>
+<p>Anatomia (Módulo 1), as 5 primeiras aulas de anestésicos (Módulo 2) e Determinantes Sociais e Princípios do SUS. Leia esta parte, depois use o filtro "Aulas que já vi" nos flashcards e nas questões. Os acessos cirúrgicos ficaram de fora porque não caíram de 2024 a 2026.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Técnica</th><th>O que anestesia</th><th>Ponto de prova</th></tr></thead><tbody>
+<tr><td>Alveolar superior posterior</td><td>Molares superiores</td><td>Raiz MV do 1º molar pode falhar; hematoma (plexo pterigoideo)</td></tr>
+<tr><td>Alveolar superior médio</td><td>Pré-molares e raiz MV do 1º molar</td><td>Nervo presente em ~28% das pessoas</td></tr>
+<tr><td>Infraorbital</td><td>Incisivos, canino, pré-molares superiores, pálpebra inferior, nariz, lábio superior</td><td>Forame infraorbital</td></tr>
+<tr><td>Nasopalatino</td><td>Palato de canino a canino</td><td>A mais dolorosa</td></tr>
+<tr><td>Palatino maior</td><td>Palato posterior até o canino do lado</td><td>Forame na altura do 2º molar</td></tr>
+<tr><td>Alveolar inferior (Halsted)</td><td>Dentes inferiores até a linha média, lábio, mucosa vestibular anterior; com o lingual, 2/3 da língua</td><td>Falha: agulha baixa. Paralisia facial: agulha posterior, na parótida</td></tr>
+<tr><td>Bucal</td><td>Mucosa vestibular dos molares inferiores</td><td>Complementa o alveolar inferior</td></tr>
+<tr><td>Gow-Gates</td><td>Quase todo o V3, inclusive bucal e auriculotemporal</td><td>Boca aberta, alvo no colo do côndilo</td></tr>
+<tr><td>Vazirani-Akinosi</td><td>Alveolar inferior, lingual, milo-hióideo</td><td>Boca fechada: indicada no trismo</td></tr>
+<tr><td>Mentoniano / incisivo</td><td>Lábio e mucosa / polpa de pré-molares a incisivos</td><td>Forame entre os pré-molares</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Farmacologia dos anestésicos:</b> ésteres são hidrolisados no plasma e liberam PABA (alergia); amidas vão ao fígado. pKa perto do pH do tecido = início rápido; lipossolubilidade = potência; ligação a proteínas = duração. Bloqueio de cerca de 3 nodos de Ranvier. Ordem de perda: dor, temperatura, tato, propriocepção, tônus.</li>
+<li><b>Irrigação:</b> carótida externa dá tireoidea superior, faríngea ascendente, lingual, facial, occipital, auricular posterior, temporal superficial e maxilar. A maxilar dá alveolar inferior, meníngea média, alveolar superior posterior, infraorbital, palatina descendente e esfenopalatina (epistaxe posterior).</li>
+<li><b>Drenagem:</b> retromandibular = temporal superficial + maxilar; facial vai à jugular interna; plexo pterigoideo e oftálmicas falam com o seio cavernoso. Linfa: mento e lábio inferior central → submentonianos; resto da boca → submandibulares.</li>
+<li><b>Inervação:</b> V2 dá alveolares superiores, infraorbital, palatino maior e nasopalatino; V3 dá alveolar inferior, lingual, bucal, auriculotemporal, massetérico e milo-hióideo (milo-hióideo e ventre anterior do digástrico). Língua: motor pelo XII (palatoglosso pelo X); 1/3 posterior pelo IX.</li>
+<li><b>SUS já visto:</b> modelo de Dahlgren e Whitehead (de dentro para fora: fatores individuais, estilo de vida, redes sociais, condições de vida e trabalho, macrodeterminantes). Constituição, art. 196: direito de todos e dever do Estado; art. 198: descentralização, atendimento integral, participação; art. 199: privado complementar.</li>
+</ul></div>
+
+<div class="rs" id="r-anest"><h3>Anestésicos locais (Malamed)</h3>
+<p>A banca usa Malamed. Livros brasileiros (Andrade) trazem doses menores para lidocaína, mepivacaína e prilocaína; na prova da FGV, fique com Malamed, mas saiba as duas.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Sal</th><th>Malamed (mg/kg; máx.)</th><th>Andrade (mg/kg; máx.)</th><th>mg por tubete de 1,8 ml</th><th>Detalhe cobrado</th></tr></thead><tbody>
+<tr><td>Lidocaína 2%</td><td>7,0; 500 mg</td><td>4,4; 300 mg</td><td>36 mg</td><td>Padrão-ouro; escolha na gestante</td></tr>
+<tr><td>Mepivacaína 3% / 2%</td><td>6,6; 400 mg</td><td>4,4; 300 mg</td><td>54 mg / 36 mg</td><td>Vasodilatação discreta: 3% sem vasoconstritor</td></tr>
+<tr><td>Prilocaína 3%</td><td>8,0; 600 mg</td><td>6,0; 400 mg</td><td>54 mg</td><td>Metemoglobinemia (o-toluidina); vem com felipressina</td></tr>
+<tr><td>Articaína 4%</td><td>7,0; 500 mg</td><td>7,0; 500 mg</td><td>72 mg</td><td>Anel tiofeno e grupo éster: metabolizada no plasma, meia-vida curta (~20 min)</td></tr>
+<tr><td>Bupivacaína 0,5%</td><td>1,3; 90 mg</td><td>1,3; 90 mg</td><td>9 mg</td><td>Longa duração; pós-operatório de cirurgias longas</td></tr>
+</tbody></table></div>
+<div class="tip"><b>Conta rápida:</b> dose máxima (mg) ÷ mg por tubete, arredondando para baixo. Ex.: 60 kg com articaína 4% → 420 mg ÷ 72 = 5,8 → 5 tubetes.</div>
+<ul>
+<li><b>Mecanismo:</b> bloqueiam canais de sódio voltagem-dependentes pelo lado interno da membrana; a forma não ionizada (base) atravessa a membrana. Em tecido inflamado (pH baixo) há menos base livre e a anestesia falha.</li>
+<li><b>Epinefrina:</b> máximo de 0,2 mg no paciente saudável e 0,04 mg no cardiopata (cerca de 2 tubetes a 1:100.000, que tem 0,018 mg por tubete).</li>
+<li><b>Toxicidade:</b> primeiro excitação do SNC (tremores, convulsão), depois depressão; no coração, bradicardia e queda de pressão.</li>
+<li><b>Metemoglobinemia:</b> prilocaína, articaína em menor grau e benzocaína tópica. Cianose sem melhora com oxigênio. Tratamento: azul de metileno 1%, 1 a 2 mg/kg IV.</li>
+<li><b>Gestante:</b> lidocaína 2% com epinefrina 1:100.000. Evitar prilocaína (metemoglobinemia fetal) e felipressina (efeito ocitócico teórico).</li>
+<li><b>Intraligamentar:</b> injeção sob pressão no ligamento periodontal, pequeno volume (0,2 ml por raiz); útil em hemofílicos e quando o bloqueio falha.</li>
+</ul></div>
+
+<div class="rs" id="r-emerg"><h3>Emergências médicas no consultório</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Quadro</th><th>Sinais</th><th>Conduta</th></tr></thead><tbody>
+<tr><td>Síncope vasovagal (a mais comum)</td><td>Palidez, sudorese, náusea, perda breve da consciência</td><td>Parar o procedimento, posição supina com pernas elevadas, afrouxar roupas, O₂; amônia aromática opcional</td></tr>
+<tr><td>Anafilaxia</td><td>Urticária, broncoespasmo, edema de glote, hipotensão</td><td>Adrenalina 1 mg/ml IM no vasto lateral: 0,3–0,5 mg no adulto (0,01 mg/kg na criança), repetir a cada 5–15 min; O₂; chamar o SAMU (192)</td></tr>
+<tr><td>Angioedema</td><td>Edema de lábios, língua, glote</td><td>Se compromete via aérea: adrenalina IM; anti-histamínico; observar</td></tr>
+<tr><td>Hipoglicemia</td><td>Fome, tremor, sudorese, confusão</td><td>Consciente: 15–20 g de açúcar por via oral. Inconsciente: glicose 50% IV ou glucagon 1 mg IM; nada pela boca</td></tr>
+<tr><td>Angina / infarto</td><td>Dor retroesternal em aperto</td><td>Nitroglicerina sublingual (angina); suspeita de infarto: AAS 160–325 mg mastigado, O₂, SAMU</td></tr>
+<tr><td>Crise asmática</td><td>Sibilos, dispneia</td><td>Sentar, broncodilatador β2 inalatório (salbutamol)</td></tr>
+<tr><td>Hiperventilação</td><td>Ansiedade, parestesia perioral, espasmo carpopedal</td><td>Acalmar, respirar devagar; não dar O₂</td></tr>
+<tr><td>Convulsão</td><td>Movimentos tônico-clônicos</td><td>Proteger, não colocar nada na boca; se prolongada (&gt;5 min): benzodiazepínico (midazolam)</td></tr>
+</tbody></table></div></div>
+
+<div class="rs" id="r-sist"><h3>Paciente sistêmico</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Classe ASA</th><th>Definição</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td>I</td><td>Saudável</td><td>Não fumante, sem doença</td></tr>
+<tr><td>II</td><td>Doença sistêmica leve, sem limitação</td><td>HAS ou DM controlados, fumante, gestante, obeso IMC 30–40</td></tr>
+<tr><td>III</td><td>Doença sistêmica grave, com limitação funcional</td><td>DM ou HAS mal controlados, DPOC, IMC ≥ 40, IAM há mais de 3 meses</td></tr>
+<tr><td>IV</td><td>Doença grave com ameaça constante à vida</td><td>IAM ou AVC há menos de 3 meses, angina instável</td></tr>
+<tr><td>V</td><td>Moribundo, sem expectativa de sobreviver sem cirurgia</td><td>Aneurisma roto</td></tr>
+<tr><td>VI</td><td>Morte encefálica, doador de órgãos</td><td>—</td></tr>
+</tbody></table></div>
+<p><b>Hipertensão (ESC 2024):</b> PA não elevada &lt; 120/70; PA elevada 120–139 / 70–89; hipertensão ≥ 140/90. Adiar procedimento eletivo com PA ≥ 180/110.</p>
+<p><b>Betabloqueador não seletivo (propranolol) + epinefrina:</b> a epinefrina age só em α, a pressão sobe e vem bradicardia reflexa. Limitar a 0,04 mg de epinefrina.</p>
+<p><b>Endocardite infecciosa (ESC 2023, AHA 2021):</b> profilaxia só em alto risco: prótese valvar (inclusive transcateter) ou material de reparo valvar, endocardite prévia, cardiopatia congênita cianótica não tratada ou corrigida com material protético (6 meses, ou sempre se houver shunt residual) e dispositivo de assistência ventricular. Procedimentos: manipulação gengival, da região periapical ou perfuração da mucosa.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Situação</th><th>Adulto, 30–60 min antes</th><th>Criança</th></tr></thead><tbody>
+<tr><td>Padrão</td><td>Amoxicilina 2 g VO</td><td>50 mg/kg</td></tr>
+<tr><td>Alergia à penicilina</td><td>Azitromicina ou claritromicina 500 mg; ou doxiciclina 100 mg; ou cefalexina 2 g (sem história de anafilaxia)</td><td>Azitro 15 mg/kg; cefalexina 50 mg/kg</td></tr>
+<tr><td>Sem via oral</td><td>Ampicilina 2 g IM/IV ou cefazolina/ceftriaxona 1 g</td><td>50 mg/kg</td></tr>
+</tbody></table></div>
+<p class="muted">A clindamicina saiu das recomendações (AHA 2021; ESC 2023) por causa de efeitos adversos como colite por C. difficile.</p>
+<p><b>Coagulação:</b> vitamina K é cofator dos fatores II, VII, IX e X (a varfarina os bloqueia). Com INR estável até 3,5, exodontias simples são feitas sem suspender a varfarina, com hemostasia local (sutura, esponja de gelatina ou celulose oxidada, ácido tranexâmico). Doença de von Willebrand: desmopressina (DDAVP). Hemofilia A: fator VIII; B: fator IX.</p>
+<p><b>Diabetes:</b> atender pela manhã, após café e medicação; HbA1c ≥ 7% indica controle ruim e maior risco de infecção.</p></div>
+
+<div class="rs" id="r-farma"><h3>Farmacologia</h3>
+<ul>
+<li><b>AINEs:</b> inibem a COX. Seletivos para COX-2 (celecoxibe, etoricoxibe) poupam o estômago, mas aumentam risco cardiovascular. Asmáticos: evitar AAS e AINEs não seletivos (broncoespasmo); preferir paracetamol.</li>
+<li><b>Antibiótico de escolha em infecção odontogênica:</b> amoxicilina; alérgicos: clindamicina 300 mg de 6/6 h ou azitromicina. Metronidazol se associa contra anaeróbios.</li>
+<li><b>Benzodiazepínicos:</b> Notificação de Receita B (azul), Portaria 344/1998, validade de 30 dias, no máximo 60 dias de tratamento. Antídoto: flumazenil.</li>
+<li><b>Antibióticos em geral:</b> receita simples em duas vias (controle especial de antimicrobianos, RDC 471/2021), validade de 10 dias.</li>
+</ul></div>
+
+<div class="rs" id="r-trauma"><h3>Trauma facial</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Fratura</th><th>Traço</th><th>Clínica</th></tr></thead><tbody>
+<tr><td>Le Fort I (Guérin)</td><td>Horizontal, acima dos ápices: abertura piriforme, parede anterior e lateral do seio, pilar zigomático, lâminas pterigoides</td><td>Mobilidade só do arco dentário superior e palato; mordida aberta anterior</td></tr>
+<tr><td>Le Fort II (piramidal)</td><td>Ossos nasais, processo frontal da maxila, parede medial e assoalho da órbita, rebordo infraorbital, sutura zigomaticomaxilar, pterigoides</td><td>Maxila e nariz móveis juntos; parestesia infraorbital; equimose periorbital</td></tr>
+<tr><td>Le Fort III (disjunção craniofacial)</td><td>Sutura frontonasal, parede medial e lateral da órbita, sutura frontozigomática, arco zigomático</td><td>Todo o terço médio móvel com os zigomas; face alongada ("face de prato"); rinorreia de LCR</td></tr>
+<tr><td>Naso-órbito-etmoidal (Markowitz-Manson)</td><td>I: fragmento central único com tendão cantal medial inserido · II: cominuição, tendão ainda preso a um fragmento · III: cominuição grave, tendão desinserido</td><td>Telecanto traumático, nariz achatado, epífora</td></tr>
+<tr><td>Blow-out de órbita</td><td>Assoalho (e parede medial), rebordo íntegro no tipo puro</td><td>Diplopia ao olhar para cima por encarceramento do reto inferior, enoftalmia, hipoestesia infraorbital; teste de ducção forçada</td></tr>
+<tr><td>Côndilo</td><td>Fragmento puxado para anterior e medial pelo pterigoideo lateral</td><td>Unilateral: desvio para o lado fraturado e mordida aberta do lado oposto. Bilateral: mordida aberta anterior e retrusão</td></tr>
+<tr><td>Parassínfise bilateral</td><td>Segmento anterior puxado para trás por genio-hióideo, genioglosso e digástrico</td><td>Queda da língua e obstrução da via aérea</td></tr>
+</tbody></table></div>
+<p>Atendimento inicial pelo ATLS: A (via aérea com proteção da coluna cervical), B, C, D, E.</p></div>
+
+<div class="rs" id="r-inf"><h3>Infecções odontogênicas (Hupp)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Dente de origem</th><th>Espaço primário</th><th>Por quê</th></tr></thead><tbody>
+<tr><td>Incisivos inferiores</td><td>Submentoniano ou vestibular</td><td>Acima ou abaixo do mentoniano</td></tr>
+<tr><td>Pré-molares e 1º molar inferiores</td><td>Sublingual (ou vestibular)</td><td>Ápices acima da linha milo-hióidea</td></tr>
+<tr><td>2º e 3º molares inferiores</td><td>Submandibular</td><td>Ápices abaixo da linha milo-hióidea</td></tr>
+<tr><td>Canino superior</td><td>Canino (infraorbital)</td><td>Ápice acima do levantador do ângulo da boca</td></tr>
+<tr><td>Molares superiores</td><td>Bucal ou vestibular</td><td>Relação com o bucinador</td></tr>
+<tr><td>3º molar superior</td><td>Infratemporal</td><td>—</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Gravidade pelo risco à via aérea:</b> baixa (vestibular, corpo da mandíbula, canino, bucal); moderada (submandibular, submentoniano, sublingual, pterigomandibular, massetérico, temporal, infratemporal); alta (faríngeo lateral, retrofaríngeo, pré-traqueal); extrema (pré-vertebral, mediastino, intracraniano).</li>
+<li><b>Angina de Ludwig:</b> celulite bilateral dos espaços submandibular, sublingual e submentoniano. Língua elevada, disfagia, risco de obstrução: primeiro a via aérea, depois drenagem ampla e antibiótico IV.</li>
+<li><b>Trombose do seio cavernoso:</b> infecção do espaço canino ou infratemporal sobe pelas veias angular e oftálmicas ou pelo plexo pterigoideo, que não têm válvulas.</li>
+<li><b>Antibiótico é dispensável</b> em abscesso localizado e drenado, pericoronarite leve e alveolite, no paciente saudável. É indicado em celulite difusa, febre, trismo, envolvimento de espaços fasciais ou imunossupressão.</li>
+</ul></div>
+
+<div class="rs" id="r-exo"><h3>Exodontia, cicatrização e hemostasia</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Classificação</th><th>O que mede</th><th>Categorias</th></tr></thead><tbody>
+<tr><td>Pell e Gregory, classe</td><td>Espaço entre a borda anterior do ramo e o 2º molar</td><td>I: cabe todo · II: metade no ramo · III: todo no ramo</td></tr>
+<tr><td>Pell e Gregory, posição</td><td>Profundidade em relação ao plano oclusal do 2º molar</td><td>A: no plano · B: entre o plano e a cervical · C: abaixo da cervical</td></tr>
+<tr><td>Winter</td><td>Angulação do longo eixo</td><td>Mesioangular (mais comum, mais fácil na mandíbula), horizontal, vertical, distoangular (mais difícil na mandíbula; na maxila é a mais fácil)</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Proximidade com o canal mandibular (Rood e Shehab):</b> escurecimento da raiz, desvio ou estreitamento da raiz, ápice escuro e bífido; interrupção da linha branca do canal, desvio ou estreitamento do canal. Se houver sinal, pedir TCFC.</li>
+<li><b>Raízes divergentes:</b> odontossecção e remoção raiz por raiz.</li>
+<li><b>Retalho:</b> base mais larga que o ápice, sobre osso sadio, incisões relaxantes afastadas da eminência canina e do forame mentoniano.</li>
+<li><b>Cicatrização:</b> fases inflamatória (dias 0–5; neutrófilos e depois macrófagos), proliferativa (dias 3–21; fibroblastos, angiogênese, colágeno III) e remodelação (meses; colágeno I). Primeira intenção: bordas aproximadas, pouca cicatriz. Segunda intenção: ferida aberta, mais granulação e contração.</li>
+<li><b>Hemostáticos locais:</b> esponja de gelatina e celulose oxidada (matriz para o coágulo), trombina tópica, ácido tranexâmico (antifibrinolítico), cera para osso.</li>
+</ul></div>
+
+<div class="rs" id="r-anat"><h3>Anatomia e ATM</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Forame ou fissura</th><th>O que passa</th></tr></thead><tbody>
+<tr><td>Canal óptico</td><td>Nervo óptico (II) e artéria oftálmica</td></tr>
+<tr><td>Fissura orbital superior</td><td>III, IV, V1 e VI, veia oftálmica superior</td></tr>
+<tr><td>Forame redondo</td><td>V2 (maxilar)</td></tr>
+<tr><td>Forame oval</td><td>V3 (mandibular)</td></tr>
+<tr><td>Forame espinhoso</td><td>Artéria meníngea média</td></tr>
+<tr><td>Forame estilomastóideo</td><td>VII (facial)</td></tr>
+<tr><td>Forame jugular</td><td>IX, X, XI e veia jugular interna</td></tr>
+<tr><td>Canal do hipoglosso</td><td>XII</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Músculos da mastigação:</b> masseter, temporal e pterigoideo medial elevam; o pterigoideo lateral protrui, abre e faz lateralidade.</li>
+<li><b>Nervo lingual:</b> fica na lingual do 3º molar inferior; recebe a corda do tímpano (VII), que leva o paladar dos 2/3 anteriores da língua.</li>
+<li><b>Luxação da ATM:</b> côndilo à frente da eminência, boca travada aberta. Redução pela manobra de Nélaton: polegares nos molares, pressão para baixo e para trás. Recidivante: eminectomia ou outras técnicas cirúrgicas.</li>
+<li><b>Anquilose:</b> causa mais comum é trauma na infância; leva a micrognatia e assimetria. Tratamento: artroplastia em gap ou interposicional, com fisioterapia precoce.</li>
+<li><b>DTM:</b> o exame de imagem para posição do disco é a ressonância magnética. Tratamento inicial conservador (placa, fisioterapia, analgésicos).</li>
+</ul></div>
+
+<div class="rs" id="r-pato"><h3>Cistos e tumores odontogênicos (Neville)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Lesão</th><th>Onde e em quem</th><th>Imagem</th><th>Chave para a prova</th></tr></thead><tbody>
+<tr><td>Cisto radicular</td><td>Ápice de dente não vital; o mais comum</td><td>Radiolúcida unilocular periapical</td><td>Origem nos restos epiteliais de Malassez</td></tr>
+<tr><td>Cisto dentígero</td><td>Coroa de dente incluso, sobretudo 3º molar inferior</td><td>Unilocular em torno da coroa, preso à junção amelocementária</td><td>Pode virar ameloblastoma; tratamento: enucleação ou marsupialização</td></tr>
+<tr><td>Cisto periodontal lateral</td><td>Lateral à raiz de dente vital, região de canino e pré-molares inferiores, adulto</td><td>Pequena radiolucidez bem delimitada entre raízes</td><td>Restos da lâmina dentária; variante policística: cisto odontogênico botrioide</td></tr>
+<tr><td>Ceratocisto odontogênico</td><td>Mandíbula posterior e ramo, 10 a 40 anos</td><td>Uni ou multilocular, cresce no sentido anteroposterior</td><td>Epitélio paraceratinizado com basal em paliçada; alta recidiva</td></tr>
+<tr><td>Síndrome de Gorlin-Goltz</td><td>Mutação do gene PTCH1</td><td>Múltiplos ceratocistos</td><td>Carcinomas basocelulares, costela bífida, calcificação da foice cerebral, depressões palmoplantares</td></tr>
+<tr><td>Ameloblastoma</td><td>Mandíbula posterior, adultos de 30 a 60 anos</td><td>Multilocular em "bolhas de sabão", reabsorção radicular, expansão</td><td>Benigno, localmente agressivo; unicístico em jovens</td></tr>
+</tbody></table></div></div>
+
+<div class="rs" id="r-estoma"><h3>Estomatologia</h3>
+<ul>
+<li><b>Queilite actínica:</b> lábio inferior, pessoa de pele clara exposta ao sol; perda do limite entre vermelhão e pele, áreas brancas e descamação. Potencialmente maligna: biópsia das áreas suspeitas, proteção solar.</li>
+<li><b>Leucoplasia:</b> placa branca que não se classifica como outra lesão (diagnóstico de exclusão); biópsia obrigatória. Eritroplasia tem o maior risco de transformação.</li>
+<li><b>Carcinoma espinocelular:</b> borda lateral posterior da língua e assoalho; úlcera endurecida e indolor. Fatores: tabaco e álcool (sinérgicos), sol no lábio, HPV-16 na orofaringe.</li>
+<li><b>TNM de cavidade oral (AJCC 8ª):</b> T1 ≤ 2 cm e profundidade de invasão (DOI) ≤ 5 mm; T2 ≤ 2 cm com DOI &gt; 5 mm ou 2–4 cm com DOI ≤ 10 mm; T3 &gt; 4 cm ou DOI &gt; 10 mm; T4a invade osso cortical, seio maxilar ou pele.</li>
+<li><b>Sífilis:</b> primária: cancro duro indolor no local de inoculação, cerca de 3 semanas após o contato. Secundária: placas mucosas, lesões cutâneas, linfadenopatia. Terciária: goma no palato, glossite intersticial. Congênita: incisivos de Hutchinson, molares em amora; tríade de Hutchinson (dentes, ceratite intersticial, surdez). VDRL (não treponêmico) acompanha tratamento; teste rápido e FTA-Abs (treponêmicos) continuam reagentes. Tratamento: penicilina benzatina.</li>
+<li><b>HIV:</b> candidose, leucoplasia pilosa (vírus Epstein-Barr, borda lateral da língua, não sai à raspagem), sarcoma de Kaposi (HHV-8, palato e gengiva), gengivite e periodontite necrosantes, linfoma não Hodgkin.</li>
+<li><b>Gengiva, lesões reacionais:</b> granuloma piogênico (sangra fácil, comum na gestação), lesão periférica de células gigantes, fibroma ossificante periférico e fibroma traumático (o mais comum, na linha de oclusão).</li>
+<li><b>Imunomediadas:</b> pênfigo vulgar: bolha intraepitelial por acantólise, autoanticorpos contra desmogleína 3, Nikolsky positivo, células de Tzanck. Penfigoide das membranas mucosas: bolha subepitelial, gengivite descamativa. Lúpus: lesões discoides com estrias brancas irradiadas.</li>
+</ul></div>
+
+<div class="rs" id="r-hosp"><h3>Odontologia hospitalar e oncologia</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Estágio de ONM (AAOMS 2022)</th><th>Achados</th><th>Conduta</th></tr></thead><tbody>
+<tr><td>Em risco</td><td>Usou antirreabsortivo ou antiangiogênico, sem lesão</td><td>Prevenção e educação</td></tr>
+<tr><td>0</td><td>Sem osso exposto; dor, alterações radiográficas inespecíficas</td><td>Tratar sintomas e controlar fatores locais</td></tr>
+<tr><td>1</td><td>Osso exposto ou fístula que sonda até osso, sem dor nem infecção</td><td>Bochecho antimicrobiano (clorexidina 0,12%), acompanhamento</td></tr>
+<tr><td>2</td><td>Osso exposto com dor e infecção</td><td>Antibiótico, bochecho, analgesia, debridamento</td></tr>
+<tr><td>3</td><td>Estágio 2 mais fratura patológica, fístula extraoral, comunicação com seio ou nariz, ou osteólise até a borda inferior</td><td>Ressecção cirúrgica</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Risco maior:</b> bifosfonato venoso em dose oncológica (ácido zoledrônico) e denosumabe; risco baixo com bifosfonato oral para osteoporose, que sobe após 4 anos de uso.</li>
+<li><b>PENTO:</b> pentoxifilina + tocoferol (vitamina E); com clodronato vira PENTOCLO. Usado na ONM e na osteorradionecrose.</li>
+<li><b>Osteorradionecrose:</b> mais na mandíbula, risco alto acima de 60 Gy. Fazer exodontias necessárias 2 a 3 semanas antes da radioterapia; evitar extrair em campo irradiado.</li>
+<li><b>Radio e quimioterapia:</b> mucosite (prevenção com laser de baixa potência, ou fotobiomodulação), xerostomia, cárie de radiação (flúor diário em moldeira), trismo, candidose.</li>
+<li><b>UTI:</b> higiene bucal com clorexidina 0,12% reduz pneumonia associada à ventilação mecânica.</li>
+</ul></div>
+
+<div class="rs" id="r-iadt"><h3>Trauma dentoalveolar (IADT 2020)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Lesão (dente permanente)</th><th>Conduta</th><th>Contenção flexível</th></tr></thead><tbody>
+<tr><td>Subluxação</td><td>Contenção só se houver desconforto</td><td>2 semanas</td></tr>
+<tr><td>Luxação extrusiva</td><td>Reposicionar</td><td>2 semanas</td></tr>
+<tr><td>Luxação lateral</td><td>Reposicionar (desencaixar do osso)</td><td>4 semanas</td></tr>
+<tr><td>Avulsão</td><td>Reimplantar o quanto antes; meio de transporte: leite, soro, saliva ou HBSS; endodontia em até 2 semanas se o ápice estiver fechado</td><td>2 semanas</td></tr>
+<tr><td>Fratura radicular</td><td>Reposicionar</td><td>4 semanas (até 4 meses se cervical)</td></tr>
+<tr><td>Fratura do processo alveolar</td><td>Reposicionar o segmento</td><td>4 semanas</td></tr>
+</tbody></table></div>
+<p><b>Decíduos:</b> dente decíduo avulsionado não se reimplanta. Na intrusão do decíduo, em geral se espera a reerupção espontânea.</p></div>
+
+<div class="rs" id="r-perio"><h3>Periodontia (classificação 2018) e cariologia</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Estágio</th><th>Perda de inserção interproximal</th><th>Perda óssea</th><th>Perda dentária por periodontite</th></tr></thead><tbody>
+<tr><td>I</td><td>1–2 mm</td><td>Terço coronal (&lt; 15%)</td><td>Nenhuma</td></tr>
+<tr><td>II</td><td>3–4 mm</td><td>Terço coronal (15–33%)</td><td>Nenhuma</td></tr>
+<tr><td>III</td><td>≥ 5 mm</td><td>Terço médio ou apical</td><td>Até 4 dentes</td></tr>
+<tr><td>IV</td><td>≥ 5 mm</td><td>Terço médio ou apical</td><td>5 dentes ou mais, com necessidade de reabilitação complexa</td></tr>
+</tbody></table></div>
+<p><b>Graus (velocidade de progressão):</b> A lento (% de perda óssea ÷ idade &lt; 0,25), B moderado (0,25–1,0), C rápido (&gt; 1,0). Modificadores: fumo &lt; 10 cigarros/dia = B, ≥ 10 = C; HbA1c &lt; 7% = B, ≥ 7% = C.</p>
+<p><b>Flúor:</b> o efeito principal é tópico: com flúor na saliva, a desmineralização diminui e a remineralização aumenta. Fluorose depende da dose ingerida durante a formação do esmalte.</p></div>
+
+<div class="rs" id="r-bio"><h3>Imagem, biossegurança e ética</h3>
+<ul>
+<li><b>Unidades Hounsfield:</b> ar −1000, água 0, osso cortical acima de +1000. Pixel é 2D; voxel é o volume 3D. TCFC tem voxel isotrópico, dose menor e boa resolução para osso, mas não dá HU confiável e mostra mal tecido mole. FOV (campo de visão): quanto menor, menor a dose e maior a resolução.</li>
+<li><b>Spaulding:</b> artigo crítico (penetra tecido: fórceps, brocas cirúrgicas) → esterilização; semicrítico (toca mucosa: espelho, moldeira) → esterilização ou desinfecção de alto nível; não crítico (toca pele íntegra) → limpeza e desinfecção de nível baixo ou intermediário. O processamento de produtos segue hoje a RDC 1002/2025 da Anvisa.</li>
+<li><b>NR-32:</b> proibido reencapar ou desconectar agulhas com as mãos; perfurocortantes em recipiente rígido no local de uso; vacinação gratuita contra hepatite B, tétano e difteria; proibido usar adornos e comer no posto de trabalho.</li>
+<li><b>Código de Ética Odontológica (Resolução CFO 118/2012):</b> penas de advertência confidencial, censura confidencial, censura pública, suspensão do exercício por até 30 dias e cassação (com referendo do CFO), podendo somar multa. O prontuário pertence ao paciente, fica sob guarda do profissional, e deve ser entregue em cópia quando solicitado.</li>
+</ul></div>
+
+<div class="rs" id="r-sus"><h3>SUS (Conhecimentos Gerais)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Norma</th><th>O que cai</th></tr></thead><tbody>
+<tr><td>Lei 8.080/1990</td><td>Organização e funcionamento do SUS; princípios doutrinários (universalidade, integralidade, equidade) e organizativos (descentralização, regionalização, hierarquização, participação da comunidade)</td></tr>
+<tr><td>Lei 8.142/1990</td><td>Participação da comunidade: Conferência a cada 4 anos (avalia e propõe diretrizes) e Conselho permanente e deliberativo, com 50% de usuários; transferências fundo a fundo</td></tr>
+<tr><td>Decreto 7.508/2011</td><td>Região de Saúde, Contrato Organizativo da Ação Pública (COAP), RENASES, RENAME, comissões CIT, CIB e CIR. Portas de entrada: atenção primária, urgência e emergência, atenção psicossocial e serviços especiais de acesso aberto</td></tr>
+<tr><td>8ª Conferência Nacional de Saúde (1986)</td><td>Marco da Reforma Sanitária; saúde como direito de todos e dever do Estado</td></tr>
+<tr><td>PNAB (Portaria 2.436/2017)</td><td>Atributos da atenção primária: primeiro contato, longitudinalidade (vínculo ao longo do tempo), integralidade e coordenação do cuidado</td></tr>
+<tr><td>Política Nacional de Saúde Bucal</td><td>Brasil Sorridente (2004), lei 14.572/2023. CEO tipo I: 3 cadeiras; tipo II: 4 a 6; tipo III: 7 ou mais</td></tr>
+<tr><td>Segurança do Paciente</td><td>PNSP (Portaria 529/2013), Núcleo de Segurança do Paciente (RDC 36/2013). Seis metas: identificação correta, comunicação efetiva, medicamentos de alta vigilância, cirurgia segura, higiene das mãos, quedas e lesões por pressão</td></tr>
+<tr><td>Vigilância em Saúde</td><td>Política Nacional de Vigilância em Saúde: Resolução CNS 588/2018</td></tr>
+</tbody></table></div></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Conteúdo de revisão. Confira doses, esquemas e classificações nas fontes citadas pela banca (Hupp, Malamed, Neville, IADT 2020, ESC 2023 e 2024, classificação periodontal 2018, AAOMS 2022) antes da prova.</div></footer>
+
+<script>
+{
+const AREAS={cir:"Cirurgia e CTBMF",est:"Estomatologia e patologia",sis:"Sistêmico, anestesia e farmacologia",hosp:"Hospitalar e oncologia",ger:"Clínica geral, imagem, biossegurança e ética",sus:"SUS"};
+
+const Q=[
+["q1","cir","Paciente vítima de agressão apresenta mobilidade da maxila junto com os ossos nasais ao tracionar os incisivos superiores, equimose periorbital bilateral e parestesia infraorbital. Os zigomas permanecem estáveis. O diagnóstico mais provável é fratura",["Le Fort I.","Le Fort II.","Le Fort III.","do complexo zigomático-orbitário unilateral.","naso-órbito-etmoidal tipo I isolada."],1,"Mover maxila e nariz juntos, com zigomas estáveis, é o traço piramidal de Le Fort II, que passa pelo rebordo infraorbital (daí a parestesia). No Le Fort III os zigomas se movem com o bloco; no Le Fort I só se move o arco dentário."],
+["q2","cir","Na fratura Le Fort III, o traço passa caracteristicamente pela",["abertura piriforme e pilar zigomático, acima dos ápices dentários.","sutura frontozigomática, arco zigomático e sutura frontonasal.","sutura zigomaticomaxilar e rebordo infraorbital, poupando o arco zigomático.","sínfise mandibular e côndilos.","parede anterior do seio frontal apenas."],1,"Le Fort III é a disjunção craniofacial: separa o terço médio da base do crânio pelas suturas frontonasal e frontozigomática e pelo arco zigomático.."],
+["q3","cir","Na classificação de Markowitz e Manson para fraturas naso-órbito-etmoidais, o tipo I corresponde a",["cominuição grave com o tendão cantal medial desinserido.","fragmento central único e grande, com o tendão cantal medial inserido.","cominuição do fragmento central com o tendão preso a um pequeno fragmento.","fratura isolada dos ossos nasais.","fratura do assoalho orbital com rebordo íntegro."],1,"Tipo I: um fragmento central grande que ainda leva o tendão cantal medial. Tipo II: cominuição, mas o tendão continua preso a um fragmento. Tipo III: cominuição grave com tendão desinserido, exigindo cantopexia."],
+["q4","cir","Após trauma orbitário, o paciente relata visão dupla ao olhar para cima e apresenta enoftalmia, com rebordo orbital íntegro na tomografia. O músculo provavelmente encarcerado é o",["reto superior.","reto lateral.","reto inferior.","oblíquo superior.","levantador da pálpebra superior."],2,"No blow-out puro o assoalho cede e o reto inferior (ou a gordura ao redor) fica preso, limitando a supraversão. O teste de ducção forçada confirma o encarceramento."],
+["q5","cir","Em fratura subcondilar unilateral direita com deslocamento, espera-se encontrar",["desvio da mandíbula para a esquerda na abertura e mordida aberta à direita.","desvio da mandíbula para a direita na abertura e mordida aberta posterior à esquerda.","mordida aberta anterior simétrica sem desvio.","prognatismo e mordida cruzada anterior.","oclusão normal, pois o côndilo não influencia a oclusão."],1,"O ramo do lado fraturado encurta e o pterigoideo lateral desse lado deixa de funcionar: a mandíbula desvia para o lado da fratura, com contato prematuro desse lado e mordida aberta do lado oposto. A mordida aberta anterior é típica da fratura bilateral."],
+["q6","cir","O deslocamento anteromedial do fragmento condilar nas fraturas do colo do côndilo deve-se à ação do músculo",["masseter.","temporal.","pterigoideo medial.","pterigoideo lateral.","ventre anterior do digástrico."],3,"O pterigoideo lateral se insere na fóvea pterigoidea do colo do côndilo e no disco; ao se contrair, puxa o fragmento para a frente e para dentro."],
+["q7","cir","Fratura parassinfisária bilateral da mandíbula preocupa pelo risco imediato de",["paralisia facial.","obstrução da via aérea por queda da língua.","lesão do nervo alveolar inferior bilateral irreversível.","anquilose da ATM.","fístula liquórica."],1,"O segmento anterior, livre, é puxado para trás pelos músculos genio-hióideo, genioglosso e digástrico, levando a língua junto e obstruindo a orofaringe."],
+["q8","cir","Infecção originada no segundo molar inferior, cujos ápices estão abaixo da inserção do músculo milo-hióideo, tende a se disseminar primariamente para o espaço",["sublingual.","submandibular.","bucal.","massetérico.","canino."],1,"Ápices abaixo da linha milo-hióidea (2º e 3º molares) drenam para o submandibular; acima dela (pré-molares e 1º molar), para o sublingual."],
+["q9","cir","Celulite do espaço canino a partir de um canino superior preocupa pela possibilidade de trombose do seio cavernoso porque",["o espaço canino se comunica diretamente com o mediastino.","as veias da face envolvidas (angular, oftálmicas) não têm válvulas e drenam para o seio cavernoso.","a artéria facial irriga o seio cavernoso.","o nervo infraorbital conduz bactérias até a base do crânio.","o músculo bucinador direciona o pus para a órbita."],1,"A veia angular se comunica com as oftálmicas, que drenam para o seio cavernoso; sem válvulas, o fluxo pode inverter e levar trombos sépticos."],
+["q10","cir","Angina de Ludwig é definida como celulite",["unilateral do espaço submandibular.","bilateral dos espaços submandibular, sublingual e submentoniano.","do espaço faríngeo lateral com trismo.","dos espaços temporal superficial e profundo.","do espaço canino com edema palpebral."],1,"É a celulite bilateral dos três espaços do assoalho bucal. A prioridade é proteger a via aérea, depois drenagem ampla e antibiótico venoso."],
+["q11","cir","Segundo Hupp, em qual situação o antibiótico sistêmico é, em geral, dispensável?",["Celulite difusa de evolução rápida.","Infecção com febre de 38,5 °C e trismo.","Abscesso vestibular localizado, já drenado, em paciente saudável.","Infecção envolvendo o espaço pterigomandibular.","Infecção odontogênica em paciente transplantado renal."],2,"Abscesso localizado e drenado no paciente imunocompetente resolve com a drenagem e a remoção da causa. Celulite difusa, febre, trismo, espaços fasciais e imunossupressão indicam antibiótico."],
+["q12","cir","Terceiro molar inferior com metade da coroa coberta pelo ramo e superfície oclusal entre o plano oclusal e a linha cervical do segundo molar é classificado, por Pell e Gregory, como",["classe I, posição A.","classe II, posição B.","classe III, posição C.","classe II, posição C.","classe I, posição B."],1,"Classe mede o espaço no ramo (metade dentro = II); posição mede a profundidade (entre o plano oclusal e a cervical = B)."],
+["q13","cir","Pela classificação de Winter, a angulação de terceiro molar inferior considerada mais difícil de remover é a",["mesioangular.","vertical.","distoangular.","horizontal parcialmente erupcionada.","vestibuloangular sem sobreposição óssea."],2,"Na mandíbula o distoangular é o mais difícil, porque a coroa vai em direção ao ramo. Na maxila acontece o inverso: o distoangular é o mais fácil."],
+["q14","cir","Na radiografia panorâmica, é sinal de íntima relação entre a raiz do terceiro molar e o canal mandibular:",["raiz única cônica.","escurecimento da raiz onde o canal a cruza.","espaço do ligamento periodontal uniforme.","linha radiopaca do canal contínua.","folículo pericoronário de 1 mm."],1,"Sinais de Rood e Shehab: escurecimento, desvio ou estreitamento da raiz e ápice escuro bífido; interrupção da linha branca, desvio ou estreitamento do canal. Na presença deles, pede-se TCFC."],
+["q15","cir","Na exodontia de primeiro molar inferior com raízes muito divergentes, a técnica indicada é",["luxação vestibular única com fórceps 17.","odontossecção e remoção de cada raiz separadamente.","rotação com fórceps de pré-molar.","osteotomia da cortical lingual.","extração em bloco com o septo inter-radicular."],1,"Raízes divergentes impedem a saída em bloco; separar as raízes reduz força, fratura radicular e perda óssea."],
+["q16","cir","Sobre cicatrização por segunda intenção, é correto afirmar que",["as bordas da ferida estão aproximadas por sutura.","há menos tecido de granulação que na primeira intenção.","ocorre maior contração da ferida e cicatriz maior.","é exclusiva de feridas cirúrgicas limpas.","dispensa a fase inflamatória."],2,"Na segunda intenção a ferida fica aberta e fecha por granulação, contração e epitelização, com cicatriz maior. O alvéolo dentário cicatriza assim."],
+["q17","cir","Na fase inflamatória da cicatrização, a célula considerada central para a transição para a fase proliferativa, por secretar fatores de crescimento, é o",["neutrófilo.","macrófago.","mastócito.","plasmócito.","osteoclasto."],1,"Neutrófilos predominam nas primeiras 24–48 horas; depois os macrófagos limpam a ferida e liberam fatores que recrutam fibroblastos e estimulam a angiogênese."],
+["q18","cir","Paciente com doença de von Willebrand tipo 1 precisa de exodontia. A medicação sistêmica de escolha para prevenir sangramento é",["vitamina K.","desmopressina (DDAVP).","heparina de baixo peso molecular.","fator IX recombinante.","ácido acetilsalicílico."],1,"A desmopressina libera o fator de von Willebrand estocado no endotélio. Vitamina K serve para deficiência dos fatores II, VII, IX e X; fator IX é para hemofilia B."],
+["q19","cir","Paciente em uso de varfarina com INR de 2,5 precisa extrair um pré-molar. A conduta mais adequada é",["suspender a varfarina por 5 dias sem consultar o médico.","substituir por AAS na véspera.","manter a varfarina e usar medidas locais de hemostasia, como sutura e ácido tranexâmico.","adiar até INR igual a 1,0.","administrar vitamina K intramuscular antes do procedimento."],2,"Com INR estável até cerca de 3,5, exodontias simples são feitas sem interromper o anticoagulante, porque o risco de trombose supera o de sangramento, que é controlado localmente."],
+["q20","cir","Paciente chega com a boca travada aberta após bocejar, com depressão pré-auricular bilateral. A redução é feita com",["pressão dos polegares nos molares para cima e para a frente.","pressão dos polegares nos molares para baixo e para trás.","tração do mento para a frente.","fechamento forçado da boca pelo mento.","bloqueio maxilomandibular imediato sem redução."],1,"É luxação anterior: o côndilo passou à frente da eminência. A manobra de Nélaton abaixa o côndilo para vencer a eminência e o leva para trás."],
+["q21","cir","O exame de imagem de escolha para avaliar a posição do disco articular da ATM é",["radiografia panorâmica.","tomografia computadorizada de feixe cônico.","ressonância magnética.","radiografia transcraniana.","cintilografia óssea."],2,"O disco é tecido mole: só a ressonância o mostra bem. A TC e a TCFC avaliam as estruturas ósseas."],
+["q22","cir","O nervo mandibular (V3) deixa o crânio pelo",["forame redondo.","forame oval.","forame espinhoso.","fissura orbital superior.","forame estilomastóideo."],1,"V1 sai pela fissura orbital superior, V2 pelo forame redondo e V3 pelo forame oval. Pelo espinhoso passa a artéria meníngea média e pelo estilomastóideo, o nervo facial."],
+["q23","cir","Parestesia da língua com perda do paladar nos dois terços anteriores após exodontia de terceiro molar inferior indica lesão do nervo",["hipoglosso.","glossofaríngeo.","lingual, que carrega fibras da corda do tímpano.","alveolar inferior.","milo-hióideo."],2,"O lingual leva a sensibilidade geral e, por meio da corda do tímpano (ramo do facial), o paladar dos 2/3 anteriores. O hipoglosso é motor."],
+["q24","est","Lesão radiolúcida unilocular, bem delimitada, entre as raízes de canino e primeiro pré-molar inferiores com polpa vital, em adulto, sugere principalmente",["cisto radicular.","cisto periodontal lateral.","ceratocisto odontogênico.","ameloblastoma unicístico.","cisto dentígero."],1,"Localização lateral à raiz de dente vital, nessa região, é o quadro do cisto periodontal lateral, originado dos restos da lâmina dentária. O radicular exige dente não vital."],
+["q25","est","Paciente jovem com múltiplos ceratocistos nos maxilares, carcinomas basocelulares e costela bífida. A síndrome e o gene envolvidos são",["Gardner; APC.","Gorlin-Goltz; PTCH1.","Peutz-Jeghers; STK11.","McCune-Albright; GNAS.","Cowden; PTEN."],1,"Síndrome do carcinoma nevoide basocelular (Gorlin-Goltz), por mutação do PTCH1. Gardner cursa com osteomas e dentes supranumerários."],
+["q26","est","A alta taxa de recidiva do ceratocisto odontogênico está associada a",["epitélio fino e friável, com cistos satélites.","cápsula espessa e calcificada.","origem nos restos de Malassez.","conteúdo exclusivamente seroso.","crescimento sempre expansivo vestibular."],0,"O epitélio paraceratinizado é fino e se fragmenta na enucleação, e há cistos satélites na cápsula. Por isso se associam ostectomia periférica ou solução de Carnoy."],
+["q27","est","O cisto dentígero caracteriza-se por",["estar associado ao ápice de dente desvitalizado.","envolver a coroa de dente não erupcionado, inserido na junção amelocementária.","localizar-se sempre na linha média da maxila.","apresentar aspecto em vidro despolido.","ter origem na lâmina dentária remanescente lateral à raiz."],1,"Envolve a coroa de dente incluso, mais comumente o 3º molar inferior, e pode dar origem a ameloblastoma."],
+["q28","est","Lesão multilocular em 'bolhas de sabão' na região posterior da mandíbula de adulto, com expansão cortical e reabsorção radicular, sugere",["ameloblastoma.","cisto ósseo simples.","fibroma ossificante.","displasia cemento-óssea.","granuloma central de células gigantes em criança."],0,"É a imagem clássica do ameloblastoma multicístico, tumor benigno localmente agressivo. Reabsorção radicular fala a favor de tumor."],
+["q29","est","Lavrador de pele clara apresenta lábio inferior ressecado, com perda da nitidez do limite entre vermelhão e pele e áreas esbranquiçadas. O diagnóstico e a conduta são",["herpes labial recorrente; aciclovir.","queilite actínica; proteção solar e biópsia das áreas suspeitas.","queilite angular; antifúngico.","mucocele; excisão.","leucoplasia pilosa; tratar HIV."],1,"Queilite actínica é potencialmente maligna e precursora do CEC de lábio. Proteção solar e biópsia das áreas mais alteradas."],
+["q30","est","Sobre a leucoplasia oral, é correto afirmar que",["é diagnóstico histopatológico específico.","é diagnóstico clínico de exclusão e requer biópsia.","tem risco de transformação maior que a eritroplasia.","desaparece à raspagem.","não se relaciona ao tabagismo."],1,"Leucoplasia é placa branca que não se encaixa em outra doença conhecida. A biópsia define displasia. A eritroplasia tem risco maior."],
+["q31","est","Carcinoma espinocelular de borda lateral de língua com 3 cm, profundidade de invasão de 6 mm, sem linfonodos ou metástase. Pela AJCC 8ª edição, o estadiamento é",["T1N0M0.","T2N0M0.","T3N0M0.","T4aN0M0.","T1N1M0."],1,"Entre 2 e 4 cm com profundidade de invasão até 10 mm é T2. T3 seria maior que 4 cm ou profundidade acima de 10 mm."],
+["q32","est","Paciente com placas mucosas acinzentadas na língua e lábios, lesões cutâneas nas palmas e linfadenopatia generalizada, VDRL 1:64. A conduta é",["biópsia excisional das placas.","penicilina benzatina e notificação.","aciclovir oral.","corticoide tópico.","nistatina suspensão."],1,"É sífilis secundária: tratar com penicilina benzatina, notificar e acompanhar com VDRL, que deve cair."],
+["q33","est","Incisivos em forma de chave de fenda com entalhe incisal e molares em amora são sinais de",["displasia ectodérmica.","sífilis congênita.","amelogênese imperfeita.","fluorose.","hipofosfatasia."],1,"São os dentes de Hutchinson e os molares em amora; com ceratite intersticial e surdez, formam a tríade de Hutchinson."],
+["q34","est","Paciente HIV positivo com placa branca corrugada bilateral na borda lateral da língua, que não sai à raspagem. O agente associado é",["Candida albicans.","vírus Epstein-Barr.","HHV-8.","HPV-16.","citomegalovírus."],1,"Leucoplasia pilosa, causada pelo Epstein-Barr. Não é potencialmente maligna. Candidose sai à raspagem; HHV-8 causa sarcoma de Kaposi."],
+["q35","est","Gestante no segundo trimestre com nódulo gengival vermelho, ulcerado, que sangra ao toque, entre incisivos superiores. A hipótese principal é",["fibroma traumático.","granuloma piogênico.","carcinoma espinocelular.","hemangioma congênito.","épulis fissurado."],1,"O granuloma piogênico é uma resposta exagerada a irritação local, favorecida pelos hormônios da gestação. Pode regredir após o parto."],
+["q36","est","Bolhas e erosões orais com sinal de Nikolsky positivo, células de Tzanck e autoanticorpos contra desmogleína 3 caracterizam",["penfigoide das membranas mucosas.","pênfigo vulgar.","líquen plano erosivo.","eritema multiforme.","lúpus eritematoso discoide."],1,"Pênfigo vulgar: bolha intraepitelial por acantólise. No penfigoide, a bolha é subepitelial e os anticorpos atacam a membrana basal."],
+["q37","sis","Adulto saudável de 60 kg. Pela dose máxima de articaína 4% (7 mg/kg; 72 mg por tubete de 1,8 ml), o número máximo de tubetes completos é",["3.","4.","5.","7.","8."],2,"60 × 7 = 420 mg; 420 ÷ 72 = 5,8. Arredonda-se para baixo: 5 tubetes completos."],
+["q38","sis","Após várias anestesias com prilocaína, o paciente fica com lábios e leito ungueal cianóticos, sem melhora com oxigênio. O tratamento é",["adrenalina IM.","azul de metileno IV.","flumazenil IV.","naloxona IV.","glicose 50% IV."],1,"É metemoglobinemia, causada pela o-toluidina da prilocaína. O azul de metileno reduz a metemoglobina de volta a hemoglobina."],
+["q39","sis","O anestésico local considerado de escolha para a gestante é",["prilocaína 3% com felipressina.","bupivacaína 0,5% com epinefrina.","lidocaína 2% com epinefrina 1:100.000.","mepivacaína 3% sem vasoconstritor.","articaína 4% com epinefrina 1:100.000."],2,"Lidocaína tem o maior histórico de segurança na gestação. Prilocaína arrisca metemoglobinemia fetal, e a felipressina tem efeito ocitócico teórico."],
+["q40","sis","Hipertenso em uso de propranolol recebe vários tubetes de lidocaína com epinefrina. O efeito esperado da interação é",["hipotensão com taquicardia.","hipertensão com bradicardia reflexa.","broncoespasmo isolado.","hipoglicemia grave.","prolongamento do QT sem alteração da pressão."],1,"Com os receptores β bloqueados, a epinefrina age só em α1: vasoconstrição, pressão alta e bradicardia reflexa. Limitar a 0,04 mg de epinefrina."],
+["q41","sis","Paciente com prótese valvar mecânica e alergia à penicilina vai fazer raspagem subgengival. Pelas diretrizes atuais (AHA 2021, ESC 2023), a profilaxia adequada em dose única, 30 a 60 minutos antes, é",["amoxicilina 2 g VO.","clindamicina 600 mg VO.","azitromicina 500 mg VO.","metronidazol 400 mg VO.","nenhuma, pois prótese valvar não é alto risco."],2,"Na alergia à penicilina: azitromicina ou claritromicina 500 mg, ou doxiciclina 100 mg. A clindamicina deixou de ser recomendada pelos efeitos adversos."],
+["q42","sis","Qual destes pacientes faz parte do grupo de alto risco para endocardite infecciosa, com indicação de profilaxia antibiótica antes de procedimentos odontológicos invasivos?",["Prolapso de valva mitral sem regurgitação.","Endocardite infecciosa prévia.","Marca-passo cardíaco.","Cirurgia de revascularização miocárdica há 2 anos.","Sopro inocente."],1,"Endocardite prévia é alto risco. Prolapso mitral, marca-passo, revascularização e sopro inocente não indicam profilaxia."],
+["q43","sis","Pela diretriz europeia de hipertensão de 2024 (ESC), uma pressão de consultório de 132/84 mmHg é classificada como",["pressão não elevada.","pressão elevada.","hipertensão estágio 1.","hipertensão estágio 2.","crise hipertensiva."],1,"ESC 2024: não elevada abaixo de 120/70; elevada entre 120–139 / 70–89; hipertensão a partir de 140/90."],
+["q44","sis","Após injeção anestésica, o paciente desenvolve urticária, sibilos e hipotensão. O primeiro medicamento a administrar é",["prometazina IM.","hidrocortisona IV.","adrenalina 1 mg/ml, 0,3 a 0,5 mg IM.","adrenalina 1 mg IV em bolus.","salbutamol inalatório isolado."],2,"Anafilaxia trata-se com adrenalina IM no vasto lateral, repetida a cada 5 a 15 minutos se preciso. Anti-histamínico e corticoide são adjuvantes; adrenalina IV em bolus é perigosa fora da parada."],
+["q45","sis","Paciente ansioso fica pálido, suado e perde a consciência por segundos ao ver a agulha. A primeira conduta é",["sentá-lo com a cabeça entre os joelhos.","posição supina com as pernas elevadas e oxigênio.","adrenalina IM.","glicose oral imediata.","iniciar compressões torácicas."],1,"É síncope vasovagal, a emergência mais comum no consultório. Deitar com as pernas elevadas devolve o sangue ao cérebro; a recuperação é rápida."],
+["q46","sis","Diabético em uso de insulina fica trêmulo, suado e confuso, mas consciente e capaz de engolir. A conduta é",["glucagon 1 mg IM.","15 a 20 g de carboidrato por via oral.","insulina regular subcutânea.","glicose 50% IV como primeira escolha.","aguardar a melhora espontânea."],1,"Hipoglicemia com paciente consciente se trata pela boca. Glucagon ou glicose IV ficam para o paciente inconsciente."],
+["q47","sis","Pela classificação ASA, um diabético com glicemia mal controlada e limitação funcional é",["ASA I.","ASA II.","ASA III.","ASA IV.","ASA V."],2,"Doença sistêmica grave com limitação funcional, mas sem ameaça constante à vida, é ASA III. Diabetes controlado seria ASA II."],
+["q48","sis","Para o paciente asmático, a analgesia pós-exodontia deve evitar",["paracetamol.","dipirona.","AAS e AINEs não seletivos.","opioides fracos em dose baixa.","anestésico de longa duração."],2,"AAS e AINEs não seletivos podem provocar broncoespasmo em asmáticos sensíveis (desvio para a via dos leucotrienos)."],
+["q49","sis","A prescrição de diazepam para sedação ansiolítica exige",["receita simples em uma via.","receita de controle especial em duas vias, branca.","Notificação de Receita B (azul).","Notificação de Receita A (amarela).","nenhum receituário especial em dose única."],2,"Benzodiazepínicos são da lista B1 da Portaria 344/1998: Notificação de Receita B, azul, válida por 30 dias."],
+["q50","hosp","Paciente em uso de ácido zoledrônico tem osso exposto na mandíbula com dor e drenagem purulenta, sem fratura nem fístula extraoral. Pela AAOMS 2022, o estágio da osteonecrose é",["0.","1.","2.","3.","em risco."],2,"Osso exposto com dor e infecção é estágio 2. Sem sintomas seria 1; com fratura patológica, fístula extraoral, comunicação com seio ou osteólise até a borda inferior, 3."],
+["q51","hosp","Entre os pacientes abaixo, o maior risco de osteonecrose associada a medicamentos ocorre em quem usa",["alendronato oral há 1 ano para osteoporose.","ácido zoledrônico venoso mensal por metástase óssea.","cálcio e vitamina D.","raloxifeno.","alendronato oral há 6 meses."],1,"Bifosfonatos venosos em dose oncológica (e o denosumabe) têm risco muito maior que os orais para osteoporose, cujo risco cresce após cerca de 4 anos."],
+["q52","hosp","Para prevenir osteorradionecrose em paciente que vai fazer radioterapia de cabeça e pescoço, as exodontias de dentes sem prognóstico devem ser feitas",["durante a radioterapia.","de 2 a 3 semanas antes do início da radioterapia.","seis meses após a radioterapia.","somente se houver dor.","no dia da primeira sessão."],1,"O intervalo permite a cicatrização inicial do alvéolo antes que a radiação reduza a vascularização do osso."],
+["q53","hosp","A medida com melhor evidência para prevenção de mucosite oral em pacientes em quimioterapia de altas doses ou radioterapia de cabeça e pescoço é",["bochecho com bicarbonato apenas.","laser de baixa potência (fotobiomodulação).","antibiótico profilático.","corticoide sistêmico.","antifúngico tópico diário."],1,"A fotobiomodulação é recomendada pelas diretrizes MASCC/ISOO para prevenir mucosite em vários desses grupos."],
+["q54","hosp","Em pacientes de UTI sob ventilação mecânica, a higiene bucal com clorexidina 0,12% tem como objetivo principal",["prevenir cárie de radiação.","reduzir a pneumonia associada à ventilação mecânica.","tratar candidose.","evitar osteonecrose.","clarear os dentes."],1,"O biofilme bucal é reservatório de patógenos respiratórios; controlá-lo reduz a pneumonia associada à ventilação."],
+["q55","ger","Paciente de 40 anos com perda de inserção interproximal de 6 mm, perda óssea até o terço médio da raiz e perda de 2 dentes por periodontite. O estágio pela classificação de 2018 é",["I.","II.","III.","IV.","não se aplica."],2,"Inserção ≥ 5 mm, perda óssea no terço médio e até 4 dentes perdidos: estágio III. Seria IV com 5 ou mais dentes perdidos e necessidade de reabilitação complexa."],
+["q56","ger","Na classificação periodontal de 2018, fumar 15 cigarros por dia leva o caso para o grau",["A.","B.","C.","depende só da idade.","não modifica o grau."],2,"Fumo é modificador do grau: menos de 10 cigarros por dia = B; 10 ou mais = C."],
+["q57","ger","Pelas diretrizes da IADT 2020, um incisivo permanente avulsionado e reimplantado deve receber contenção flexível por",["1 semana.","2 semanas.","4 semanas.","8 semanas.","4 meses."],1,"Avulsão e luxação extrusiva: 2 semanas. Luxação lateral, fratura radicular e fratura alveolar: 4 semanas."],
+["q58","ger","Criança de 3 anos com avulsão do incisivo central decíduo superior há 20 minutos, dente guardado em leite. A conduta é",["reimplantar e fazer contenção por 2 semanas.","reimplantar e fazer pulpectomia imediata.","não reimplantar e acompanhar.","reimplantar somente se o dente estiver limpo.","fazer prótese fixa imediata."],2,"Dente decíduo avulsionado não se reimplanta, pelo risco de lesar o germe do permanente."],
+["q59","ger","Pela IADT 2020, a luxação lateral de dente permanente, após reposicionamento, exige contenção flexível por",["2 semanas.","4 semanas.","6 semanas.","3 meses.","não exige contenção."],1,"Luxação lateral: 4 semanas, porque costuma haver fratura da tábua óssea vestibular."],
+["q60","ger","Na tomografia computadorizada, os valores aproximados em unidades Hounsfield do ar e da água são, respectivamente,",["0 e −1000.","−1000 e 0.","+1000 e 0.","−500 e +500.","0 e +1000."],1,"A escala é calibrada com água = 0 e ar = −1000. Osso cortical fica acima de +1000."],
+["q61","ger","Em comparação com a TC multislice, a tomografia computadorizada de feixe cônico (TCFC)",["tem maior dose de radiação.","fornece unidades Hounsfield confiáveis para densidade óssea.","usa voxel isotrópico e mostra bem os tecidos duros, com contraste ruim para tecidos moles.","é a melhor opção para avaliar tumores de tecidos moles.","não permite reconstruções multiplanares."],2,"TCFC: dose menor, voxel isotrópico, ótima para osso e dentes, mas sem HU confiável e com pouco contraste para tecidos moles."],
+["q62","ger","Pela classificação de Spaulding, fórceps e alavancas usados em exodontia são artigos",["não críticos, que exigem limpeza.","semicríticos, que admitem desinfecção de nível intermediário.","críticos, que exigem esterilização.","semicríticos, que exigem só limpeza.","críticos, que admitem desinfecção de baixo nível."],2,"Penetram tecido e osso: são críticos e devem ser esterilizados."],
+["q63","ger","A NR-32 determina que, com agulhas usadas, é",["permitido reencapar com as duas mãos se o profissional for treinado.","proibido reencapar e desconectar manualmente.","obrigatório quebrar a agulha antes do descarte.","permitido descartar em saco branco leitoso.","obrigatório esterilizar antes do descarte."],1,"A norma proíbe reencape e desconexão manual; o descarte é em recipiente rígido próximo do local de uso."],
+["q64","ger","Não é pena prevista no Código de Ética Odontológica:",["advertência confidencial em aviso reservado.","censura pública em publicação oficial.","suspensão do exercício profissional por até 30 dias.","cassação do exercício profissional ad referendum do CFO.","suspensão do exercício profissional por até 180 dias."],4,"A suspensão prevista é de até 30 dias (Lei 4.324/1964 e Código de Ética). As demais penas existem, e pode haver multa somada."],
+["q65","ger","O principal mecanismo anticárie do flúor é",["incorporação ao esmalte em formação como fluorapatita antes da erupção.","efeito tópico: reduz a desmineralização e favorece a remineralização.","ação bactericida direta que elimina S. mutans.","aumento do fluxo salivar.","neutralização dos açúcares da dieta."],1,"Hoje se sabe que o efeito relevante é tópico e contínuo, na interface entre saliva e esmalte durante o processo de desmineralização e remineralização."],
+["q66","sus","De acordo com a Lei 8.142/1990, o Conselho de Saúde",["reúne-se a cada 4 anos para propor diretrizes.","tem caráter permanente e deliberativo, com representação paritária dos usuários.","é composto apenas por gestores e prestadores.","tem caráter apenas consultivo.","substitui a Conferência de Saúde."],1,"O Conselho é permanente e deliberativo; usuários têm 50% das vagas. A Conferência é que se reúne a cada 4 anos."],
+["q67","sus","Segundo o Decreto 7.508/2011, não é porta de entrada às ações e serviços de saúde nas Redes de Atenção:",["atenção primária.","atenção de urgência e emergência.","atenção psicossocial.","serviços especiais de acesso aberto.","ambulatório de especialidades por demanda espontânea."],4,"O decreto lista quatro portas: atenção primária, urgência e emergência, atenção psicossocial e serviços especiais de acesso aberto. A atenção especializada é acessada por referência."],
+["q68","sus","São princípios organizativos do SUS:",["universalidade, integralidade e equidade.","descentralização, regionalização e hierarquização.","longitudinalidade e coordenação do cuidado.","gratuidade e privatização.","integralidade e universalidade apenas."],1,"Universalidade, integralidade e equidade são doutrinários. Descentralização, regionalização, hierarquização e participação da comunidade são organizativos."],
+["q69","sus","Na atenção primária, a longitudinalidade significa",["atendimento 24 horas por dia.","acompanhamento do usuário pela mesma equipe ao longo do tempo, com vínculo.","encaminhamento a todos os níveis de atenção.","oferta de todos os procedimentos em uma única unidade.","atendimento exclusivo por demanda programada."],1,"É o vínculo duradouro entre a equipe e o usuário, ao longo do tempo, independente da presença de doença."],
+["q70","sus","A primeira das metas internacionais de segurança do paciente, adotadas pelo Programa Nacional de Segurança do Paciente, é",["higiene das mãos.","identificação correta do paciente.","cirurgia segura.","prevenção de quedas.","comunicação efetiva."],1,"As seis metas começam pela identificação correta do paciente, seguida de comunicação efetiva, medicamentos de alta vigilância, cirurgia segura, higiene das mãos e prevenção de quedas e lesões por pressão."],
+["q71","sus","Pela Política Nacional de Saúde Bucal, um Centro de Especialidades Odontológicas tipo II possui",["1 a 2 cadeiras.","3 cadeiras.","4 a 6 cadeiras.","7 ou mais cadeiras.","10 cadeiras no mínimo."],2,"CEO tipo I: 3 cadeiras; tipo II: 4 a 6; tipo III: 7 ou mais."],
+["q73","sis","Durante o bloqueio do nervo alveolar inferior, o paciente desenvolve paralisia transitória da hemiface do mesmo lado. A causa mais provável é",["injeção intravascular na artéria alveolar inferior.","agulha introduzida posterior demais, depositando anestésico na parótida.","agulha baixa demais, abaixo do forame mandibular.","lesão do nervo lingual pela agulha.","uso de articaína."],1,"O nervo facial passa dentro da parótida. Se a agulha passa da borda posterior do ramo, o anestésico atinge o VII. Some quando o efeito passa."],
+["q74","sis","Paciente com trismo intenso precisa de anestesia do nervo alveolar inferior. A técnica indicada é",["Gow-Gates.","bloqueio convencional de Halsted.","Vazirani-Akinosi.","intraligamentar em todos os dentes.","infiltração supraperiosteal vestibular."],2,"A Vazirani-Akinosi é feita com a boca fechada. A Gow-Gates exige abertura máxima."],
+["q75","sis","A complicação mais associada ao bloqueio do nervo alveolar superior posterior é",["paralisia facial.","hematoma.","diplopia permanente.","parestesia do lingual.","necrose do palato."],1,"A agulha passa perto do plexo pterigoideo; ir fundo demais causa hematoma rápido na face."],
+["q76","sis","Entre os anestésicos locais, a latência mais curta está relacionada a",["maior ligação a proteínas.","maior lipossolubilidade.","pKa mais próximo do pH fisiológico.","presença de vasoconstritor.","metabolismo plasmático."],2,"Com pKa próximo de 7,4, sobra mais base não ionizada para atravessar a membrana. Lipossolubilidade dá potência e ligação proteica dá duração."],
+["q77","sis","Sobre os anestésicos do tipo éster, é correto afirmar que",["são metabolizados principalmente no fígado.","têm menor potencial alérgico que as amidas.","são hidrolisados pela pseudocolinesterase plasmática e liberam PABA, ligado a alergias.","incluem a lidocaína e a articaína.","não são usados em odontologia."],2,"Ésteres (procaína, benzocaína, tetracaína) são hidrolisados no plasma; o PABA explica a alergia. A articaína é amida com um grupo éster na molécula."],
+["q78","cir","Paciente com sangramento nasal posterior persistente após trauma de face. A artéria mais provavelmente envolvida é a",["facial.","esfenopalatina.","lingual.","occipital.","temporal superficial."],1,"A esfenopalatina, ramo terminal da maxilar, irriga a parte posterior da cavidade nasal."],
+["q79","cir","O músculo milo-hióideo e o ventre anterior do digástrico são inervados pelo nervo",["facial.","hipoglosso.","milo-hióideo, ramo do alveolar inferior (V3).","lingual.","glossofaríngeo."],2,"O nervo milo-hióideo sai do alveolar inferior antes do forame mandibular. O ventre posterior do digástrico é do facial."],
+["q80","sus","No modelo de determinantes sociais da saúde de Dahlgren e Whitehead, a camada mais distal corresponde a",["idade, sexo e fatores hereditários.","estilo de vida dos indivíduos.","redes sociais e comunitárias.","condições de vida e de trabalho.","condições socioeconômicas, culturais e ambientais gerais."],4,"O modelo vai de dentro (fatores individuais) para fora (macrodeterminantes). A camada mais externa são as condições socioeconômicas, culturais e ambientais gerais."],
+["q81","sus","Segundo a Constituição Federal de 1988, a participação da iniciativa privada no SUS",["é proibida.","é complementar, com preferência para entidades filantrópicas e sem fins lucrativos.","é prioritária sobre os serviços públicos.","depende apenas de autorização municipal.","é permitida somente para empresas estrangeiras."],1,"Art. 199: instituições privadas podem participar de forma complementar, mediante contrato ou convênio, com preferência às filantrópicas e sem fins lucrativos."],
+["q82","cir","A drenagem linfática do lábio inferior central e do mento segue primeiro para os linfonodos",["submandibulares.","submentonianos.","parotídeos.","retrofaríngeos.","occipitais."],1,"A região central do lábio inferior e do mento drena para os submentonianos; o resto da boca, principalmente para os submandibulares."],
+["q72","sus","O marco da Reforma Sanitária que firmou a saúde como direito de todos e dever do Estado, base do SUS, foi",["a Lei 8.080/1990.","a 8ª Conferência Nacional de Saúde, em 1986.","a Declaração de Alma-Ata, em 1978.","o Decreto 7.508/2011.","a criação do INAMPS."],1,"A 8ª Conferência (1986) consolidou as propostas da Reforma Sanitária, que entraram na Constituição de 1988."]
+];
+
+const F=[
+["f1","sis","Dose máxima de lidocaína 2% com epinefrina (Malamed)","7 mg/kg, até 500 mg. Tubete = 36 mg. (Andrade: 4,4 mg/kg, até 300 mg.)"],
+["f2","sis","Dose máxima de articaína 4%","7 mg/kg, até 500 mg. Tubete = 72 mg."],
+["f3","sis","Dose máxima de mepivacaína","6,6 mg/kg, até 400 mg (Malamed). Tubete de 3% = 54 mg."],
+["f4","sis","Dose máxima de prilocaína","8 mg/kg, até 600 mg (Malamed). Tubete de 3% = 54 mg."],
+["f5","sis","Dose máxima de bupivacaína","1,3 mg/kg, até 90 mg. Tubete de 0,5% = 9 mg."],
+["f6","sis","Epinefrina máxima: saudável e cardiopata","0,2 mg no saudável; 0,04 mg no cardiopata (≈ 2 tubetes a 1:100.000)."],
+["f7","sis","Anestésicos que causam metemoglobinemia","Prilocaína (o-toluidina), articaína em menor grau, benzocaína tópica. Antídoto: azul de metileno IV."],
+["f8","sis","Por que o anestésico falha em tecido inflamado?","pH ácido aumenta a forma ionizada; sobra menos base livre para atravessar a membrana do nervo."],
+["f9","sis","Anestésico de escolha na gestante","Lidocaína 2% com epinefrina 1:100.000."],
+["f10","sis","Por que a articaína tem meia-vida curta?","Tem grupo éster: é metabolizada no plasma pela pseudocolinesterase (~20 min)."],
+["f11","sis","Sinais de toxicidade por anestésico local, em ordem","Excitação do SNC (tremor, convulsão), depois depressão do SNC, bradicardia e hipotensão."],
+["f12","sis","Betabloqueador não seletivo + epinefrina","Hipertensão por ação α pura e bradicardia reflexa. Limitar epinefrina a 0,04 mg."],
+["f13","sis","Grupos de alto risco para endocardite","Prótese valvar ou material de reparo, endocardite prévia, cardiopatia congênita cianótica (não tratada ou corrigida com prótese), assistência ventricular."],
+["f14","sis","Profilaxia de endocardite: padrão","Amoxicilina 2 g VO (criança 50 mg/kg), 30–60 min antes."],
+["f15","sis","Profilaxia de endocardite: alérgico à penicilina","Azitromicina ou claritromicina 500 mg, ou doxiciclina 100 mg, ou cefalexina 2 g (sem anafilaxia). Clindamicina não é mais recomendada."],
+["f16","sis","ESC 2024: categorias de pressão","Não elevada < 120/70; elevada 120–139/70–89; hipertensão ≥ 140/90."],
+["f17","sis","ASA II x ASA III","II: doença leve sem limitação (HAS controlada). III: doença grave com limitação funcional (DM mal controlado, DPOC)."],
+["f18","sis","ASA IV","Doença grave com ameaça constante à vida: IAM ou AVC há menos de 3 meses, angina instável."],
+["f19","sis","Anafilaxia: dose de adrenalina","1 mg/ml IM no vasto lateral: 0,3–0,5 mg adulto; 0,01 mg/kg criança. Repetir a cada 5–15 min."],
+["f20","sis","Síncope vasovagal: conduta","Parar, posição supina com pernas elevadas, afrouxar roupas, O₂."],
+["f21","sis","Hipoglicemia: consciente x inconsciente","Consciente: 15–20 g de açúcar VO. Inconsciente: glicose 50% IV ou glucagon 1 mg IM."],
+["f22","sis","Suspeita de infarto no consultório","AAS 160–325 mg mastigado, O₂, chamar o SAMU (192). Angina: nitroglicerina sublingual."],
+["f23","sis","Hiperventilação: sinais e conduta","Parestesia perioral, espasmo carpopedal. Acalmar e respirar devagar; não dar O₂."],
+["f24","sis","Vitamina K e varfarina","Varfarina bloqueia os fatores dependentes de vitamina K: II, VII, IX, X."],
+["f25","sis","Varfarina e exodontia simples","Com INR estável até ~3,5, não suspender; hemostasia local (sutura, gelatina, ácido tranexâmico)."],
+["f26","sis","Von Willebrand: medicação","Desmopressina (DDAVP)."],
+["f27","sis","Hemofilia A x B","A: deficiência de fator VIII. B: fator IX."],
+["f28","sis","AINE em asmático","Evitar AAS e AINEs não seletivos (broncoespasmo). Preferir paracetamol."],
+["f29","sis","COX-2 seletivos: vantagem e risco","Menos lesão gástrica; mais risco cardiovascular. Ex.: celecoxibe, etoricoxibe."],
+["f30","sis","Receita para benzodiazepínico","Notificação de Receita B (azul), Portaria 344/1998, validade 30 dias. Antídoto: flumazenil."],
+["f31","cir","Le Fort I","Horizontal acima dos ápices (fratura de Guérin). Só o arco dentário superior e o palato se movem."],
+["f32","cir","Le Fort II","Piramidal: ossos nasais, processo frontal da maxila, assoalho e rebordo infraorbital, sutura zigomaticomaxilar. Maxila e nariz se movem juntos."],
+["f33","cir","Le Fort III","Disjunção craniofacial: frontonasal, frontozigomática, arco zigomático. Todo o terço médio móvel com os zigomas."],
+["f34","cir","NOE de Markowitz-Manson: tipos","I: fragmento central único com tendão cantal inserido. II: cominuição, tendão preso a fragmento. III: cominuição grave, tendão desinserido."],
+["f35","cir","Sinal clássico da fratura NOE","Telecanto traumático (aumento da distância intercantal)."],
+["f36","cir","Blow-out puro: músculo e sinais","Reto inferior encarcerado: diplopia na supraversão, enoftalmia, hipoestesia infraorbital. Teste de ducção forçada."],
+["f37","cir","Fratura de côndilo unilateral","Desvio para o lado fraturado; mordida aberta do lado oposto."],
+["f38","cir","Fratura de côndilo bilateral","Mordida aberta anterior e retrusão da mandíbula."],
+["f39","cir","Músculo que desloca o côndilo fraturado","Pterigoideo lateral: anterior e medial."],
+["f40","cir","Parassínfise bilateral: risco","Segmento anterior puxado para trás (genio-hióideo, genioglosso, digástrico): queda da língua e obstrução da via aérea."],
+["f41","cir","Espaço primário: 2º e 3º molares inferiores","Submandibular (ápices abaixo do milo-hióideo)."],
+["f42","cir","Espaço primário: pré-molares e 1º molar inferiores","Sublingual (ápices acima do milo-hióideo)."],
+["f43","cir","Espaço primário: canino superior","Canino ou infraorbital (ápice acima do levantador do ângulo da boca)."],
+["f44","cir","Angina de Ludwig","Celulite bilateral submandibular + sublingual + submentoniano. Prioridade: via aérea."],
+["f45","cir","Via da trombose do seio cavernoso","Veias angular e oftálmicas ou plexo pterigoideo, sem válvulas."],
+["f46","cir","Espaços de gravidade alta (Hupp)","Faríngeo lateral, retrofaríngeo, pré-traqueal. Extrema: pré-vertebral, mediastino, intracraniano."],
+["f47","cir","Quando o antibiótico é dispensável","Abscesso localizado drenado, pericoronarite leve, alveolite, em paciente saudável."],
+["f48","cir","Pell e Gregory: classe","Espaço no ramo: I cabe todo; II metade no ramo; III todo no ramo."],
+["f49","cir","Pell e Gregory: posição","Profundidade: A no plano oclusal; B entre o plano e a cervical do 2º molar; C abaixo da cervical."],
+["f50","cir","Winter: mais difícil na mandíbula","Distoangular. Mais comum: mesioangular. Na maxila, o distoangular é o mais fácil."],
+["f51","cir","Sinais radiográficos de proximidade com o canal","Escurecimento, desvio ou estreitamento da raiz; ápice bífido escuro; interrupção, desvio ou estreitamento do canal."],
+["f52","cir","Raízes divergentes: técnica","Odontossecção e remoção raiz por raiz."],
+["f53","cir","Princípios do retalho","Base mais larga que o ápice, sobre osso sadio, boa irrigação, relaxantes longe da eminência canina e do forame mentoniano."],
+["f54","cir","Fases da cicatrização","Inflamatória (0–5 d), proliferativa (3–21 d; fibroblastos, colágeno III), remodelação (meses; colágeno I)."],
+["f55","cir","Célula-chave da transição inflamação → proliferação","Macrófago (neutrófilos dominam as primeiras 24–48 h)."],
+["f56","cir","Primeira x segunda intenção","1ª: bordas aproximadas, cicatriz mínima. 2ª: ferida aberta, granulação e contração, cicatriz maior (alvéolo)."],
+["f57","cir","Hemostáticos locais","Esponja de gelatina, celulose oxidada, trombina tópica, ácido tranexâmico, cera para osso."],
+["f58","cir","Luxação da ATM: manobra","Nélaton: polegares nos molares, empurrar para baixo e para trás."],
+["f59","cir","Anquilose da ATM","Causa mais comum: trauma na infância. Leva a micrognatia. Tratamento: artroplastia em gap ou interposicional + fisioterapia."],
+["f60","cir","Imagem para posição do disco da ATM","Ressonância magnética."],
+["f61","cir","Função do pterigoideo lateral","Protrusão, abertura e lateralidade. Os outros três da mastigação elevam."],
+["f62","cir","Forame redondo x oval x espinhoso","Redondo: V2. Oval: V3. Espinhoso: artéria meníngea média."],
+["f63","cir","Fissura orbital superior","III, IV, V1, VI e veia oftálmica superior."],
+["f64","cir","Forame jugular e estilomastóideo","Jugular: IX, X, XI e veia jugular interna. Estilomastóideo: VII."],
+["f65","cir","Paladar dos 2/3 anteriores da língua","Corda do tímpano (VII), que viaja com o nervo lingual."],
+["f66","est","Cisto periodontal lateral","Lateral à raiz de dente vital, canino/pré-molares inferiores, adulto. Restos da lâmina dentária. Variante: botrioide."],
+["f67","est","Cisto radicular","O mais comum. Ápice de dente não vital. Restos de Malassez."],
+["f68","est","Cisto dentígero","Coroa de dente incluso, preso à junção amelocementária. 3º molar inferior. Pode virar ameloblastoma."],
+["f69","est","Ceratocisto: histologia","Epitélio paraceratinizado, fino, com camada basal em paliçada. Alta recidiva."],
+["f70","est","Ceratocisto: tratamento para reduzir recidiva","Enucleação com ostectomia periférica ou solução de Carnoy; marsupialização em lesões grandes."],
+["f71","est","Síndrome de Gorlin-Goltz","PTCH1. Múltiplos ceratocistos, carcinomas basocelulares, costela bífida, calcificação da foice, depressões palmoplantares."],
+["f72","est","Ameloblastoma multicístico","Mandíbula posterior, 30–60 anos, 'bolhas de sabão', reabsorção radicular, localmente agressivo."],
+["f73","est","Queilite actínica","Lábio inferior, sol, pele clara; perda do limite vermelhão-pele. Potencialmente maligna."],
+["f74","est","Leucoplasia","Placa branca de exclusão; biópsia obrigatória. Eritroplasia tem maior risco."],
+["f75","est","Locais mais comuns de CEC oral","Borda lateral posterior da língua e assoalho bucal."],
+["f76","est","TNM oral: T1, T2, T3","T1 ≤ 2 cm e DOI ≤ 5 mm. T2 ≤ 2 cm com DOI > 5, ou 2–4 cm com DOI ≤ 10. T3 > 4 cm ou DOI > 10 mm."],
+["f77","est","Sífilis primária na boca","Cancro duro: úlcera indolor, endurecida, ~3 semanas após o contato."],
+["f78","est","Sífilis secundária na boca","Placas mucosas, lesões palmoplantares, linfadenopatia."],
+["f79","est","Sífilis congênita: sinais dentários","Incisivos de Hutchinson e molares em amora. Tríade: dentes, ceratite intersticial, surdez."],
+["f80","est","VDRL x teste treponêmico","VDRL: quantitativo, acompanha tratamento. Treponêmico (FTA-Abs, teste rápido): fica reagente para sempre."],
+["f81","est","Leucoplasia pilosa","Epstein-Barr, borda lateral da língua, não sai à raspagem, HIV."],
+["f82","est","Sarcoma de Kaposi oral","HHV-8; mancha ou nódulo violáceo no palato ou gengiva; HIV."],
+["f83","est","Granuloma piogênico","Nódulo vermelho que sangra fácil; gengiva; comum na gestação."],
+["f84","est","Lesão reacional mais comum da boca","Fibroma traumático (na linha de oclusão da mucosa jugal)."],
+["f85","est","Pênfigo vulgar","Bolha intraepitelial, acantólise, anti-desmogleína 3, Nikolsky +, células de Tzanck."],
+["f86","est","Penfigoide das membranas mucosas","Bolha subepitelial; gengivite descamativa; risco ocular."],
+["f87","hosp","ONM estágios 1, 2 e 3","1: osso exposto sem sintomas. 2: com dor e infecção. 3: + fratura, fístula extraoral, comunicação com seio, osteólise até a borda inferior."],
+["f88","hosp","Maior risco de ONM","Ácido zoledrônico venoso e denosumabe em oncologia. Oral para osteoporose: risco baixo, sobe após ~4 anos."],
+["f89","hosp","Protocolo PENTO","Pentoxifilina + tocoferol (vitamina E). Com clodronato: PENTOCLO."],
+["f90","hosp","Osteorradionecrose: risco e prevenção","Mandíbula, dose > 60 Gy. Exodontias 2–3 semanas antes da radioterapia."],
+["f91","hosp","Prevenção de mucosite","Laser de baixa potência (fotobiomodulação)."],
+["f92","hosp","Cárie de radiação: prevenção","Flúor tópico diário (gel em moldeira), controle de dieta, saliva artificial."],
+["f93","hosp","Clorexidina 0,12% na UTI","Reduz pneumonia associada à ventilação mecânica."],
+["f94","ger","IADT 2020: tempos de contenção","2 semanas: avulsão, extrusiva, subluxação. 4 semanas: lateral, fratura radicular, fratura alveolar (radicular cervical até 4 meses)."],
+["f95","ger","Meios de transporte do dente avulsionado","Leite, soro fisiológico, saliva, HBSS. Nunca água."],
+["f96","ger","Avulsão de decíduo","Não reimplantar."],
+["f97","ger","Periodontite: estágios I a IV","I: 1–2 mm. II: 3–4 mm. III: ≥ 5 mm, perdeu até 4 dentes. IV: ≥ 5 mm, perdeu 5 ou mais, reabilitação complexa."],
+["f98","ger","Periodontite: graus","A < 0,25; B 0,25–1,0; C > 1,0 (% de perda óssea ÷ idade). Fumo ≥ 10/dia ou HbA1c ≥ 7% = C."],
+["f99","ger","Unidades Hounsfield","Ar −1000; água 0; osso cortical > +1000."],
+["f100","ger","TCFC x TC multislice","TCFC: menor dose, voxel isotrópico, bom para osso, sem HU confiável, ruim para tecido mole."],
+["f101","ger","Spaulding","Crítico → esterilização. Semicrítico → esterilização ou desinfecção de alto nível. Não crítico → desinfecção baixa/intermediária."],
+["f102","ger","NR-32 e agulhas","Proibido reencapar e desconectar com as mãos; descarte em recipiente rígido no local de uso."],
+["f103","ger","Penas do Código de Ética Odontológica","Advertência confidencial, censura confidencial, censura pública, suspensão até 30 dias, cassação (ad referendum do CFO); multa associada."],
+["f104","ger","Mecanismo principal do flúor","Efeito tópico: menos desmineralização, mais remineralização."],
+["f105","sus","Lei 8.080 x Lei 8.142","8.080: organização e funcionamento do SUS. 8.142: participação da comunidade e transferências financeiras."],
+["f106","sus","Conferência x Conselho de Saúde","Conferência: a cada 4 anos, propõe diretrizes. Conselho: permanente e deliberativo, 50% usuários."],
+["f107","sus","Portas de entrada (Decreto 7.508)","Atenção primária, urgência e emergência, atenção psicossocial, serviços especiais de acesso aberto."],
+["f108","sus","Princípios doutrinários x organizativos","Doutrinários: universalidade, integralidade, equidade. Organizativos: descentralização, regionalização, hierarquização, participação."],
+["f109","sus","Longitudinalidade","Vínculo da equipe com o usuário ao longo do tempo."],
+["f110","sus","Seis metas de segurança do paciente","Identificação, comunicação efetiva, medicamentos de alta vigilância, cirurgia segura, higiene das mãos, quedas e lesões por pressão."],
+["f111","sus","CEO tipos I, II, III","I: 3 cadeiras. II: 4–6. III: 7 ou mais."],
+["f112","sus","8ª Conferência Nacional de Saúde","1986; marco da Reforma Sanitária; saúde como direito de todos e dever do Estado."],
+["f113","sus","Normas de segurança do paciente","PNSP: Portaria 529/2013. Núcleo de Segurança do Paciente: RDC 36/2013."],
+["f114","sus","Vigilância em Saúde","Política Nacional de Vigilância em Saúde: Resolução CNS 588/2018."],
+["f115","sis","Mecanismo dos anestésicos locais","Bloqueiam canais de sódio voltagem-dependentes pelo lado interno da membrana; a forma não ionizada atravessa a membrana."],
+["f116","sis","Anestesia intraligamentar","Injeção sob pressão no ligamento periodontal, cerca de 0,2 ml por raiz. Útil quando o bloqueio falha e em hemofílicos."],
+["f117","sis","Angioedema: conduta","Se compromete a via aérea: adrenalina IM, como na anafilaxia; anti-histamínico e observação."],
+["f118","sis","Diabético: quando atender","Pela manhã, depois do café e da medicação. HbA1c ≥ 7% = controle ruim, mais infecção e cicatrização lenta."],
+["f119","sis","Receita de antibiótico","Receita de controle especial em duas vias (RDC 471/2021), validade de 10 dias."],
+["f120","sis","Antibiótico na infecção odontogênica","Amoxicilina 500 mg 8/8 h. Alérgico: clindamicina 300 mg 6/6 h ou azitromicina. Anaeróbios: associar metronidazol."],
+["f121","cir","Tempos cirúrgicos fundamentais","Diérese, hemostasia, exérese e síntese."],
+["f122","cir","Fórceps mais cobrados","150: superiores. 151: inferiores. 18R e 18L: molares superiores. 17 e 23 (chifre de vaca): molares inferiores. 69: raízes."],
+["f123","cir","Remoção de sutura na boca","Em geral 7 dias (5 a 7). Fio não absorvível mais usado: seda ou náilon."],
+["f124","cir","Alveolite","Dor intensa 3 a 5 dias após a exodontia, alvéolo vazio e mau odor. Irrigação suave, curativo e analgésico; sem curetagem agressiva."],
+["f125","cir","Implante: distâncias mínimas","3 mm entre implantes; 1,5 mm entre implante e dente."],
+["f126","cir","Densidade óssea de Misch","D1 cortical densa (mandíbula anterior) até D4 trabecular fino (maxila posterior)."],
+["f127","cir","Comunicação buco-sinusal (Hupp)","Até 2 mm: coágulo e cuidados. 2 a 6 mm: sutura em X e cuidados. 7 mm ou mais: fechamento com retalho."],
+["f128","cir","Drenagem venosa da face","Veia facial → jugular interna. Plexo pterigoideo e veias oftálmicas comunicam com o seio cavernoso."],
+["f129","est","Lúpus na boca","Lesões discoides com centro eritematoso e estrias brancas irradiadas; úlceras no palato."],
+["f130","est","Líquen plano","Estrias de Wickham bilaterais na mucosa jugal; forma erosiva dói e precisa de corticoide tópico."],
+["f131","est","Hiperplasia gengival medicamentosa","Fenitoína, ciclosporina e bloqueadores de canal de cálcio (nifedipino, anlodipino)."],
+["f132","est","Biópsia incisional x excisional","Incisional: parte de lesão grande ou suspeita de malignidade. Excisional: lesão pequena, aparentemente benigna, removida inteira."],
+["f133","est","Lesões exclusivas da gengiva","Granuloma piogênico, lesão periférica de células gigantes e fibroma ossificante periférico."],
+["f134","hosp","Bifosfonato oral e cirurgia (AAOMS 2022)","Mais de 4 anos de uso ou uso com corticoide: considerar, com o médico, suspender cerca de 2 meses antes da cirurgia."],
+["f135","ger","Hipossalivação no idoso","A causa principal são os medicamentos (anti-hipertensivos, antidepressivos). Aumenta cárie radicular e candidose."],
+["f136","ger","Paciente com Alzheimer","Consultas curtas, de manhã, com o cuidador; prevenção intensiva enquanto ainda colabora."],
+["f137","ger","Paciente com Parkinson","Atender cerca de 1 hora após a dose de levodopa; tremor dificulta a higiene; sialorreia ou xerostomia."],
+["f138","ger","Etapas do processamento de produtos","Limpeza, inspeção, preparo e acondicionamento, esterilização e armazenamento, com rastreabilidade (RDC 1002/2025)."],
+["f139","ger","Retirada do EPI","Começa pelas luvas (mais contaminadas) e termina pela máscara, com higiene das mãos no fim."],
+["f140","ger","Atestado pelo cirurgião-dentista","Pode atestar estado de saúde e afastamento no âmbito da odontologia (Lei 5.081/1966)."],
+["f141","ger","Dieta e cárie","A frequência de consumo de açúcar pesa mais que a quantidade total."],
+["f142","ger","Dose provavelmente tóxica de flúor","5 mg de flúor por kg: exige atendimento de urgência (dar leite ou cálcio)."],
+["f143","ger","Fluorose dentária","Ingestão crônica de flúor acima de cerca de 0,05–0,07 mg/kg/dia durante a formação do esmalte."],
+["f144","sus","Política Nacional de Humanização","HumanizaSUS (2003): acolhimento, clínica ampliada, cogestão, ambiência."],
+["f145","sus","Educação Permanente em Saúde","Aprendizagem no trabalho, a partir dos problemas do serviço (Portaria 198/2004)."],
+["f146","sus","Consultório na Rua","Equipes da atenção primária para pessoas em situação de rua, previstas na PNAB."],
+["f147","sus","Redes de Atenção à Saúde","Portaria 4.279/2010. A atenção primária é o centro de comunicação e coordena o cuidado."],
+["f148","sus","Políticas para populações específicas","População negra: Portaria 992/2009. LGBT: Portaria 2.836/2011. Também há políticas para idosos e para populações do campo, floresta e águas."],
+["f149","sus","Princípios da bioética","Autonomia, beneficência, não maleficência e justiça."],
+["f150","sis","Alveolar superior posterior: o que anestesia e o risco","Molares superiores (a raiz mesiovestibular do 1º molar pode ficar de fora). Risco: hematoma pelo plexo pterigoideo."],
+["f151","sis","Alveolar superior médio","Pré-molares superiores e raiz mesiovestibular do 1º molar. O nervo só existe em cerca de 28% das pessoas."],
+["f152","sis","Bloqueio infraorbital","Incisivos, canino e (quase sempre) pré-molares superiores, mais pálpebra inferior, asa do nariz e lábio superior."],
+["f153","sis","Bloqueio nasopalatino","Palato anterior de canino a canino. É a técnica mais dolorosa."],
+["f154","sis","Bloqueio palatino maior","Palato posterior do lado injetado, até a altura do canino ou 1º pré-molar."],
+["f155","sis","Bloqueio do alveolar inferior: o que anestesia","Dentes inferiores até a linha média, corpo da mandíbula, mucosa vestibular à frente do 1º molar, lábio inferior; com o lingual, 2/3 anteriores da língua e assoalho."],
+["f156","sis","Alveolar inferior: falha e paralisia facial","Falha mais comum: agulha baixa demais (abaixo do forame). Paralisia facial transitória: agulha posterior demais, na parótida."],
+["f157","sis","Nervo bucal (longo)","Mucosa e gengiva vestibular dos molares inferiores. Não vem com o bloqueio do alveolar inferior convencional."],
+["f158","sis","Técnica de Gow-Gates","Boca bem aberta, alvo no colo do côndilo. Pega alveolar inferior, lingual, milo-hióideo, mentoniano, incisivo, auriculotemporal e quase sempre o bucal."],
+["f159","sis","Técnica de Vazirani-Akinosi","Boca fechada. Indicada com trismo ou abertura limitada."],
+["f160","sis","Mentoniano x incisivo","Forame entre os pré-molares inferiores. Mentoniano: lábio e mucosa. Incisivo: polpa dos pré-molares aos incisivos."],
+["f161","sis","Ésteres x amidas","Ésteres (procaína, benzocaína, tetracaína): pseudocolinesterase do plasma, mais alergia (PABA). Amidas: fígado (prilocaína também no pulmão)."],
+["f162","sis","pKa e latência","Quanto mais perto o pKa do pH do tecido, mais base livre e início mais rápido. Mepivacaína 7,6 < lidocaína 7,7 < articaína 7,8 < prilocaína 7,9 < bupivacaína 8,1."],
+["f163","sis","Lipossolubilidade x ligação proteica","Lipossolubilidade = potência. Ligação a proteínas = duração (bupivacaína alta nos dois)."],
+["f164","sis","Ordem de perda de função na anestesia","Dor, temperatura, tato, propriocepção e por último tônus muscular."],
+["f165","sis","Quanto do nervo precisa ser banhado","Cerca de 3 nodos de Ranvier (8 a 10 mm) em fibras mielinizadas."],
+["f166","sis","Funções do vasoconstritor","Diminui absorção e toxicidade, aumenta duração e reduz sangramento."],
+["f167","cir","Ramos da carótida externa","Tireoidea superior, faríngea ascendente, lingual, facial, occipital, auricular posterior e os terminais temporal superficial e maxilar."],
+["f168","cir","Ramos da artéria maxilar mais cobrados","Alveolar inferior, meníngea média, alveolar superior posterior, infraorbital, palatina descendente, esfenopalatina."],
+["f169","cir","Epistaxe posterior","Artéria esfenopalatina (ramo da maxilar)."],
+["f170","cir","Veia retromandibular","União da temporal superficial com a maxilar; o ramo anterior se junta à facial."],
+["f171","cir","Linfonodos da boca","Lábio inferior central e mento: submentonianos. Maior parte da boca: submandibulares. Depois, cadeia cervical profunda (jugulodigástrico)."],
+["f172","cir","Ramos de V2 na boca","Alveolares superiores (posterior, médio, anterior), infraorbital, palatino maior, nasopalatino."],
+["f173","cir","Ramos de V3","Alveolar inferior, lingual, bucal, auriculotemporal, massetérico, milo-hióideo e ramos para os músculos da mastigação."],
+["f174","cir","Nervo milo-hióideo","Ramo do alveolar inferior (V3): motor do milo-hióideo e do ventre anterior do digástrico."],
+["f175","cir","Inervação motora da língua","Hipoglosso (XII) para todos, exceto o palatoglosso, que é do vago (X)."],
+["f176","cir","Terço posterior da língua","Glossofaríngeo (IX): sensibilidade geral e paladar."],
+["f177","sus","Determinantes sociais: modelo de Dahlgren e Whitehead","Camadas de dentro para fora: idade, sexo e genética; estilo de vida; redes sociais e comunitárias; condições de vida e trabalho; condições socioeconômicas, culturais e ambientais gerais."],
+["f178","sus","Constituição, art. 196","Saúde é direito de todos e dever do Estado, garantida por políticas sociais e econômicas, com acesso universal e igualitário."],
+["f179","sus","Constituição, arts. 198 e 199","198: rede regionalizada e hierarquizada; descentralização, atendimento integral, participação da comunidade. 199: iniciativa privada atua de forma complementar, com preferência a filantrópicas e sem fins lucrativos."]
+];
+
+Q.forEach(q=>{const o=q[3];q[3]=q[4];q[4]=o});
+const ORD=new Set(["q31","q37","q43","q47","q50","q55","q56","q57","q59","q60","q71"]);
+const P={};
+Q.forEach(q=>{let h=0;for(const c of q[0]+"enare")h=(h*31+c.charCodeAt(0))>>>0;const p=[0,1,2,3,4];
+ if(!ORD.has(q[0]))for(let i=4;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[p[i],p[j]]=[p[j],p[i]]}
+ P[q[0]]=p});
+const L5="ABCDE", letter=q=>L5[P[q[0]].indexOf(q[3])];
+const P2=new Set("f85 f86 f94 f95 f96 f97 f98 f99 f100 f101 f102 f103 f104 f125 f126 f129 f130 f135 f136 f137 f138 f139 f140 f141 f142 f143".split(" "));
+const prio=f=>P2.has(f[0])?2:1;
+const VI=new Set("f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f61 f62 f63 f64 f65 f108 f115 f116 f128 f150 f151 f152 f153 f154 f155 f156 f157 f158 f159 f160 f161 f162 f163 f164 f165 f166 f167 f168 f169 f170 f171 f172 f173 f174 f175 f176 f177 f178 f179 q22 q23 q37 q38 q39 q68 q73 q74 q75 q76 q77 q78 q79 q80 q81 q82".split(" "));
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diffD=(a,b)=>Math.round((pd(a)-pd(b))/864e5);
+const TODAY=ymd(new Date());
+const START="2027-01-04";
+const INT={1:1,2:3,3:7,4:14,5:30,6:60};
+
+/* Plano: aulas por semana [título, área, resumo] — seg, ter, qui */
+const AU={
+2:[["EAD M2: Técnicas Anestésicas Extrabucais (terminar)","sis","r-anest"],["EAD M2: Complicações Locais","sis","r-anest"],["EAD M2: Complicações Sistêmicas","sis","r-anest"]],
+3:[["EAD M2: Emergências – Introdução, Sinais Vitais e Perda de Consciência","sis","r-emerg"],["EAD M2: Emergências – Dificuldade Respiratória e Alterações do Nível de Consciência","sis","r-emerg"],["EAD M2: Emergências – Convulsões e Alergia","sis","r-emerg"]],
+4:[["EAD M2: Emergências – Dor Torácica e RCP","sis","r-emerg"],["EAD M4: Vias de Administração, Farmacocinética e Farmacodinâmica","sis","r-farma"],["EAD M4: AINEs e Corticoides","sis","r-farma"]],
+5:[["EAD M4: Analgésicos e Opioides","sis","r-farma"],["EAD M4: Relaxantes Musculares e Normas de Prescrição","sis","r-farma"],["EAD M4: Antibióticos","sis","r-farma"]],
+6:[["EAD M4: Antifúngicos e Antivirais","sis","r-farma"],["EAD M4: Bifosfonatos","hosp","r-hosp"],["EAD M4: Sedativos e Ansiolíticos","sis","r-farma"]],
+7:[["EAD M4: Interações Medicamentosas","sis","r-farma"],["EAD M4: PCS Hipertensão Arterial","sis","r-sist"],["EAD M4: PCS Doenças Hematológicas","sis","r-sist"]],
+8:[["EAD M4: PCS Endocrinopatias","sis","r-sist"],["EAD M4: PCS Distúrbios Hepáticos","sis","r-sist"],["EAD: Revisão Farol dos Módulos 2 e 4","sis","r-sist"]],
+9:[["EAD M3: Princípios Básicos e Reparação das Feridas","cir","r-exo"],["EAD M3: Conceitos Fundamentais e Avaliação Pré-Operatória","cir","r-exo"],["EAD M3: Avaliação Clínica e Radiográfica","cir","r-exo"]],
+10:[["EAD M3: Princípios de Exodontias Complexas","cir","r-exo"],["EAD M3: Parâmetros Radiográficos de Rood e Técnicas","cir","r-exo"],["EAD M3: Infecções – Progressão e Espaços Fasciais","cir","r-inf"]],
+11:[["EAD M3: Infecções – Tratamento e Infecções Complexas","cir","r-inf"],["EAD: Revisão Farol do Módulo 3","cir","r-inf"],["EAD: Mapas Mentais dos Módulos 2, 3 e 4","cir","r-exo"]],
+12:[["EAD M6: Lesões Fundamentais","est","r-estoma"],["EAD M6: Princípios de Biópsia","est","r-estoma"],["EAD M6: Cistos Odontogênicos","est","r-pato"]],
+13:[["EAD M6: Tumores Odontogênicos","est","r-pato"],["EAD M6: Síndromes do Complexo Maxilofacial","est","r-pato"],["EAD M6: Doenças Bacterianas","est","r-estoma"]],
+14:[["EAD M6: Lesões Pré-Malignas","est","r-estoma"],["EAD M6: Lesões Malignas e Estadiamento","est","r-estoma"],["EAD M6: Doenças Dermatológicas e Hematológicas","est","r-estoma"]],
+15:[["Extensivo ENARE: Doenças Fúngicas","est","r-estoma"],["Extensivo ENARE: Doenças Bacterianas","est","r-estoma"],["Extensivo ENARE: Doenças Virais","est","r-estoma"]],
+16:[["EAD M6: Doenças das Glândulas Salivares","est","r-pato"],["EAD M6: Patologias Ósseas","est","r-pato"],["EAD: Revisão Farol do Módulo 6","est","r-pato"]],
+17:[["Aulas Online: Odontologia Hospitalar","hosp","r-hosp"],["Extensivo ENARE: Atenção aos Pacientes Oncológicos","hosp","r-hosp"],["Aulas Online: Odontogeriatria, Gestação, Puerpério e Amamentação","ger","r-sist"]],
+18:[["EAD: Mapas Mentais do Módulo 6","est","r-pato"]],
+19:[["EAD M5: ATLS","cir","r-trauma"],["EAD M5: Fratura de Maxila","cir","r-trauma"],["EAD M5: Fratura NOE","cir","r-trauma"]],
+20:[["EAD M5: Complexo Zigomático-Orbitário","cir","r-trauma"],["EAD M5: Fratura de Órbita","cir","r-trauma"],["EAD M5: Fratura de Mandíbula","cir","r-trauma"]],
+21:[["EAD M5: Osso Frontal, Panfacial, Pediátrica e Trauma Dentoalveolar","ger","r-iadt"],["EAD: Revisão Farol do Módulo 5","cir","r-trauma"],["Aulas Online: FlashCards, Palavras-Chave e Estatísticas (Trauma)","cir","r-trauma"]],
+22:[["EAD M7: ATM – Anatomia e Fisiopatologia","cir","r-anat"],["EAD M7: Tratamento das Disfunções da ATM","cir","r-anat"],["EAD M7: Doenças Terminais, Hipo e Hipermobilidade","cir","r-anat"]],
+23:[["Extensivo ENARE: Periodontia – Parte 1","ger","r-perio"],["Extensivo ENARE: Periodontia – Parte 2","ger","r-perio"],["Extensivo ENARE: Periodontia – Parte 3","ger","r-perio"]],
+24:[["Extensivo ENARE: Periodontia – Parte 4","ger","r-perio"],["Extensivo ENARE: Cariologia – Parte 1","ger","r-perio"],["Extensivo ENARE: Cariologia – Parte 2","ger","r-perio"]],
+25:[["Extensivo ENARE: Cariologia – Parte 3","ger","r-perio"],["Extensivo ENARE: Biossegurança – Parte 1","ger","r-bio"],["Extensivo ENARE: Biossegurança – Parte 2","ger","r-bio"]],
+26:[["Extensivo ENARE: Biossegurança – Parte 3","ger","r-bio"],["Aulas Online: Tomografia Computadorizada e Ressonância Magnética","ger","r-bio"],["EAD M1: Mapas Mentais","cir","r-anat"]],
+27:[["EAD: Mapas Mentais dos Módulos 5 e 7","cir","r-trauma"]]
+};
+const SUS=["Evolução Histórica e Construção do SUS","Constituição Federal de 1988","Lei Orgânica, APS e ESF (1 de 2)","Lei Orgânica, APS e ESF (2 de 2)","Financiamento APS, Previne Brasil e Vigilância (1 de 3)","Financiamento APS, Previne Brasil e Vigilância (2 de 3)","Financiamento APS, Previne Brasil e Vigilância (3 de 3)","Epidemiologia (1 de 2)","Epidemiologia (2 de 2)","Decreto 7508, RAS e PET (1 de 3)","Decreto 7508, RAS e PET (2 de 3)","Decreto 7508, RAS e PET (3 de 3)","Políticas Nacionais de Educação e RAS (1 de 3)","Políticas Nacionais de Educação e RAS (2 de 3)","Políticas Nacionais de Educação e RAS (3 de 3)","Atenção Hospitalar e Humanização (1 de 2)","Atenção Hospitalar e Humanização (2 de 2)","PNAB, Ética, Bioética e Código de Ética (1 de 3)","PNAB, Ética, Bioética e Código de Ética (2 de 3)","PNAB, Ética, Bioética e Código de Ética (3 de 3)","Segurança do Paciente, Medicalização, RH e Avaliação (1 de 3)","Segurança do Paciente, Medicalização, RH e Avaliação (2 de 3)","Segurança do Paciente, Medicalização, RH e Avaliação (3 de 3)","Revisão Farol","E-Book RevisaSUS"];
+const QA=w=>w===1||w===18?"all":w<=8?"sis":w<=11?"cir":w<=16?"est":w===17?"hosp":w<=22?"cir":w<=27?"ger":"sus";
+const SIM={29:"Prova FGV 2026 refeita",30:"E-book ENARE (FGV)",31:"Banco de questões desta página",32:"Prova FGV 2024 refeita",33:"E-book ENARE (FGV)",34:"Prova FGV 2025 refeita"};
+const DAYS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const fmt=s=>{const d=pd(s);return DAYS[d.getDay()].toLowerCase()+", "+d.getDate()+" de "+MES[d.getMonth()]};
+
+/* Todas as aulas com data planejada */
+const AULAS=[];
+for(const w in AU)AU[w].forEach((a,i)=>AULAS.push({id:"w"+w+"a"+i,t:a[0],area:a[1],r:a[2],date:addD(START,(w-1)*7+[0,1,3][i])}));
+SUS.forEach((t,i)=>AULAS.push({id:"sus"+i,t:"RevisaSUS: "+t,area:"sus",r:"r-sus",date:addD(START,i*7+5)}));
+AULAS.sort((a,b)=>a.date<b.date?-1:1);
+const weekOf=s=>Math.floor(diffD(s,START)/7)+1;
+
+/* Estado: local + nuvem */
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+const S={ans:load("enare-q-v1"),box:load("enare-fc-v2"),aula:load("enare-aula-v1"),rev:load("enare-rev-v1"),task:load("enare-task-v1")};
+const LK={ans:"enare-q-v1",box:"enare-fc-v2",aula:"enare-aula-v1",rev:"enare-rev-v1",task:"enare-task-v1"};
+{const old=load("enare-fc-v1");for(const k in old)if(!(k in S.box))S.box[k]=[old[k],TODAY]}
+let db=null,uid=null;const timers={};
+function save(kind){
+ try{localStorage.setItem(LK[kind],JSON.stringify(S[kind]))}catch(e){}
+ if(!db||!uid)return;clearTimeout(timers[kind]);
+ timers[kind]=setTimeout(()=>db.doc("data/users/"+uid+"/"+kind).set({v:S[kind]}).then(()=>setSync("Progresso salvo na sua conta")).catch(()=>setSync("Não consegui salvar na conta; ficou salvo neste navegador")),800);
+}
+const setSync=t=>{$("sync").textContent=t};
+(async()=>{
+ try{
+  const [d,u]=await Promise.all([window.claude?.use?.("db"),window.claude?.use?.("user")]);
+  if(!d||!u){setSync("Progresso salvo neste aparelho. Salve um backup de vez em quando.");return}
+  const id=await u.id(); if(!id){setSync("Entre na sua conta para salvar o progresso");return}
+  db=d;uid=id;
+  for(const kind of Object.keys(LK)){
+   const snap=await db.doc("data/users/"+uid+"/"+kind).get();
+   if(snap.metadata?.fromCache&&!snap.exists)continue;
+   const remote=snap.exists?(snap.data().v||{}):{};
+   let changed=false;
+   for(const k in S[kind])if(!(k in remote)){remote[k]=S[kind][k];changed=true}
+   S[kind]=Object.assign({},remote);
+   try{localStorage.setItem(LK[kind],JSON.stringify(S[kind]))}catch(e){}
+   if(changed)save(kind);
+  }
+  setSync("Progresso salvo na sua conta: abre igual em qualquer navegador");
+  drawAll();
+ }catch(e){setSync("Progresso salvo neste aparelho. Salve um backup de vez em quando.")}
+})();
+
+const st=Object.assign({view:"hoje",qt:"all",qf:"all",qi:0,ft:"all",fp:"hoje",show:false,fcur:null},window.claude?.hot?.data||{});
+window.claude?.hot?.snapshot?.(()=>st);
+const opts=n=>'<option value="all">Todas as áreas ('+n+')</option>';
+const fillSel=(id,arr)=>{$(id).innerHTML=opts(arr.length)+Object.entries(AREAS).map(([k,v])=>'<option value="'+k+'">'+v+' ('+arr.filter(x=>x[1]===k).length+')</option>').join("")};
+fillSel("qt",Q);fillSel("ft",F);
+
+/* Flashcards com datas */
+const bx=f=>S.box[f[0]]||null;
+const studied=()=>{const a=new Set();AULAS.forEach(x=>{if(S.aula[x.id])a.add(x.area)});return a};
+function dueList(){
+ const areas=studied(), w=weekOf(TODAY);
+ const due=F.filter(f=>{const b=bx(f);return b&&b[1]<=TODAY});
+ const newToday=+(S.task[TODAY+"|new"]||0);
+ const fresh=F.filter(f=>!bx(f)&&(VI.has(f[0])||areas.has(f[1])||(w<1&&false)));
+ return due.concat(fresh.slice(0,Math.max(0,20-newToday)));
+}
+function fList(){
+ const base=st.fp==="hoje"?dueList():F.filter(f=>st.fp==="all"||(st.fp==="vi"?VI.has(f[0]):String(prio(f))===st.fp));
+ return base.filter(f=>st.ft==="all"||f[1]===st.ft);
+}
+function fPick(){
+ const L=fList(); if(!L.length)return null;
+ const lv=f=>(bx(f)||[0])[0];
+ const min=Math.min(...L.map(lv));
+ const pool=L.filter(f=>lv(f)===min&&f[0]!==st.fcur);
+ const c=(pool.length?pool:L)[Math.floor(Math.random()*(pool.length||L.length))];
+ return c[0];
+}
+function fDraw(){
+ if(!st.fcur||!fList().some(f=>f[0]===st.fcur))st.fcur=fPick();
+ const f=F.find(x=>x[0]===st.fcur);
+ if(!f){$("fcbox").innerHTML='<span class="tag">Tudo em dia</span><p class="front">'+(st.fp==="hoje"?'Nenhum cartão para hoje nesta área.':'Sem cartões neste filtro.')+'</p><p class="muted">Os cartões novos aparecem conforme você marca as aulas como vistas na aba Hoje. Para estudar mais, troque o filtro para outra opção.</p>';fBars();return}
+ const b=bx(f)?bx(f)[0]:0;
+ $("fcbox").innerHTML='<span class="tag">'+AREAS[f[1]]+' · '+(prio(f)===1?'caiu nas 3 provas':'caiu em 2 de 3')+' · '+(b?'caixa '+b:'novo')+'</span><p class="front">'+f[2]+'</p>'+
+  (st.show?'<div class="back">'+f[3]+'</div><div class="row"><button id="f0">Errei</button><button id="f1">Quase</button><button class="pri" id="f2">Acertei</button></div>':'<div class="row"><button class="pri" id="fshow">Mostrar resposta</button><span class="muted">'+fList().length+' neste filtro</span></div>');
+ fBars();
+}
+function fBars(){
+ const L=F.filter(f=>st.ft==="all"||f[1]===st.ft), n=[0,1,2,3,4,5].map(k=>L.filter(f=>Math.min((bx(f)||[0])[0],5)===k).length);
+ $("fbars").innerHTML=n.map((c,i)=>'<div><span><span>'+(i?'Caixa '+i+(i===5?' ou mais':''):'Ainda não vistos')+'</span><span>'+c+'</span></span><div class="bar"><i class="'+(i===1?'r':'')+'" style="width:'+(L.length?100*c/L.length:0)+'%"></i></div></div>').join("");
+ stats();
+}
+$("fcbox").addEventListener("click",e=>{
+ const id=e.target.id, f=st.fcur;
+ if(id==="fshow"){st.show=true;fDraw();return}
+ if(/^f[012]$/.test(id)){
+  const was=S.box[f], b=was?was[0]:0;
+  if(!was){S.task[TODAY+"|new"]=(+(S.task[TODAY+"|new"]||0))+1;save("task")}
+  const nb=id==="f0"?1:id==="f1"?Math.max(b,1):Math.min(b+1,6);
+  S.box[f]=[nb,id==="f0"?TODAY:addD(TODAY,id==="f1"?1:INT[nb])];
+  save("box");st.show=false;st.fcur=fPick();fDraw();hDraw();
+ }
+});
+$("ft").onchange=e=>{st.ft=e.target.value;st.fcur=null;st.show=false;fDraw()};
+$("fp").onchange=e=>{st.fp=e.target.value;st.fcur=null;st.show=false;fDraw()};
+$("fcopy").onclick=async()=>{const L=fList(),t=L.map(f=>f[2]+"\t"+f[3]).join("\n");
+ try{await navigator.clipboard.writeText(t);$("fmsg").textContent=L.length+" cartões copiados. No Anki: cole num arquivo .txt e use Arquivo > Importar, separador tabulação."}catch(e){$("fmsg").textContent="Não deu para copiar neste navegador."}};
+$("freset").onclick=()=>{fList().forEach(f=>delete S.box[f[0]]);save("box");st.fcur=null;st.show=false;fDraw()};
+addEventListener("keydown",e=>{
+ if(st.view!=="flashcards"||/SELECT|INPUT|BUTTON/.test(document.activeElement?.tagName))return;
+ if(e.key===" "&&!st.show){e.preventDefault();st.show=true;fDraw()}
+});
+
+/* Questões */
+const ans=new Proxy({}, {get:(_,k)=>S.ans[k],has:(_,k)=>k in S.ans,ownKeys:()=>Reflect.ownKeys(S.ans),getOwnPropertyDescriptor:(_,k)=>Reflect.getOwnPropertyDescriptor(S.ans,k)});
+function stats(){
+ const done=Object.keys(S.ans).length, right=Q.filter(q=>S.ans[q[0]]===q[3]).length;
+ const seen=AULAS.filter(a=>S.aula[a.id]).length;
+ $("stats").innerHTML=[[seen+" de "+AULAS.length,"aulas do plano feitas"],[done?Math.round(100*right/done)+"%":"—","acerto nas questões"],[dueList().length,"flashcards para hoje"],[revDue().length,"revisões para hoje"]].map(([b,s])=>'<div><b>'+b+'</b><span>'+s+'</span></div>').join("");
+}
+function qList(){
+ return Q.filter(q=>(st.qt==="all"||q[1]===st.qt)&&(st.qf==="all"||(st.qf==="new"&&!(q[0] in S.ans))||(st.qf==="wrong"&&q[0] in S.ans&&S.ans[q[0]]!==q[3])||(st.qf==="vi"&&VI.has(q[0]))));
+}
+function qDraw(){
+ const L=qList();
+ if(!L.length){$("qbox").innerHTML='<p class="front">Nenhuma questão neste filtro.</p><p class="muted">Troque a área ou o filtro acima.</p>';qBars();return}
+ if(st.qi>=L.length)st.qi=0;
+ const q=L[st.qi], a=S.ans[q[0]], did=a!==undefined;
+ $("qbox").innerHTML='<span class="tag">'+AREAS[q[1]]+' · '+(st.qi+1)+' de '+L.length+'</span><p class="stem">'+q[2]+'</p>'+
+  P[q[0]].map((i,k)=>'<button class="opt'+(did&&i===q[3]?' ok':'')+(did&&i===a&&a!==q[3]?' no':'')+'" data-i="'+i+'"'+(did?' aria-disabled="true"':'')+'><b>'+L5[k]+')</b><span>'+q[4][i]+'</span></button>').join("")+
+  (did?'<div class="com"><b>'+(a===q[3]?'Correta. ':'Gabarito: '+letter(q)+'. ')+'</b>'+q[5]+'</div>':'')+
+  '<div class="row"><button id="qprev">Anterior</button><button class="pri" id="qnext">Próxima</button></div>';
+ qBars();
+}
+function qBars(){
+ $("qbars").innerHTML=Object.entries(AREAS).map(([k,v])=>{const L=Q.filter(q=>q[1]===k),d=L.filter(q=>q[0] in S.ans),r=d.filter(q=>S.ans[q[0]]===q[3]).length,p=d.length?Math.round(100*r/d.length):0;
+  return '<div><span><span>'+v+'</span><span>'+(d.length?p+'% de '+d.length:'0 de '+L.length)+'</span></span><div class="bar"><i class="'+(d.length&&p<60?'r':'')+'" style="width:'+p+'%"></i></div></div>'}).join("");
+ stats();
+}
+$("qbox").addEventListener("click",e=>{
+ const o=e.target.closest(".opt"), L=qList(), q=L[st.qi];
+ if(o&&q&&!(q[0] in S.ans)){S.ans[q[0]]=+o.dataset.i;save("ans");qDraw();return}
+ if(e.target.id==="qnext"){st.qi=(st.qi+1)%L.length;qDraw()}
+ if(e.target.id==="qprev"){st.qi=(st.qi-1+L.length)%L.length;qDraw()}
+});
+$("qt").onchange=e=>{st.qt=e.target.value;st.qi=0;qDraw()};
+$("qf").onchange=e=>{st.qf=e.target.value;st.qi=0;qDraw()};
+$("qreset").onclick=()=>{Q.filter(q=>st.qt==="all"||q[1]===st.qt).forEach(q=>delete S.ans[q[0]]);save("ans");st.qi=0;qDraw()};
+
+/* Hoje */
+function revDue(){
+ const out=[];
+ AULAS.forEach(a=>{const d=S.aula[a.id];if(!d)return;let pick=null;[1,7,30].forEach(k=>{const due=addD(d,k);if(due<=TODAY&&!S.rev[a.id+"|"+k])pick={a,k,due}});if(pick)out.push(pick)});
+ return out;
+}
+function tasksFor(day){
+ const w=weekOf(day), dow=pd(day).getDay(), L=[];
+ if(w<1||w>36)return L;
+ const aulasDay=AULAS.filter(a=>a.date===day);
+ aulasDay.forEach(a=>L.push({kind:"aula",a}));
+ if(w===1&&dow>=1&&dow<=4)L.push({kind:"task",k:"diag",t:"Prova FGV 2026 (diagnóstico): questões "+((dow-1)*25+1)+" a "+dow*25+", sem consulta, marcando o tempo"});
+ if(w===1&&dow===5)L.push({kind:"task",k:"diag5",t:"Corrigir o diagnóstico e anotar as áreas com menos de 50% de acerto"});
+ if(w>=2&&w<=28&&dow===3)L.push({kind:"task",k:"q",t:"15 questões de "+(QA(w)==="all"?"todas as áreas":AREAS[QA(w)])+", com correção",go:["questoes",QA(w),"new"]});
+ if(w>=2&&w<=28&&dow===5)L.push({kind:"task",k:"q",t:"15 questões mistas, com correção, e caderno de erros",go:["questoes","all","new"]});
+ if(w<=25&&dow===6)L.push({kind:"task",k:"qs",t:"10 questões de SUS",go:["questoes","sus","new"]});
+ if(w===18&&dow>=2&&dow<=5)L.push({kind:"task",k:"sim",t:"Prova FGV 2025: questões "+((dow-2)*25+1)+" a "+(dow-1)*25});
+ if(w===27&&dow>=2&&dow<=5)L.push({kind:"task",k:"sim",t:"Prova FGV 2024: questões "+((dow-2)*25+1)+" a "+(dow-1)*25});
+ if(w===28&&dow>=1&&dow<=5)L.push({kind:"task",k:"err",t:"Caderno de erros e 15 questões de SUS",go:["questoes","sus","all"]});
+ if(SIM[w]&&dow>=1&&dow<=4)L.push({kind:"task",k:"sim",t:"Simulado ("+SIM[w]+"): questões "+((dow-1)*25+1)+" a "+dow*25});
+ if(SIM[w]&&dow===5)L.push({kind:"task",k:"cor",t:"Corrigir o simulado e anotar os erros por área"});
+ if(SIM[w]&&dow===6)L.push({kind:"task",k:"ref",t:"Reforço da área mais fraca do simulado: resumo e flashcards dela"});
+ if(w===33&&dow===0)L.push({kind:"task",k:"full",t:"Prova inteira de uma vez, no tempo oficial"});
+ if(w===35&&dow>=1&&dow<=6)L.push({kind:"task",k:"fin",t:"Resumos, flashcards e caderno de erros (sem conteúdo novo)"});
+ if(w===36&&dow>=1&&dow<=5)L.push({kind:"task",k:"fin",t:"Tabelas de doses, profilaxias, classificações e leis do SUS"});
+ if(w===36&&dow===0)L.push({kind:"task",k:"prova",t:"Dia da prova (data estimada). Boa prova!"});
+ return L;
+}
+const chk=(id,on,label)=>'<label class="it"><input type="checkbox" id="'+id+'"'+(on?' checked':'')+'><span>'+label+'</span></label>';
+function hDraw(){
+ const w=weekOf(TODAY), late=AULAS.filter(a=>a.date<TODAY&&!S.aula[a.id]), today=tasksFor(TODAY), rv=revDue(), due=dueList().length;
+ let h='<p class="when">'+fmt(TODAY).replace(/^./,c=>c.toUpperCase())+' · '+(w<1?'o plano começa em 4 de janeiro (faltam '+diffD(START,TODAY)+' dias)':w>36?'plano concluído':'semana '+w+' de 36')+'</p>';
+ h+='<h3>Hoje</h3>';
+ if(!today.length)h+='<p class="muted">'+(w<1?'Sem tarefa do plano ainda. Se quiser adiantar, faça os flashcards do filtro "Aulas que já vi".':'Dia livre no plano.')+'</p>';
+ today.forEach(t=>{
+  if(t.kind==="aula")h+=chk("a_"+t.a.id,!!S.aula[t.a.id],'<b>Aula:</b> '+esc(t.a.t));
+  else{const id=TODAY+"|"+t.k;h+=chk("t_"+id,!!S.task[id],esc(t.t))+(t.go?'<div class="acts"><button class="go" data-go="'+t.go.join(",")+'">Abrir questões</button></div>':'')}
+ });
+ h+='<div class="it fc"><span><b>Flashcards:</b> '+due+' para hoje (15 min)</span><button class="go pri" data-go="flashcards">Fazer agora</button></div>';
+ if(rv.length){
+  h+='<h3>Revisões de hoje</h3><p class="muted">Cada aula volta 1, 7 e 30 dias depois de assistida. Revisar = ler o resumo do tema e fazer os flashcards da área. Leva de 5 a 10 minutos.</p>';
+  rv.forEach(r=>{h+=chk("r_"+r.a.id+"|"+r.k,false,'<b>'+r.k+(r.k===1?' dia':' dias')+':</b> '+esc(r.a.t)+(r.due<TODAY?' <span class="late">atrasada</span>':''))+'<div class="acts"><button class="go" data-go="resumo,'+r.a.r+'">Ler resumo</button><button class="go" data-go="fcarea,'+r.a.area+'">Flashcards da área</button></div>'});
+ }
+ if(late.length){
+  h+='<h3>Atrasadas</h3><p class="muted">Aulas de dias anteriores que ainda não foram marcadas. Faça na ordem; não precisa compensar tudo num dia.</p>';
+  late.slice(0,6).forEach(a=>{h+=chk("a_"+a.id,false,esc(a.t)+' <span class="late">'+fmt(a.date)+'</span>')});
+  if(late.length>6)h+='<p class="muted">E mais '+(late.length-6)+'.</p>';
+ }
+ const nx=[];for(let i=1;i<=6&&nx.length<3;i++){const d=addD(TODAY,i);tasksFor(d).forEach(t=>nx.push([d,t.kind==="aula"?t.a.t:t.t]))}
+ if(nx.length)h+='<h3>Próximos dias</h3>'+nx.slice(0,4).map(([d,t])=>'<p class="nx"><span>'+fmt(d)+'</span> '+esc(t)+'</p>').join("");
+ $("hbox").innerHTML=h;stats();
+}
+$("hbox").addEventListener("change",e=>{
+ const id=e.target.id, on=e.target.checked;
+ if(id.startsWith("a_")){const k=id.slice(2);if(on)S.aula[k]=TODAY;else delete S.aula[k];save("aula")}
+ else if(id.startsWith("t_")){const k=id.slice(2);if(on)S.task[k]=1;else delete S.task[k];save("task")}
+ else if(id.startsWith("r_")){const [a,n]=id.slice(2).split("|");[1,7,30].filter(k=>k<=+n).forEach(k=>{const key=a+"|"+k;if(on){if(!S.rev[key])S.rev[key]=TODAY}else delete S.rev[key]});save("rev")}
+ setTimeout(hDraw,300);
+});
+$("hbox").addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]")?.dataset.go;if(!g)return;
+ const p=g.split(",");
+ if(p[0]==="flashcards"){st.fp="hoje";st.ft="all";$("fp").value="hoje";$("ft").value="all";st.fcur=null;location.hash="flashcards"}
+ else if(p[0]==="fcarea"){st.fp="all";st.ft=p[1];$("fp").value="all";$("ft").value=p[1];st.fcur=null;location.hash="flashcards"}
+ else if(p[0]==="resumo"){location.hash=p[1]}
+ else if(p[0]==="questoes"){st.qt=p[1];st.qf=p[2];st.qi=0;$("qt").value=p[1];$("qf").value=p[2];location.hash="questoes"}
+ drawAll();
+});
+
+function route(){
+ const h=location.hash.slice(1); const v=["hoje","questoes","flashcards","resumos"].includes(h)?h:(h.startsWith("r-")?"resumos":st.view);
+ st.view=v;
+ document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id===v));
+ document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(h.startsWith("r-"))$(h)?.scrollIntoView();
+}
+function drawAll(){hDraw();qDraw();fDraw()}
+/* Backup */
+function bkData(){return JSON.stringify({app:"enare-ctbmf",em:TODAY,ans:S.ans,box:S.box,aula:S.aula,rev:S.rev,task:S.task})}
+function bkShow(mode){$("bkBox").hidden=false;$("bkGo").hidden=mode!=="in";$("bkPick").hidden=mode!=="in";$("bkLbl").textContent=mode==="in"?"Cole aqui o texto do backup ou escolha o arquivo:":"Seu backup (copie este texto e guarde, por exemplo nas Notas):";$("bkTxt").value=mode==="in"?"":bkData()}
+$("bkOut").onclick=()=>{bkShow("out");const t=bkData();
+ const fn="backup-enare-"+TODAY+".json";
+ (async()=>{let dl=null;try{dl=await window.claude?.use?.("downloads")}catch(e){}
+  if(dl){try{await dl.save({filename:fn,data:t});$("bkMsg").textContent="Backup salvo. Guarde o arquivo (por exemplo no app Arquivos ou no Drive)."}catch(e){$("bkMsg").textContent="O arquivo não foi salvo. Copie o texto acima e guarde nas Notas."}return}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.download=fn;document.body.appendChild(a);a.click();a.remove()}catch(e){}})();
+ try{navigator.clipboard.writeText(t).then(()=>{$("bkMsg").textContent||($("bkMsg").textContent="Texto do backup copiado. Se o arquivo não aparecer, cole o texto nas Notas.")}).catch(()=>{})}catch(e){$("bkMsg").textContent="Se o arquivo não baixou, selecione o texto acima e copie."}};
+$("bkIn").onclick=()=>{bkShow("in");$("bkMsg").textContent=""};
+$("bkPick").onclick=()=>$("bkFile").click();
+$("bkFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$("bkTxt").value=t;bkRestore()})};
+$("bkGo").onclick=()=>bkRestore();
+function bkRestore(){let d;try{d=JSON.parse($("bkTxt").value.trim())}catch(e){$("bkMsg").textContent="Esse texto não é um backup válido.";return}
+ if(!d||d.app!=="enare-ctbmf"){$("bkMsg").textContent="Esse texto não é um backup desta página.";return}
+ let n=0;for(const k of Object.keys(LK)){const v=d[k];if(v&&typeof v==="object"){Object.assign(S[k],v);n+=Object.keys(v).length;save(k)}}
+ drawAll();$("bkMsg").textContent="Backup de "+(d.em||"")+" restaurado ("+n+" registros).";$("bkBox").hidden=true}
+addEventListener("hashchange",route);
+$("qt").value=st.qt;$("qf").value=st.qf;$("ft").value=st.ft;$("fp").value=st.fp;
+route();drawAll();
+
+addEventListener("claude:export",e=>{
+ e.detail.setRows("#qbox",Q.map(q=>({"Área":AREAS[q[1]],"Questão":q[2],"Alternativas":P[q[0]].map((i,k)=>L5[k]+") "+q[4][i]).join(" "),"Gabarito":letter(q),"Comentário":q[5],"Sua resposta":q[0] in S.ans?L5[P[q[0]].indexOf(S.ans[q[0]])]:""})));
+ e.detail.setRows("#fcbox",F.map(f=>({"Área":AREAS[f[1]],"Prioridade":prio(f)===1?"Caiu nas 3 provas":"Caiu em 2 de 3","Frente":f[2],"Verso":f[3],"Caixa":String((bx(f)||[0])[0]),"Próxima revisão":(bx(f)||["",""])[1]})));
+ e.detail.setRows("#hbox",AULAS.map(a=>({"Data planejada":a.date,"Aula":a.t,"Área":AREAS[a.area],"Assistida em":S.aula[a.id]||"","Revisão 1 dia":S.rev[a.id+"|1"]||"","Revisão 7 dias":S.rev[a.id+"|7"]||"","Revisão 30 dias":S.rev[a.id+"|30"]||""})));
+});
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
