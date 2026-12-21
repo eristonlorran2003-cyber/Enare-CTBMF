@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>Estudo ENARE CTBMF</title>
-<meta name="claude:search" content="Página de estudo para a prova de Odontologia do ENARE com foco em Cirurgia e Traumatologia Bucomaxilofacial. Mostra a tarefa do dia de um plano semanal, agenda revisões de 1, 7 e 30 dias, e tem resumos de alto rendimento com tabelas, flashcards com repetição espaçada e um banco de questões comentadas no estilo FGV, com placar por área. Funciona como um caderno de revisão, um app de flashcards e um simulado.">
+<meta name="claude:search" content="Página de estudo para a prova de Odontologia do ENARE com foco em Cirurgia e Traumatologia Bucomaxilofacial. Mostra a tarefa do dia de um plano semanal, agenda revisões espaçadas (1, 7, 30, 90 e 180 dias), e tem resumos de alto rendimento com tabelas, flashcards com repetição espaçada e um banco de questões comentadas no estilo FGV, com placar por área. Funciona como um caderno de revisão, um app de flashcards e um simulado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -95,7 +95,7 @@ button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
 .srow.ok .st{color:var(--ok)}
 .abar{position:relative}
 .abar em{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
-.rs h4{margin:20px 0 6px;font-size:16px}
+details.adi{margin:14px 0}details.adi summary{cursor:pointer;font-weight:600}.rs h4{margin:20px 0 6px;font-size:16px}
 .rs ul ul,.rs ol{margin:4px 0 6px}
 .vip{margin-top:18px;border-top:1px solid var(--line);padding-top:4px}
 .vip h4{margin:14px 0 4px;font-size:15px}
@@ -130,7 +130,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <section class="view band" id="hoje"><div class="wrap">
 <div class="board">
 <div class="card" id="hbox"></div>
-<aside class="side"><h3>Como funciona</h3><p>Marque cada aula quando assistir. A página agenda sozinha as revisões de 1, 7 e 30 dias e libera os flashcards dos temas que você já viu.</p><p>Os cartões que você acerta voltam cada vez mais tarde (1, 3, 7, 14, 30 e 60 dias); os que você erra voltam no mesmo dia.</p><p class="muted" id="sync" role="status">Carregando seu progresso…</p><div id="bk"><h3>Backup do progresso</h3><p class="muted">Guarde uma cópia do que você já fez. Serve para levar o progresso para a versão no celular ou para outro aparelho.</p><div class="acts"><button type="button" id="bkOut">Salvar backup</button><button type="button" id="bkIn">Restaurar backup</button></div><div id="bkBox" hidden><label for="bkTxt" class="muted" id="bkLbl"></label><textarea id="bkTxt" rows="5" style="width:100%;box-sizing:border-box;font:13px/1.4 monospace;border:1px solid var(--line);border-radius:10px;padding:8px;margin:8px 0"></textarea><div class="acts"><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden><button type="button" id="bkPick">Escolher arquivo</button><button type="button" id="bkGo">Restaurar agora</button></div></div><p class="muted" id="bkMsg" role="status"></p></div></aside>
+<aside class="side"><h3>Como funciona</h3><p>Marque cada aula quando assistir. A página agenda sozinha as revisões de 1, 7, 30, 90 e 180 dias e libera os flashcards dos temas que você já viu.</p><p><b>Como revisar:</b> primeiro tente lembrar (flashcards ou questões da área, sem olhar nada); depois leia o resumo só para conferir o que errou. Puxar da memória fixa muito mais do que reler. As revisões de 90 e 180 dias são curtas: 5 minutos de flashcards.</p><p>Os cartões que você acerta voltam cada vez mais tarde (1, 3, 7, 14, 30 e 60 dias); os que você erra voltam no mesmo dia.</p><p class="muted" id="sync" role="status">Carregando seu progresso…</p><div id="bk"><h3>Backup do progresso</h3><p class="muted">Guarde uma cópia do que você já fez. Serve para levar o progresso para a versão no celular ou para outro aparelho.</p><div class="acts"><button type="button" id="bkOut">Salvar backup</button><button type="button" id="bkIn">Restaurar backup</button></div><div id="bkBox" hidden><label for="bkTxt" class="muted" id="bkLbl"></label><textarea id="bkTxt" rows="5" style="width:100%;box-sizing:border-box;font:13px/1.4 monospace;border:1px solid var(--line);border-radius:10px;padding:8px;margin:8px 0"></textarea><div class="acts"><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden><button type="button" id="bkPick">Escolher arquivo</button><button type="button" id="bkGo">Restaurar agora</button></div></div><p class="muted" id="bkMsg" role="status"></p></div></aside>
 </div>
 </div></section>
 <section class="view band" id="questoes"><div class="wrap">
@@ -170,7 +170,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <div class="tools"><label for="ef" class="muted">Mostrar</label><select id="ef"><option value="hoje">Para revisar hoje</option><option value="all">Todos os erros ativos</option><option value="dom">Já dominados</option></select></div>
 <div class="board">
 <div class="card" id="ebox"></div>
-<aside class="side"><h3>Como funciona</h3><p>Toda questão que você erra, no banco de questões ou nas provas oficiais da FGV, entra aqui sozinha.</p><p>Cada erro volta 1, 7 e 30 dias depois. Acertou na revisão: avança. Errou de novo: recomeça do 1º dia. Depois da revisão de 30 dias, o erro vira "dominado".</p><p class="muted">Use o campo "O que aprendi" para anotar a regra que fez você errar.</p></aside>
+<aside class="side"><h3>Como funciona</h3><p>Toda questão que você erra, no banco de questões ou nas provas oficiais da FGV, entra aqui sozinha.</p><p>Cada erro volta 1, 7, 30 e 90 dias depois. Acertou na revisão: avança. Errou de novo: recomeça do 1º dia. Depois da revisão de 30 dias, o erro vira "dominado".</p><p class="muted">Use o campo "O que aprendi" para anotar a regra que fez você errar.</p></aside>
 </div>
 </div></section>
 
@@ -1650,9 +1650,9 @@ $("qf").onchange=e=>{st.qf=e.target.value;st.qi=0;qDraw()};
 $("qreset").onclick=()=>{Q.filter(q=>st.qt==="all"||q[1]===st.qt).forEach(q=>delete S.ans[q[0]]);save("ans");st.qi=0;qDraw()};
 
 /* Hoje */
-function revDue(){
+const RI=[1,7,30,90,180]; function revDue(){
  const out=[];
- AULAS.forEach(a=>{const d=S.aula[a.id];if(!d)return;let pick=null;[1,7,30].forEach(k=>{const due=addD(d,k);if(due<=TODAY&&!S.rev[a.id+"|"+k])pick={a,k,due}});if(pick)out.push(pick)});
+ AULAS.forEach(a=>{const d=S.aula[a.id];if(!d)return;let pick=null;RI.forEach(k=>{const due=addD(d,k);if(due<=TODAY&&!S.rev[a.id+"|"+k])pick={a,k,due}});if(pick)out.push(pick)});
  return out;
 }
 function tasksFor(day){
@@ -1692,8 +1692,8 @@ function hDraw(){
  h+='<div class="it fc"><span><b>Flashcards:</b> '+due+' para hoje (15 min)</span><button class="go pri" data-go="flashcards">Fazer agora</button></div>';
  {const ed=errDue().length;if(ed)h+='<div class="it fc"><span><b>Caderno de erros:</b> '+ed+(ed===1?' questão':' questões')+' para revisar</span><button class="go pri" data-go="erros">Revisar</button></div>'}
  if(rv.length){
-  h+='<h3>Revisões de hoje</h3><p class="muted">Cada aula volta 1, 7 e 30 dias depois de assistida. Revisar = ler o resumo do tema e fazer os flashcards da área. Leva de 5 a 10 minutos.</p>';
-  rv.forEach(r=>{h+=chk("r_"+r.a.id+"|"+r.k,false,'<b>'+r.k+(r.k===1?' dia':' dias')+':</b> '+esc(r.a.t)+(r.due<TODAY?' <span class="late">atrasada</span>':''))+'<div class="acts"><button class="go" data-go="resumo,'+r.a.r+'">Ler resumo</button><button class="go" data-go="fcarea,'+r.a.area+'">Flashcards da área</button></div>'});
+  h+='<h3>Revisões de hoje</h3><p class="muted">Cada aula volta 1, 7, 30, 90 e 180 dias depois de assistida. Primeiro tente lembrar com os flashcards da área; depois leia o resumo só para conferir. Leva de 5 a 10 minutos (90 e 180 dias: só 5 min de flashcards).</p>';
+  rv.forEach(r=>{h+=chk("r_"+r.a.id+"|"+r.k,false,'<b>'+r.k+(r.k===1?' dia':' dias')+':</b> '+esc(r.a.t)+(r.due<TODAY?' <span class="late">atrasada</span>':''))+'<div class="acts"><button class="go" data-go="fcarea,'+r.a.area+'">1. Flashcards da área</button><button class="go" data-go="resumo,'+r.a.r+'">2. Conferir no resumo</button></div>'});
  }
  if(late.length){
   const cu=catchUp();
@@ -1702,7 +1702,7 @@ function hDraw(){
   if(late.length>6)h+='<p class="muted">E mais '+(late.length-6)+'.</p>';
  }
  const nx=[];for(let i=1;i<=6&&nx.length<3;i++){const d=addD(TODAY,i);tasksFor(d).forEach(t=>nx.push([d,t.kind==="aula"?(t.rep?"Reposição: ":"")+t.a.t:t.t]))}
- if(nx.length)h+='<h3>Próximos dias</h3>'+nx.slice(0,4).map(([d,t])=>'<p class="nx"><span>'+fmt(d)+'</span> '+esc(t)+'</p>').join("");
+ {const ad=AULAS.filter(a=>a.date>TODAY&&!S.aula[a.id]).slice(0,12);if(ad.length)h+='<details class="adi"><summary>Adiantar uma aula (marcar fora do dia)</summary><p class="muted">Assistiu uma aula antes do dia dela? Marque aqui: as revisões contam a partir de hoje.</p>'+ad.map(a=>chk("a_"+a.id,false,esc(a.t)+' <span class="muted">('+fmt(a.date)+')</span>')).join('')+'</details>'} if(nx.length)h+='<h3>Próximos dias</h3>'+nx.slice(0,4).map(([d,t])=>'<p class="nx"><span>'+fmt(d)+'</span> '+esc(t)+'</p>').join("");
  h+=evoHTML();
  $("hbox").innerHTML=h;stats();
 }
@@ -1721,7 +1721,7 @@ $("hbox").addEventListener("change",e=>{
  const id=e.target.id, on=e.target.checked;
  if(id.startsWith("a_")){const k=id.slice(2);if(on)S.aula[k]=TODAY;else delete S.aula[k];save("aula")}
  else if(id.startsWith("t_")){const k=id.slice(2);if(on)S.task[k]=1;else delete S.task[k];save("task")}
- else if(id.startsWith("r_")){const [a,n]=id.slice(2).split("|");[1,7,30].filter(k=>k<=+n).forEach(k=>{const key=a+"|"+k;if(on){if(!S.rev[key])S.rev[key]=TODAY}else delete S.rev[key]});save("rev")}
+ else if(id.startsWith("r_")){const [a,n]=id.slice(2).split("|");RI.filter(k=>k<=+n).forEach(k=>{const key=a+"|"+k;if(on){if(!S.rev[key])S.rev[key]=TODAY}else delete S.rev[key]});save("rev")}
  setTimeout(hDraw,300);
 });
 $("hbox").addEventListener("click",e=>{
@@ -1764,7 +1764,7 @@ function cfClick(ev,done){
 }
 function alertMsg(box,t){let p=box.querySelector(".cf-msg");if(!p){p=document.createElement("p");p.className="cf-msg late";box.appendChild(p)}p.textContent=t}
 /* Caderno de erros */
-const EI=[1,7,30];
+const EI=[1,7,30,90];
 function errAdd(id,x){const o=S.erro[id]||{};S.erro[id]=Object.assign(o,x,{d:TODAY,s:0,due:addD(TODAY,1),dom:false});save("erro")}
 function errList(){const L=Object.entries(S.erro).map(([id,e])=>Object.assign({id},e));L.sort((a,b)=>a.due<b.due?-1:1);return L}
 function errDue(){return errList().filter(e=>!e.dom&&e.due<=TODAY)}
@@ -1914,7 +1914,7 @@ route();drawAll();
 addEventListener("claude:export",e=>{
  e.detail.setRows("#qbox",Q.map(q=>({"Área":AREAS[q[1]],"Questão":q[2],"Alternativas":P[q[0]].map((i,k)=>L5[k]+") "+q[4][i]).join(" "),"Gabarito":letter(q),"Comentário":q[5],"Sua resposta":q[0] in S.ans?L5[P[q[0]].indexOf(S.ans[q[0]])]:""})));
  e.detail.setRows("#fcbox",F.map(f=>({"Área":AREAS[f[1]],"Prioridade":prio(f)===1?"Caiu nas 3 provas":"Caiu em 2 de 3","Frente":f[2],"Verso":f[3],"Caixa":String((bx(f)||[0])[0]),"Próxima revisão":(bx(f)||["",""])[1]})));
- e.detail.setRows("#hbox",AULAS.map(a=>({"Data planejada":a.date,"Aula":a.t,"Área":AREAS[a.area],"Assistida em":S.aula[a.id]||"","Revisão 1 dia":S.rev[a.id+"|1"]||"","Revisão 7 dias":S.rev[a.id+"|7"]||"","Revisão 30 dias":S.rev[a.id+"|30"]||""})));
+ e.detail.setRows("#hbox",AULAS.map(a=>({"Data planejada":a.date,"Aula":a.t,"Área":AREAS[a.area],"Assistida em":S.aula[a.id]||"","Revisão 1 dia":S.rev[a.id+"|1"]||"","Revisão 7 dias":S.rev[a.id+"|7"]||"","Revisão 30 dias":S.rev[a.id+"|30"]||"","Revisão 90 dias":S.rev[a.id+"|90"]||"","Revisão 180 dias":S.rev[a.id+"|180"]||""})));
 });
 }
 </script>
