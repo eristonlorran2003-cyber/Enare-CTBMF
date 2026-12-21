@@ -178,7 +178,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <h2>Resumos de alto rendimento</h2>
 <p>O essencial de cada tema da Prioridade 1 e 2 do guia, em tabelas para revisar na véspera. Onde a banca cita um livro, a regra segue esse livro.</p>
 <div class="links scroll">
-<a href="#r-vi">Já vi: revisão</a><a href="#r-anest">Anestesia</a><a href="#r-emerg">Emergências</a><a href="#r-sist">Paciente sistêmico</a><a href="#r-farma">Farmacologia</a><a href="#r-trauma">Trauma facial</a><a href="#r-inf">Infecções</a><a href="#r-exo">Exodontia</a><a href="#r-anat">Anatomia e ATM</a><a href="#r-pato">Cistos e tumores</a><a href="#r-estoma">Estomatologia</a><a href="#r-hosp">Hospitalar</a><a href="#r-iadt">IADT 2020</a><a href="#r-perio">Periodontia</a><a href="#r-bio">Imagem, biossegurança, ética</a><a href="#r-sus">SUS</a>
+<a href="#r-vi">Já vi: revisão</a><a href="#r-anest">Anestesia</a><a href="#r-emerg">Emergências</a><a href="#r-sist">Paciente sistêmico</a><a href="#r-farma">Farmacologia</a><a href="#r-trauma">Trauma facial</a><a href="#r-inf">Infecções</a><a href="#r-exo">Exodontia</a><a href="#r-anat">ATM e DTM</a><a href="#r-pato">Cistos, tumores e glândulas</a><a href="#r-estoma">Estomatologia</a><a href="#r-hosp">Hospitalar</a><a href="#r-iadt">IADT 2020</a><a href="#r-perio">Periodontia e cárie</a><a href="#r-bio">Imagem, biossegurança, ética</a><a href="#r-sus">SUS</a>
 </div>
 
 <div class="rs" id="r-vi"><h3>Revisão das aulas que você já viu</h3>
@@ -373,204 +373,760 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 </div>
 
 <div class="rs" id="r-anest"><h3>Anestésicos locais (Malamed)</h3>
-<p>A banca usa Malamed. Livros brasileiros (Andrade) trazem doses menores para lidocaína, mepivacaína e prilocaína; na prova da FGV, fique com Malamed, mas saiba as duas.</p>
+<p>A banca cita Malamed. Os livros brasileiros (Andrade) trazem doses menores para lidocaína, mepivacaína e prilocaína; na prova da FGV, fique com Malamed, mas conheça as duas. Neurofisiologia, mecanismo e técnicas estão em "Revisão das aulas que você já viu".</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Sal</th><th>Malamed (mg/kg; máx.)</th><th>Andrade (mg/kg; máx.)</th><th>mg por tubete de 1,8 ml</th><th>Detalhe cobrado</th></tr></thead><tbody>
-<tr><td>Lidocaína 2%</td><td>7,0; 500 mg</td><td>4,4; 300 mg</td><td>36 mg</td><td>Padrão-ouro; escolha na gestante</td></tr>
-<tr><td>Mepivacaína 3% / 2%</td><td>6,6; 400 mg</td><td>4,4; 300 mg</td><td>54 mg / 36 mg</td><td>Vasodilatação discreta: 3% sem vasoconstritor</td></tr>
-<tr><td>Prilocaína 3%</td><td>8,0; 600 mg</td><td>6,0; 400 mg</td><td>54 mg</td><td>Metemoglobinemia (o-toluidina); vem com felipressina</td></tr>
-<tr><td>Articaína 4%</td><td>7,0; 500 mg</td><td>7,0; 500 mg</td><td>72 mg</td><td>Anel tiofeno e grupo éster: metabolizada no plasma, meia-vida curta (cerca de 20 a 30 min)</td></tr>
-<tr><td>Bupivacaína 0,5%</td><td>1,3; 90 mg</td><td>1,3; 90 mg</td><td>9 mg</td><td>Longa duração; pós-operatório de cirurgias longas</td></tr>
+<tr><td>Lidocaína 2%</td><td>7,0; 500 mg</td><td>4,4; 300 mg</td><td>36 mg</td><td>Padrão-ouro; boa também como tópica; escolha na gestante; FDA B</td></tr>
+<tr><td>Mepivacaína 3% / 2%</td><td>6,6; 400 mg</td><td>4,4; 300 mg</td><td>54 mg / 36 mg</td><td>Vasodilata pouco: a 3% sem vasoconstritor é útil quando ele deve ser evitado; FDA C</td></tr>
+<tr><td>Prilocaína 3%</td><td>8,0; 600 mg</td><td>6,0; 400 mg</td><td>54 mg</td><td>Metemoglobinemia (o-toluidina); vem com felipressina; FDA B</td></tr>
+<tr><td>Articaína 4%</td><td>7,0; 500 mg</td><td>7,0; 500 mg</td><td>72 mg</td><td>Anel tiofeno e grupo éster; metabolizada no plasma, meia-vida de 20 a 30 min; FDA C</td></tr>
+<tr><td>Bupivacaína 0,5%</td><td>1,3; 90 mg</td><td>1,3; 90 mg</td><td>9 mg</td><td>Longa duração (dor pós-operatória em cirurgias longas); mais cardiotóxica; FDA C</td></tr>
 </tbody></table></div>
-<div class="tip"><b>Conta rápida:</b> dose máxima (mg) ÷ mg por tubete, arredondando para baixo. Ex.: 60 kg com articaína 4% → 420 mg ÷ 72 = 5,8 → 5 tubetes.</div>
 <ul>
-<li><b>Mecanismo:</b> bloqueiam canais de sódio voltagem-dependentes pelo lado interno da membrana; a forma não ionizada (base) atravessa a membrana. Em tecido inflamado (pH baixo) há menos base livre e a anestesia falha.</li>
-<li><b>Epinefrina:</b> máximo de 0,2 mg no paciente saudável e 0,04 mg no cardiopata (cerca de 2 tubetes a 1:100.000, que tem 0,018 mg por tubete).</li>
-<li><b>Toxicidade:</b> primeiro excitação do SNC (tremores, convulsão), depois depressão; no coração, bradicardia e queda de pressão.</li>
-<li><b>Metemoglobinemia:</b> prilocaína, articaína em menor grau e benzocaína tópica. Cianose sem melhora com oxigênio. Tratamento: azul de metileno 1%, 1 a 2 mg/kg IV.</li>
-<li><b>Gestante:</b> lidocaína 2% com epinefrina 1:100.000. Evitar prilocaína (metemoglobinemia fetal) e felipressina (efeito ocitócico teórico).</li>
-<li><b>Intraligamentar:</b> injeção sob pressão no ligamento periodontal, pequeno volume (0,2 ml por raiz); útil em hemofílicos e quando o bloqueio falha.</li>
-</ul></div>
+<li><b>Como calcular tubetes:</b> peso × mg/kg, respeitando o teto absoluto, dividido pelos mg por tubete, sempre arredondando para baixo.
+ <ul>
+ <li>Mepivacaína 2% para 70 kg: 462 mg, mas o teto é 400 mg. 400 ÷ 36 = 11 tubetes.</li>
+ <li>Mepivacaína 2% para 55 kg: 363 ÷ 36 = 10 tubetes (ENARE 2024, questão 26).</li>
+ <li>Articaína 4% para 60 kg: 420 ÷ 72 = 5 tubetes.</li>
+ </ul></li>
+<li><b>Epinefrina:</b> até 0,2 mg no saudável e 0,04 mg no cardiopata. Um tubete a 1:100.000 tem 0,018 mg, então o cardiopata recebe cerca de 2 tubetes. Na prática, o limite é o menor valor entre o do sal e o do vasoconstritor.</li>
+<li><b>Gestante:</b> lidocaína 2% com epinefrina 1:100.000, com aspiração e o menor volume eficaz. O 2º trimestre é o melhor período, e urgências se tratam a qualquer momento.
+ <ul>
+ <li>Pelo FDA, lidocaína e prilocaína são categoria B (ENARE 2024, questão 25); mepivacaína, articaína e bupivacaína são C.</li>
+ <li>Os autores brasileiros evitam a prilocaína (risco de metemoglobinemia fetal) e a felipressina (efeito ocitócico teórico).</li>
+ </ul></li>
+</ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Complicação local</th><th>Causa</th><th>Conduta</th></tr></thead><tbody>
+<tr><td>Quebra da agulha</td><td>Agulha fina (30 G) e curta, inserida até o canhão, ou mudança brusca de direção</td><td>Prevenção: agulha longa e calibrosa no bloqueio, nunca inserir até o canhão. Se quebrar, pedir ao paciente que não se mexa; se o fragmento não for visível, encaminhar para remoção com imagem.</td></tr>
+<tr><td>Parestesia</td><td>Trauma pela agulha ou neurotoxicidade; o lingual é o nervo mais afetado; articaína e prilocaína a 4% têm mais relatos</td><td>Explicar e acompanhar; a maioria regride em semanas a meses.</td></tr>
+<tr><td>Paralisia facial transitória</td><td>Anestésico na parótida, com a agulha posterior demais no bloqueio do alveolar inferior</td><td>Tranquilizar, proteger o olho (não fecha): lubrificante e oclusão. Passa em horas.</td></tr>
+<tr><td>Trismo</td><td>Lesão do pterigóideo medial, hematoma, infecção ou muitas injeções</td><td>Calor úmido, analgésico, relaxante muscular e fisioterapia (abrir e fechar).</td></tr>
+<tr><td>Hematoma</td><td>Vaso lesado: plexo pterigóideo (alveolar superior posterior) ou vasos alveolares inferiores</td><td>Pressão local e gelo nas primeiras horas; reabsorve em 7 a 14 dias.</td></tr>
+<tr><td>Necrose e descamação</td><td>Vasoconstritor concentrado em tecido aderido (palato) ou anestésico tópico prolongado</td><td>Sintomática; cicatriza em 1 a 2 semanas.</td></tr>
+<tr><td>Lesão autoinfligida</td><td>Criança morde o lábio ou a língua anestesiados</td><td>Orientar os pais; usar anestésico de curta duração.</td></tr>
+<tr><td>Diplopia ou amaurose transitória</td><td>Injeção intravascular ou difusão para a órbita</td><td>Tranquilizar; passa quando o efeito termina.</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Toxicidade sistêmica (superdosagem):</b> depende da dose, da velocidade de injeção, de injeção intravascular e do paciente (peso, idade, doença hepática).
+ <ul>
+ <li>Primeiro vem a excitação do SNC: tagarelice, fala arrastada, dormência perioral, gosto metálico, zumbido, tremores e, por fim, convulsão tônico-clônica.</li>
+ <li>Depois vem a depressão do SNC e da respiração. No coração, há primeiro aumento leve da pressão e da frequência, e depois bradicardia, hipotensão e parada.</li>
+ <li><b>Conduta:</b> parar a injeção, oxigênio, posição e suporte básico. Se a convulsão passar de 5 minutos, benzodiazepínico (midazolam). Chamar o SAMU.</li>
+ </ul></li>
+<li><b>Superdosagem de epinefrina:</b> ansiedade, tremor, palpitação, taquicardia e pressão alta. É de curta duração: posicionar sentado, tranquilizar e dar oxigênio.</li>
+<li><b>Alergia:</b> é rara às amidas e mais comum aos ésteres (PABA). Considere também o bissulfito de sódio, conservante do vasoconstritor, que pode causar crise em asmáticos alérgicos a sulfitos. Nesse caso, use anestésico sem vasoconstritor.</li>
+<li><b>Metemoglobinemia:</b> prilocaína, benzocaína tópica e, em menor grau, articaína. Cianose 3 a 4 horas depois, sem melhora com oxigênio, e sangue achocolatado. Tratamento: azul de metileno 1%, 1 a 2 mg/kg IV lento. Evite esses agentes na metemoglobinemia congênita, na anemia e na anemia falciforme (ENARE 2026, questão 87).</li>
+<li><b>Reação psicogênica:</b> a síncope vasovagal é a reação mais comum à anestesia. Não é efeito do fármaco.</li>
+</ul>
+</div>
 
 <div class="rs" id="r-emerg"><h3>Emergências médicas no consultório</h3>
+<p>Mais de metade das emergências acontece durante ou logo depois da anestesia local. Na maioria dos quadros, a sequência é a mesma: <b>P</b> (posicionar), <b>A-B-C</b> (vias aéreas, respiração, circulação), <b>D</b> (tratamento definitivo: fármaco ou chamar o SAMU, 192).</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Quadro</th><th>Sinais</th><th>Conduta</th></tr></thead><tbody>
-<tr><td>Síncope vasovagal (a mais comum)</td><td>Palidez, sudorese, náusea, perda breve da consciência</td><td>Parar o procedimento, posição supina com pernas elevadas, afrouxar roupas, O₂; amônia aromática opcional</td></tr>
-<tr><td>Anafilaxia</td><td>Urticária, broncoespasmo, edema de glote, hipotensão</td><td>Adrenalina 1 mg/ml IM no vasto lateral: 0,3–0,5 mg no adulto (0,01 mg/kg na criança), repetir a cada 5–15 min; O₂; chamar o SAMU (192)</td></tr>
-<tr><td>Angioedema</td><td>Edema de lábios, língua, glote</td><td>Se compromete via aérea: adrenalina IM; anti-histamínico; observar</td></tr>
-<tr><td>Hipoglicemia</td><td>Fome, tremor, sudorese, confusão</td><td>Consciente: 15–20 g de açúcar por via oral. Inconsciente: glicose 50% IV ou glucagon 1 mg IM; nada pela boca</td></tr>
-<tr><td>Angina / infarto</td><td>Dor retroesternal em aperto</td><td>Nitroglicerina sublingual (angina); suspeita de infarto: AAS 160–325 mg mastigado, O₂, SAMU</td></tr>
-<tr><td>Crise asmática</td><td>Sibilos, dispneia</td><td>Sentar, broncodilatador β2 inalatório (salbutamol)</td></tr>
-<tr><td>Hiperventilação</td><td>Ansiedade, parestesia perioral, espasmo carpopedal</td><td>Acalmar, respirar devagar; não dar O₂</td></tr>
-<tr><td>Convulsão</td><td>Movimentos tônico-clônicos</td><td>Proteger, não colocar nada na boca; se prolongada (&gt;5 min): benzodiazepínico (midazolam)</td></tr>
-</tbody></table></div></div>
+<tr><td>Síncope vasovagal (a mais comum)</td><td>Ansiedade, palidez, sudorese, náusea e queda da pressão, até perder a consciência por pouco tempo</td><td>Parar o procedimento, supino com as pernas elevadas (Trendelenburg modificada), afrouxar a roupa e dar oxigênio; amônia aromática é opcional. Não deixar o paciente ir embora sozinho.</td></tr>
+<tr><td>Hipotensão postural</td><td>Tontura ou desmaio ao sentar ou levantar rápido (anti-hipertensivo, idoso)</td><td>Levantar a cadeira devagar e deixar sentado antes de ficar em pé.</td></tr>
+<tr><td>Hiperventilação (ansiedade)</td><td>Respiração rápida, tontura, formigamento perioral e espasmo carpopedal (alcalose respiratória)</td><td>Sentar, acalmar e fazer respirar devagar; respirar no próprio ar das mãos em concha. Não dar oxigênio.</td></tr>
+<tr><td>Crise asmática</td><td>Sibilos, dispneia, uso da musculatura acessória</td><td>Sentar, broncodilatador β2 inalatório (salbutamol, 2 jatos) e oxigênio. Se for grave, epinefrina IM.</td></tr>
+<tr><td>Anafilaxia</td><td>Urticária, prurido, edema de glote, broncoespasmo, náusea, vômito, taquicardia e hipotensão (ENARE 2025, questão 21)</td><td>Epinefrina 1 mg/ml IM na face lateral da coxa: 0,3 a 0,5 mg no adulto e 0,01 mg/kg na criança, repetindo a cada 5 a 15 minutos. Supino, oxigênio, SAMU; depois anti-histamínico e corticoide.</td></tr>
+<tr><td>Alergia leve ou angioedema</td><td>Urticária localizada; edema de lábio, língua ou face</td><td>Anti-histamínico e observação. Se comprometer a via aérea, tratar como anafilaxia.</td></tr>
+<tr><td>Hipoglicemia</td><td>Fome, tremor, sudorese fria, taquicardia, confusão e, por fim, perda da consciência</td><td>Consciente: 15 a 20 g de açúcar por via oral e reavaliar em 15 minutos. Inconsciente: nada pela boca; glicose 50% IV ou glucagon 1 mg IM; SAMU.</td></tr>
+<tr><td>Hiperglicemia e cetoacidose</td><td>Sede, poliúria, hálito cetônico, respiração de Kussmaul, náusea, dor abdominal</td><td>Não é tratada no consultório: encaminhar para atendimento médico.</td></tr>
+<tr><td>Insuficiência adrenal aguda</td><td>Uso crônico de corticoide mais estresse: confusão, náusea, vômito, dor abdominal, fraqueza e hipotensão (ENARE 2026, questão 29)</td><td>Supino, oxigênio, SAMU e hidrocortisona 100 mg IV ou IM.</td></tr>
+<tr><td>Angina</td><td>Dor retroesternal em aperto ao esforço ou na ansiedade, que alivia em minutos</td><td>Parar, sentar, oxigênio e nitroglicerina 0,4 mg sublingual a cada 5 minutos, até 3 doses (não usar com pressão baixa ou com sildenafila nas últimas 24 horas).</td></tr>
+<tr><td>Infarto</td><td>Dor que não passa com a nitroglicerina, sudorese, náusea, irradiação para o braço ou a mandíbula</td><td>SAMU, AAS 160 a 325 mg mastigado, oxigênio e monitorar; RCP se parar.</td></tr>
+<tr><td>Convulsão</td><td>Fase tônica e depois clônica; confusão no pós-crise</td><td>Proteger de batidas, nada na boca e, depois, decúbito lateral. Se durar mais de 5 minutos (estado de mal), midazolam e SAMU.</td></tr>
+<tr><td>AVC</td><td>Desvio da boca, fraqueza de um lado, alteração da fala</td><td>SAMU imediato e medir a glicemia; nada pela boca.</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Frequência respiratória</b> (adulto em repouso: 14 a 18 por minuto; ENARE 2025, questão 53):
+ <ul>
+ <li>Bradipneia: frequência baixa.</li>
+ <li>Hiperventilação: rápida, por ansiedade.</li>
+ <li>Kussmaul: rápida e profunda, na cetoacidose.</li>
+ <li>Dispneia: dificuldade respiratória, que pode chegar à apneia.</li>
+ </ul></li>
+<li><b>RCP no adulto:</b> 100 a 120 compressões por minuto, com 5 a 6 cm de profundidade e retorno total do tórax. 30 compressões para 2 ventilações. Use o DEA assim que chegar. Na criança, a profundidade é de 1/3 do tórax e, com 2 socorristas, são 15 compressões para 2 ventilações.</li>
+<li><b>Kit mínimo:</b> oxigênio, epinefrina, anti-histamínico, broncodilatador, nitroglicerina, AAS, açúcar ou glicose e um benzodiazepínico.</li>
+<li><b>Arritmia na anamnese:</b> pergunte sobre a tolerância ao esforço e fale com o cardiologista se houver dúvida. Use anestésico com vasoconstritor, com aspiração e dose de epinefrina limitada (0,04 mg) (ENARE 2024, questão 64). Abaixo de 4 METs (não consegue subir um lance de escada), o risco é alto.</li>
+</ul>
+</div>
 
 <div class="rs" id="r-sist"><h3>Paciente sistêmico</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Classe ASA</th><th>Definição</th><th>Exemplo</th></tr></thead><tbody>
-<tr><td>I</td><td>Saudável</td><td>Não fumante, sem doença</td></tr>
-<tr><td>II</td><td>Doença sistêmica leve, sem limitação</td><td>HAS ou DM controlados, fumante, gestante, obeso IMC 30–40</td></tr>
-<tr><td>III</td><td>Doença sistêmica grave, com limitação funcional</td><td>DM ou HAS mal controlados, DPOC, IMC ≥ 40, IAM há mais de 3 meses</td></tr>
-<tr><td>IV</td><td>Doença grave com ameaça constante à vida</td><td>IAM ou AVC há menos de 3 meses, angina instável</td></tr>
-<tr><td>V</td><td>Moribundo, sem expectativa de sobreviver sem cirurgia</td><td>Aneurisma roto</td></tr>
+<tr><td>I</td><td>Saudável</td><td>Sem doença, não fumante</td></tr>
+<tr><td>II</td><td>Doença sistêmica leve, sem limitação</td><td>HAS ou DM bem controlados, fumante, gestante, obeso com IMC de 30 a 40, asma leve</td></tr>
+<tr><td>III</td><td>Doença sistêmica grave, com limitação</td><td>DM ou HAS mal controlados (DM tipo 1 mal controlado = ASA III), DPOC, IMC ≥ 40, infarto ou AVC há mais de 3 meses, angina estável</td></tr>
+<tr><td>IV</td><td>Doença grave, com ameaça constante à vida</td><td>Infarto ou AVC há menos de 3 meses, angina instável, insuficiência cardíaca descompensada</td></tr>
+<tr><td>V</td><td>Moribundo, sem expectativa de sobreviver sem a cirurgia</td><td>Aneurisma roto</td></tr>
 <tr><td>VI</td><td>Morte encefálica, doador de órgãos</td><td>—</td></tr>
 </tbody></table></div>
-<p><b>Hipertensão (ESC 2024):</b> PA não elevada &lt; 120/70; PA elevada 120–139 / 70–89; hipertensão ≥ 140/90. Adiar procedimento eletivo com PA ≥ 180/110.</p>
-<p><b>Betabloqueador não seletivo (propranolol) + epinefrina:</b> a epinefrina age só em α, a pressão sobe e vem bradicardia reflexa. Limitar a 0,04 mg de epinefrina.</p>
-<p><b>Endocardite infecciosa (ESC 2023, AHA 2021):</b> profilaxia só em alto risco: prótese valvar (inclusive transcateter) ou material de reparo valvar, endocardite prévia, cardiopatia congênita cianótica não tratada ou corrigida com material protético (6 meses, ou sempre se houver shunt residual) e dispositivo de assistência ventricular. Procedimentos: manipulação gengival, da região periapical ou perfuração da mucosa.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Situação</th><th>Adulto, 30–60 min antes</th><th>Criança</th></tr></thead><tbody>
+<ul>
+<li><b>Hipertensão (ESC 2024):</b>
+ <ul>
+ <li>Não elevada: abaixo de 120/70.</li>
+ <li>Elevada: 120 a 139 de sistólica ou 70 a 89 de diastólica.</li>
+ <li>Hipertensão: 140/90 ou mais.</li>
+ <li>A questão de 2026 sobre esse tema foi anulada (questão 90), mas o conteúdo segue valendo.</li>
+ <li>No consultório, com 180/110 ou mais, adie o procedimento eletivo e encaminhe.</li>
+ </ul></li>
+<li><b>Betabloqueadores:</b>
+ <ul>
+ <li>Todos podem interagir com os vasoconstritores adrenérgicos (ENARE 2025, questão 22: timolol, atenolol e metoprolol).</li>
+ <li>A interação é mais forte com os não seletivos (propranolol, nadolol, timolol): o bloqueio beta deixa a ação alfa da epinefrina sem oposição, a pressão sobe e vem bradicardia reflexa. Limite a epinefrina a cerca de 0,04 mg.</li>
+ </ul></li>
+<li><b>Outras interações com a epinefrina:</b>
+ <ul>
+ <li>Antidepressivos tricíclicos: evite levonordefrina e norepinefrina e reduza a epinefrina.</li>
+ <li>Cocaína nas últimas 24 horas: não use vasoconstritor.</li>
+ <li>Hipertireoidismo não controlado: evite.</li>
+ <li>Feocromocitoma: contraindica.</li>
+ </ul></li>
+<li><b>Endocardite infecciosa (ESC 2023 e AHA 2021):</b>
+ <ul>
+ <li>Profilaxia só em alto risco: prótese valvar (inclusive transcateter) ou material de reparo valvar, endocardite prévia, cardiopatia congênita cianótica não tratada ou corrigida com material protético (nos primeiros 6 meses, ou para sempre se houver defeito residual), e dispositivo de assistência ventricular. Pela AHA, também o transplantado cardíaco com valvopatia.</li>
+ <li>Procedimentos que pedem profilaxia: manipulação da gengiva ou da região periapical, ou perfuração da mucosa.</li>
+ </ul></li>
+</ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Profilaxia (dose única, 30 a 60 min antes)</th><th>Adulto</th><th>Criança</th></tr></thead><tbody>
 <tr><td>Padrão</td><td>Amoxicilina 2 g VO</td><td>50 mg/kg</td></tr>
-<tr><td>Alergia à penicilina</td><td>Azitromicina ou claritromicina 500 mg; ou doxiciclina 100 mg; ou cefalexina 2 g (sem história de anafilaxia)</td><td>Azitro 15 mg/kg; cefalexina 50 mg/kg</td></tr>
-<tr><td>Sem via oral</td><td>Ampicilina 2 g IM/IV ou cefazolina/ceftriaxona 1 g</td><td>50 mg/kg</td></tr>
+<tr><td>Alergia à penicilina</td><td>Cefalexina 2 g (sem anafilaxia prévia), azitromicina ou claritromicina 500 mg, ou doxiciclina 100 mg</td><td>Cefalexina 50 mg/kg; azitromicina 15 mg/kg</td></tr>
+<tr><td>Sem via oral</td><td>Ampicilina 2 g IM ou IV, ou cefazolina ou ceftriaxona 1 g</td><td>50 mg/kg</td></tr>
 </tbody></table></div>
-<p class="muted">A clindamicina saiu das recomendações (AHA 2021; ESC 2023) por causa de efeitos adversos como colite por C. difficile.</p>
-<p><b>Coagulação:</b> vitamina K é cofator dos fatores II, VII, IX e X (a varfarina os bloqueia). Com INR estável até 3,5, exodontias simples são feitas sem suspender a varfarina, com hemostasia local (sutura, esponja de gelatina ou celulose oxidada, ácido tranexâmico). Doença de von Willebrand: desmopressina (DDAVP). Hemofilia A: fator VIII; B: fator IX.</p>
-<p><b>Diabetes:</b> atender pela manhã, após café e medicação; HbA1c ≥ 7% indica controle ruim e maior risco de infecção.</p></div>
+<p class="muted">A clindamicina saiu das recomendações (AHA 2021; ESC 2023) por causa de efeitos adversos, como a colite por <i>C. difficile</i>.</p>
+<ul>
+<li><b>Coagulação:</b> na hemostasia, os fatores se ativam em cascata, a protrombina vira trombina e a trombina transforma o fibrinogênio em fibrina (ENARE 2026, questão 88).
+ <ul>
+ <li>A vitamina K é cofator dos fatores II, VII, IX e X, que a varfarina bloqueia.</li>
+ <li>As coagulopatias adquiridas são mais comuns que as hereditárias e envolvem vários fatores: doença hepática, falta de vitamina K, anticoagulantes.</li>
+ <li><b>Varfarina:</b> o alvo terapêutico costuma ser INR de 2 a 3. Com INR estável até 3,5, medido até 24 a 72 horas antes, exodontias simples são feitas sem suspender o anticoagulante, com hemostasia local (sutura, celulose oxidada, esponja de gelatina, ácido tranexâmico).</li>
+ <li><b>Anticoagulantes orais diretos (rivaroxabana, apixabana, dabigatrana):</b> em procedimentos simples, em geral não se suspende; qualquer ajuste é combinado com o médico.</li>
+ <li><b>Antiagregantes (AAS, clopidogrel):</b> não se suspendem para exodontias.</li>
+ <li><b>Doença de von Willebrand:</b> é a coagulopatia hereditária mais comum, autossômica (ENARE 2026, questão 89). Trata-se com desmopressina (DDAVP).</li>
+ <li><b>Hemofilias:</b> ligadas ao X. A hemofilia A é falta de fator VIII; a B, de fator IX.</li>
+ </ul></li>
+<li><b>Diabetes:</b>
+ <ul>
+ <li>Atenda pela manhã, depois do café e da medicação habitual.</li>
+ <li>HbA1c de 7% ou mais indica controle ruim, com mais infecção e cicatrização lenta.</li>
+ <li>Tenha açúcar à mão, porque a hipoglicemia é a emergência mais comum do diabético.</li>
+ <li>Periodontite e diabetes pioram um ao outro.</li>
+ </ul></li>
+<li><b>Corticoide crônico:</b> dose alta e prolongada pode suprimir a adrenal. Procedimentos de rotina com anestesia local, em geral, não exigem dose extra. Em cirurgias maiores ou com muito estresse, combine com o médico. Fique atento aos sinais de insuficiência adrenal aguda.</li>
+<li><b>Insuficiência renal:</b> no paciente em diálise, atenda no dia seguinte à sessão (por causa da heparina). Ajuste ou evite os fármacos eliminados pelo rim e os AINEs.</li>
+<li><b>Hepatopatia:</b> há risco de sangramento e de acúmulo de amidas; reduza as doses.</li>
+<li><b>Idoso:</b> a polifarmácia traz xerostomia e interações. Pergunte sempre sobre bisfosfonatos antes de exodontia ou implante (osteonecrose).</li>
+<li><b>Doença de Alzheimer:</b> a falta de cooperação é a maior dificuldade. Consultas curtas, pela manhã, com o cuidador. Planeje tratamentos simples e definitivos enquanto o paciente ainda colabora, e oriente o cuidador sobre a higiene.</li>
+<li><b>Transplantado:</b> a ciclosporina causa hiperplasia gengival. A imunossupressão aumenta o risco de infecção. Faça a adequação bucal antes do transplante.</li>
+<li><b>Gestante:</b> é ASA II. O 2º trimestre é o melhor período. Em radiografia, use avental. Para analgesia, paracetamol; evite AINEs, sobretudo no 3º trimestre (fechamento do ducto arterial).</li>
+</ul>
+</div>
 
 <div class="rs" id="r-farma"><h3>Farmacologia</h3>
 <ul>
-<li><b>AINEs:</b> inibem a COX. Seletivos para COX-2 (celecoxibe, etoricoxibe) poupam o estômago, mas aumentam risco cardiovascular. Asmáticos: evitar AAS e AINEs não seletivos (broncoespasmo); preferir paracetamol.</li>
-<li><b>Antibiótico de escolha em infecção odontogênica:</b> amoxicilina; alérgicos: clindamicina 300 mg de 6/6 h ou azitromicina. Metronidazol se associa contra anaeróbios.</li>
-<li><b>Benzodiazepínicos:</b> Notificação de Receita B (azul), Portaria 344/1998, validade de 30 dias, no máximo 60 dias de tratamento. Antídoto: flumazenil.</li>
-<li><b>Antibióticos em geral:</b> receita simples em duas vias (controle especial de antimicrobianos, RDC 471/2021), validade de 10 dias.</li>
-</ul></div>
+<li><b>Farmacocinética:</b> absorção, distribuição, metabolismo (fígado, CYP450) e excreção (rim). A via intravenosa tem 100% de biodisponibilidade. Na via oral, a solução tem a maior biodisponibilidade (ENARE 2026, questão 26), seguida de suspensão, cápsula, comprimido e drágea. A meia-vida diz o intervalo entre as doses.</li>
+<li><b>AINEs:</b> inibem a COX e reduzem as prostaglandinas.
+ <ul>
+ <li>A COX-1 é constitutiva (estômago, rim, plaquetas). A COX-2 é induzida na inflamação.</li>
+ <li>O diclofenaco tem seletividade 2 a 3 vezes maior para a COX-2, pouco efeito sobre as plaquetas e meia-vida de 1 a 2 horas (ENARE 2025, questão 33).</li>
+ <li>Os seletivos para COX-2 (celecoxibe, etoricoxibe) poupam o estômago, mas aumentam o risco cardiovascular.</li>
+ <li>O AAS inibe a COX-1 de forma irreversível: efeito antiplaquetário por cerca de 7 a 10 dias.</li>
+ <li>Evite AINEs em asmáticos (broncoespasmo), na gestação, na úlcera péptica, na insuficiência renal e em quem usa anticoagulante.</li>
+ </ul></li>
+<li><b>Corticoides:</b> inibem a fosfolipase A2. Antes de cirurgias com edema previsível (terceiros molares), dexametasona ou betametasona 4 a 8 mg em dose única pré-operatória.</li>
+<li><b>Analgésicos:</b>
+ <ul>
+ <li>Dipirona: 500 mg a 1 g.</li>
+ <li>Paracetamol: 500 a 750 mg, até 4 g por dia (hepatotóxico); é o preferido em asmáticos e gestantes.</li>
+ <li>Opioides: codeína 30 mg associada ao paracetamol, e tramadol 50 mg, com início em cerca de 1 hora (ENARE 2026, questão 27). Causam náusea, vômito, constipação, sonolência e depressão respiratória. O antídoto é a naloxona.</li>
+ </ul></li>
+<li><b>Antibióticos:</b>
+ <ul>
+ <li>Amoxicilina 500 mg de 8 em 8 horas é a primeira escolha na infecção odontogênica. Com clavulanato, cobre as bactérias produtoras de betalactamase.</li>
+ <li>Na alergia: clindamicina 300 mg de 6 em 6 horas (risco de colite pseudomembranosa) ou azitromicina 500 mg por dia.</li>
+ <li>Metronidazol 400 mg de 8 em 8 horas atinge os anaeróbios. Não combina com álcool (efeito antabuse) e aumenta o efeito da varfarina.</li>
+ <li>Cefalexina 500 mg de 6 em 6 horas.</li>
+ </ul></li>
+<li><b>Antifúngicos:</b>
+ <ul>
+ <li>Nistatina suspensão de 100.000 UI/ml, em bochecho 4 a 5 vezes por dia.</li>
+ <li>Miconazol gel.</li>
+ <li>Fluconazol 150 mg por via oral nos casos extensos ou em imunossuprimidos.</li>
+ <li>Anfotericina B nas micoses profundas (histoplasmose grave, mucormicose).</li>
+ </ul></li>
+<li><b>Antivirais (herpes):</b> aciclovir 200 mg 5 vezes por dia ou 400 mg de 8 em 8 horas; valaciclovir 2 g de 12 em 12 horas, só por 1 dia, no herpes labial. Começar nos pródromos.</li>
+<li><b>Sedação oral (benzodiazepínicos):</b> diazepam 5 a 10 mg 1 hora antes; midazolam 7,5 a 15 mg 30 minutos antes; lorazepam 1 a 2 mg 2 horas antes. O antídoto é o flumazenil. O paciente não pode dirigir depois.</li>
+<li><b>Receituário (Portaria 344/1998):</b>
+ <ul>
+ <li>Benzodiazepínicos (lista B1): receita comum acompanhada de Notificação de Receita B, azul, válida por 30 dias e para até 60 dias de tratamento (ENARE 2024, questão 79).</li>
+ <li>Antibióticos: receita em 2 vias, válida por 10 dias (RDC 471/2021).</li>
+ <li>Opioides fortes (lista A): Notificação de Receita A, amarela.</li>
+ </ul></li>
+<li><b>Bisfosfonatos e osteonecrose:</b>
+ <ul>
+ <li>Orais: alendronato, risedronato, ibandronato.</li>
+ <li>Venosos: zoledronato, pamidronato.</li>
+ <li>O denosumabe (anti-RANKL) e os antiangiogênicos (bevacizumabe, sunitinibe) também causam osteonecrose, mas não são bisfosfonatos.</li>
+ <li>O risco é maior com os venosos em dose oncológica.</li>
+ </ul></li>
+<li><b>Interações que caem:</b>
+ <ul>
+ <li>AINE com anticoagulante: sangramento.</li>
+ <li>AINE com anti-hipertensivo: o anti-hipertensivo perde efeito.</li>
+ <li>Metronidazol ou macrolídeo com varfarina: o INR sobe.</li>
+ <li>Claritromicina ou eritromicina com estatina: rabdomiólise (inibem a CYP3A4).</li>
+ <li>Epinefrina com betabloqueador não seletivo ou com tricíclico.</li>
+ </ul></li>
+</ul>
+</div>
 
 <div class="rs" id="r-trauma"><h3>Trauma facial</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Fratura</th><th>Traço</th><th>Clínica</th></tr></thead><tbody>
-<tr><td>Le Fort I (Guérin)</td><td>Horizontal, acima dos ápices: abertura piriforme, parede anterior e lateral do seio, pilar zigomático, lâminas pterigoides</td><td>Mobilidade só do arco dentário superior e palato; mordida aberta anterior</td></tr>
-<tr><td>Le Fort II (piramidal)</td><td>Ossos nasais, processo frontal da maxila, parede medial e assoalho da órbita, rebordo infraorbital, sutura zigomaticomaxilar, pterigoides</td><td>Maxila e nariz móveis juntos; parestesia infraorbital; equimose periorbital</td></tr>
-<tr><td>Le Fort III (disjunção craniofacial)</td><td>Sutura frontonasal, parede medial e lateral da órbita, sutura frontozigomática, arco zigomático</td><td>Todo o terço médio móvel com os zigomas; face alongada ("face de prato"); rinorreia de LCR</td></tr>
-<tr><td>Naso-órbito-etmoidal (Markowitz-Manson)</td><td>I: fragmento central único com tendão cantal medial inserido · II: cominuição, tendão ainda preso a um fragmento · III: cominuição grave, tendão desinserido</td><td>Telecanto traumático, nariz achatado, epífora</td></tr>
-<tr><td>Blow-out de órbita</td><td>Assoalho (e parede medial), rebordo íntegro no tipo puro</td><td>Diplopia ao olhar para cima por encarceramento do reto inferior, enoftalmia, hipoestesia infraorbital; teste de ducção forçada</td></tr>
-<tr><td>Côndilo</td><td>Fragmento puxado para anterior e medial pelo pterigoideo lateral</td><td>Unilateral: desvio para o lado fraturado e mordida aberta do lado oposto. Bilateral: mordida aberta anterior e retrusão</td></tr>
-<tr><td>Parassínfise bilateral</td><td>Segmento anterior puxado para trás por genio-hióideo, genioglosso e digástrico</td><td>Queda da língua e obstrução da via aérea</td></tr>
+<ul>
+<li><b>ATLS (ABCDE):</b> A = via aérea com proteção da coluna cervical, B = respiração, C = circulação e controle da hemorragia, D = estado neurológico (Glasgow), E = exposição.
+ <ul>
+ <li>Glasgow: abertura ocular 1–4, resposta verbal 1–5, resposta motora 1–6. Com 8 ou menos, é preciso via aérea definitiva.</li>
+ </ul></li>
+<li><b>Via aérea cirúrgica:</b>
+ <ul>
+ <li>Cricotireoidotomia por agulha: oxigena por jato durante 30 a 45 minutos, até que se consiga uma via definitiva. Não serve para quem tem lesão torácica ou função pulmonar ruim (ENARE 2026, questão 22).</li>
+ <li>Cricotireoidotomia cirúrgica: evitada em menores de 12 anos.</li>
+ <li>Traqueostomia: via definitiva.</li>
+ <li>Intubação submentoniana: usada na fratura panfacial ou NOE, quando a via nasal é contraindicada e é preciso conferir a oclusão.</li>
+ </ul></li>
+<li><b>Ossos da face:</b> o viscerocrânio tem mandíbula, maxilas, zigomáticos, nasais, lacrimais, palatinos, conchas nasais inferiores e vômer. O frontal, o etmoide e o esfenoide pertencem ao neurocrânio (ENARE 2024, questão 22).</li>
+<li><b>Lesão cerebrovascular não penetrante:</b> é associada às fraturas de terço médio. O mecanismo mais comum é a hiperextensão, que estira a carótida (ENARE 2025, questão 29).</li>
+</ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Fratura</th><th>Traço</th><th>Clínica e conduta</th></tr></thead><tbody>
+<tr><td>Le Fort I (Guérin)</td><td>Horizontal, acima dos ápices: abertura piriforme, paredes anterior e lateral do seio, pilar zigomático e lâminas pterigoides</td><td>Só o arco dentário superior e o palato se movem; mordida aberta anterior.</td></tr>
+<tr><td>Le Fort II (piramidal) ★</td><td>Sutura nasofrontal, ossos nasais e lacrimais, parede medial e assoalho da órbita, rebordo infraorbital na sutura zigomaticomaxilar e lâminas pterigoides (pode atingir o septo)</td><td>Maxila e nariz se movem juntos; parestesia infraorbital; equimose periorbital (ENARE 2024, questão 75; 2025, questão 30; 2026, questão 24).</td></tr>
+<tr><td>Le Fort III (disjunção craniofacial)</td><td>Sutura frontonasal, paredes medial e lateral da órbita, sutura frontozigomática e arco zigomático</td><td>Todo o terço médio se move com os zigomas; face alongada e achatada ("face de prato"); risco de rinorreia de líquor.</td></tr>
+<tr><td>Complexo zigomático-orbitário</td><td>Disjunção nas suturas frontozigomática, zigomaticomaxilar (rebordo e pilar), zigomaticotemporal (arco) e asa maior do esfenoide</td><td>Aplainamento da maçã do rosto, degrau no rebordo, parestesia infraorbital, equimose subconjuntival e trismo (o arco comprime o coronoide). A fixação é feita em 1 a 3 pontos (frontozigomática, rebordo, pilar).</td></tr>
+<tr><td>Naso-órbito-etmoidal (Markowitz-Manson)</td><td>Tipo I: fragmento central único com o tendão cantal medial inserido. II: cominuição, mas o tendão continua preso a um fragmento. III: cominuição grave, com o tendão desinserido</td><td>Telecanto (distância intercantal acima de 35 mm é suspeita e acima de 40 mm, diagnóstica), nariz achatado, epífora; teste da corda de arco (bowstring).</td></tr>
+<tr><td>Órbita (blow-out)</td><td>Assoalho (e parede medial); no tipo puro, o rebordo fica íntegro</td><td>Diplopia ao olhar para cima, enoftalmia, hipoestesia infraorbital; teste de ducção forçada.</td></tr>
+<tr><td>Côndilo</td><td>O fragmento é puxado para frente e medialmente pelo pterigóideo lateral</td><td>Unilateral: desvio para o lado fraturado e mordida aberta do lado oposto. Bilateral: mordida aberta anterior e retrusão. Na criança, em geral em galho verde e tratada de forma conservadora.</td></tr>
+<tr><td>Parassínfise bilateral ★</td><td>O segmento anterior é puxado para baixo e para trás pelo digástrico, pelo gênio-hióideo e pelo genioglosso</td><td>A língua cai e obstrui a via aérea (ENARE 2025, questão 31).</td></tr>
 </tbody></table></div>
-<p>Atendimento inicial pelo ATLS: A (via aérea com proteção da coluna cervical), B, C, D, E.</p></div>
+<ul>
+<li><b>Diplopia binocular na fratura de órbita</b> (ENARE 2025, questão 28): pode vir do prolapso do conteúdo orbitário para o seio maxilar ou para as células etmoidais, do encarceramento muscular, de lesão do músculo ou do nervo e de edema ou hematoma.</li>
+<li><b>Cirurgia de órbita:</b> é urgente no encarceramento com reflexo oculocardíaco (bradicardia, náusea, síncope), comum na criança ("olho branco"). Também está indicada com enoftalmia acima de 2 mm, defeito grande do assoalho (mais da metade, ou cerca de 2 cm² ou mais) ou diplopia persistente.</li>
+<li><b>Síndromes orbitárias:</b> na síndrome da fissura orbital superior, há oftalmoplegia, ptose, proptose, midríase e anestesia de V1. Se também houver perda da visão (nervo óptico), é a síndrome do ápice orbitário, uma urgência.</li>
+<li><b>Mandíbula:</b>
+ <ul>
+ <li>As fraturas são favoráveis ou desfavoráveis conforme a tração muscular afasta ou aproxima os fragmentos.</li>
+ <li>Fixação segundo Champy: miniplaca no ângulo pela borda superior (linha oblíqua). Na sínfise e na parassínfise, 2 placas, por causa da torção.</li>
+ <li>No tratamento fechado, o bloqueio maxilomandibular dura de 4 a 6 semanas.</li>
+ <li>Côndilo, indicações absolutas de redução aberta (Zide e Kent): deslocamento para a fossa média do crânio, impossibilidade de obter a oclusão, deslocamento lateral extracapsular e corpo estranho.</li>
+ </ul></li>
+</ul>
+</div>
 
 <div class="rs" id="r-inf"><h3>Infecções odontogênicas (Hupp)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Fase</th><th>Duração</th><th>Clínica</th><th>Bactérias</th></tr></thead><tbody>
+<tr><td>Inoculação (edema)</td><td>0 a 3 dias</td><td>Edema mole, difuso, dor leve</td><td>Aeróbios (estreptococos)</td></tr>
+<tr><td>Celulite</td><td>1 a 5 dias</td><td>Grande, bordas difusas, endurecida, vermelha, muito dolorosa, sem pus. É a fase mais grave.</td><td>Mista</td></tr>
+<tr><td>Abscesso</td><td>4 a 10 dias</td><td>Localizado, flutuante, com pus, dor menor</td><td>Anaeróbios</td></tr>
+</tbody></table></div>
 <div class="scroll"><table class="stack"><thead><tr><th>Dente de origem</th><th>Espaço primário</th><th>Por quê</th></tr></thead><tbody>
-<tr><td>Incisivos inferiores</td><td>Submentoniano ou vestibular</td><td>Acima ou abaixo do mentoniano</td></tr>
+<tr><td>Incisivos inferiores</td><td>Submentoniano ou vestibular</td><td>Ápice abaixo ou acima do músculo mentual</td></tr>
 <tr><td>Pré-molares e 1º molar inferiores</td><td>Sublingual (ou vestibular)</td><td>Ápices acima da linha milo-hióidea</td></tr>
-<tr><td>2º e 3º molares inferiores</td><td>Submandibular</td><td>Ápices abaixo da linha milo-hióidea</td></tr>
+<tr><td>2º e 3º molares inferiores</td><td>Submandibular; também bucal ou vestibular (ENARE 2024, questão 62)</td><td>Ápices abaixo da linha milo-hióidea; relação com o bucinador</td></tr>
 <tr><td>Canino superior</td><td>Canino (infraorbital)</td><td>Ápice acima do levantador do ângulo da boca</td></tr>
-<tr><td>Molares superiores</td><td>Bucal ou vestibular</td><td>Relação com o bucinador</td></tr>
+<tr><td>Molares superiores</td><td>Bucal ou vestibular</td><td>Ápices acima ou abaixo do bucinador</td></tr>
 <tr><td>3º molar superior</td><td>Infratemporal</td><td>—</td></tr>
 </tbody></table></div>
 <ul>
-<li><b>Gravidade pelo risco à via aérea:</b> baixa (vestibular, corpo da mandíbula, canino, bucal); moderada (submandibular, submentoniano, sublingual, pterigomandibular, massetérico, temporal, infratemporal); alta (faríngeo lateral, retrofaríngeo, pré-traqueal); extrema (espaço perigoso, mediastino, intracraniano).</li>
-<li><b>Angina de Ludwig:</b> celulite bilateral dos espaços submandibular, sublingual e submentoniano. Língua elevada, disfagia, risco de obstrução: primeiro a via aérea, depois drenagem ampla e antibiótico IV.</li>
-<li><b>Trombose do seio cavernoso:</b> infecção do espaço canino ou infratemporal sobe pelas veias angular e oftálmicas ou pelo plexo pterigoideo, que não têm válvulas.</li>
-<li><b>Antibiótico é dispensável</b> em abscesso localizado e drenado, pericoronarite leve e alveolite, no paciente saudável. É indicado em celulite difusa, febre, trismo, envolvimento de espaços fasciais ou imunossupressão.</li>
-</ul></div>
+<li><b>Gravidade pelo risco à via aérea (Hupp):</b>
+ <ul>
+ <li>Baixa: vestibular, subperiosteal, corpo da mandíbula, infraorbital e bucal.</li>
+ <li>Moderada: submandibular, submentoniano, sublingual, pterigomandibular, submassetérico e temporais (ENARE 2024, questão 61).</li>
+ <li>Alta: faríngeo lateral, retrofaríngeo e pré-traqueal.</li>
+ <li>Extrema: espaço perigoso (entre a fáscia alar e a pré-vertebral, desce até o diafragma), mediastino e intracraniano.</li>
+ </ul></li>
+<li><b>Limites que caem:</b>
+ <ul>
+ <li>Faríngeo lateral: na frente, os constritores superior e médio; atrás, a bainha carotídea e a escalena; da base do crânio ao hioide (ENARE 2026, questão 34).</li>
+ <li>Retrofaríngeo: na frente, o constritor superior e a fáscia bucofaríngea; atrás, a fáscia alar; da base do crânio até a fusão das fáscias no mediastino superior (ENARE 2025, questão 25).</li>
+ </ul></li>
+<li><b>Os 8 passos do tratamento (Hupp):</b>
+ <ol>
+ <li>Avaliar a gravidade.</li>
+ <li>Avaliar as defesas do paciente.</li>
+ <li>Decidir onde tratar (ambulatório ou hospital).</li>
+ <li>Tratar cirurgicamente: remover a causa e drenar.</li>
+ <li>Dar suporte clínico (hidratação, nutrição, analgesia).</li>
+ <li>Escolher o antibiótico.</li>
+ <li>Administrá-lo corretamente.</li>
+ <li>Reavaliar.</li>
+ </ol></li>
+<li><b>Internar quando houver:</b> febre acima de 38,3 °C, desidratação, ameaça à via aérea, espaço de gravidade moderada ou alta, trismo grave, toxemia, imunossupressão, necessidade de anestesia geral ou falha do tratamento ambulatorial.</li>
+<li><b>Antibiótico:</b>
+ <ul>
+ <li>A penicilina e a amoxicilina são bactericidas: inibem a síntese da parede bacteriana (peptidoglicano) (ENARE 2024, questão 80).</li>
+ <li>Dispensável no paciente saudável com abscesso localizado e drenado, pericoronarite leve ou alveolite.</li>
+ <li>Indicado na celulite difusa, com febre, trismo, envolvimento de espaços fasciais ou imunossupressão.</li>
+ </ul></li>
+<li><b>Angina de Ludwig:</b> celulite bilateral dos espaços submandibular, sublingual e submentoniano. A língua fica elevada, com disfagia, sialorreia e risco de obstrução. Primeiro garanta a via aérea; depois, drenagem ampla e antibiótico IV.</li>
+<li><b>Trombose do seio cavernoso:</b> a infecção do espaço canino ou de dentes superiores sobe pelas veias angular e oftálmicas ou pelo plexo pterigóideo. Causa febre, proptose, oftalmoplegia (o VI é o primeiro nervo afetado), midríase, ptose e confusão. É uma emergência (ENARE 2025, questão 26; 2026, questão 35).</li>
+<li><b>Actinomicose:</b> várias fístulas que drenam sozinhas, sem dor, com "grânulos de enxofre" (<i>Actinomyces israelii</i>). Trata-se com penicilina por tempo longo e com drenagem (ENARE 2026, questão 36).</li>
+<li><b>Pericoronarite:</b> irrigação, remoção do trauma oclusal do antagonista e antibiótico se houver febre ou trismo; o dente sai quando o quadro agudo passa.</li>
+<li><b>Osteomielite:</b> é mais comum na mandíbula. Causa dor, parestesia do lábio (sinal de Vincent) e sequestro ósseo. Trata-se com debridamento, sequestrectomia e antibiótico prolongado.</li>
+<li><b>Sinusite odontogênica:</b> geralmente unilateral, ligada a lesão periapical, a comunicação bucossinusal ou a material no seio. A tomografia é o exame de escolha.</li>
+</ul>
+</div>
 
 <div class="rs" id="r-exo"><h3>Exodontia, cicatrização e hemostasia</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Classificação</th><th>O que mede</th><th>Categorias</th></tr></thead><tbody>
-<tr><td>Pell e Gregory, classe</td><td>Espaço entre a borda anterior do ramo e o 2º molar</td><td>I: cabe todo · II: metade no ramo · III: todo no ramo</td></tr>
-<tr><td>Pell e Gregory, posição</td><td>Profundidade em relação ao plano oclusal do 2º molar</td><td>A: no plano · B: entre o plano e a cervical · C: abaixo da cervical</td></tr>
-<tr><td>Winter</td><td>Angulação do longo eixo</td><td>Mesioangular (mais comum, mais fácil na mandíbula), horizontal, vertical, distoangular (mais difícil na mandíbula; na maxila é a mais fácil)</td></tr>
+<tr><td>Pell e Gregory, classe</td><td>Espaço entre a borda anterior do ramo e a distal do 2º molar</td><td>I: o dente cabe todo. II: metade fica no ramo. III: fica todo no ramo.</td></tr>
+<tr><td>Pell e Gregory, posição</td><td>Profundidade em relação ao plano oclusal do 2º molar</td><td>A: no plano oclusal. B: entre o plano e a cervical. C: abaixo da cervical.</td></tr>
+<tr><td>Winter</td><td>Angulação do longo eixo</td><td>Na mandíbula, o mesioangular é o mais comum e o mais fácil, e o distoangular é o mais difícil. Na maxila, o distoangular é o mais fácil.</td></tr>
 </tbody></table></div>
 <ul>
-<li><b>Proximidade com o canal mandibular (Rood e Shehab):</b> escurecimento da raiz, desvio ou estreitamento da raiz, ápice escuro e bífido; interrupção da linha branca do canal, desvio ou estreitamento do canal. Se houver sinal, pedir TCFC.</li>
-<li><b>Raízes divergentes:</b> odontossecção e remoção raiz por raiz.</li>
-<li><b>Retalho:</b> base mais larga que o ápice, sobre osso sadio, incisões relaxantes afastadas da eminência canina e do forame mentoniano.</li>
-<li><b>Cicatrização:</b> fases inflamatória (dias 0–5; neutrófilos e depois macrófagos), proliferativa (dias 3–21; fibroblastos, angiogênese, colágeno III) e remodelação (meses; colágeno I). Primeira intenção: bordas aproximadas, pouca cicatriz. Segunda intenção: ferida aberta, mais granulação e contração.</li>
-<li><b>Hemostáticos locais:</b> esponja de gelatina e celulose oxidada (matriz para o coágulo), trombina tópica, ácido tranexâmico (antifibrinolítico), cera para osso.</li>
-</ul></div>
-
-<div class="rs" id="r-anat"><h3>Anatomia e ATM</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Forame ou fissura</th><th>O que passa</th></tr></thead><tbody>
-<tr><td>Canal óptico</td><td>Nervo óptico (II) e artéria oftálmica</td></tr>
-<tr><td>Fissura orbital superior</td><td>III, IV, V1 e VI, veia oftálmica superior</td></tr>
-<tr><td>Forame redondo</td><td>V2 (maxilar)</td></tr>
-<tr><td>Forame oval</td><td>V3 (mandibular)</td></tr>
-<tr><td>Forame espinhoso</td><td>Artéria meníngea média</td></tr>
-<tr><td>Forame estilomastóideo</td><td>VII (facial)</td></tr>
-<tr><td>Forame jugular</td><td>IX, X, XI e veia jugular interna</td></tr>
-<tr><td>Canal do hipoglosso</td><td>XII</td></tr>
+<li><b>Mais difícil:</b> distoangular, classe III, posição C, com raízes formadas e osso denso. A raiz com 1/3 a 2/3 formada é a ideal para a remoção.</li>
+<li><b>Outros fatores de dificuldade</b> (ENARE 2025, questão 39): osso denso (idoso), hipercementose, taurodontia, raízes divergentes ou curvas e proximidade com o canal ou com o seio.</li>
+<li><b>Raízes divergentes:</b> técnica aberta com odontossecção e remoção raiz por raiz (ENARE 2024, questão 57).</li>
+<li><b>Proximidade do canal mandibular (Rood e Shehab):</b>
+ <ul>
+ <li>Sinais na raiz: escurecimento, desvio ou estreitamento da raiz, ápice escuro e bífido.</li>
+ <li>Sinais no canal: interrupção da linha branca, desvio ou estreitamento do canal.</li>
+ <li>Com qualquer sinal, peça tomografia; considere a coronectomia.</li>
+ </ul></li>
+</ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Instrumento</th><th>Uso</th></tr></thead><tbody>
+<tr><td>Fórceps 150 / 151</td><td>Universais superior / inferior (anteriores e pré-molares)</td></tr>
+<tr><td>Fórceps 53 D e E / 88 D e E</td><td>Molares superiores / molares superiores com coroa destruída ("chifre")</td></tr>
+<tr><td>Fórceps 17</td><td>Molares inferiores (ponta entra na furca)</td></tr>
+<tr><td>Fórceps 23 (chifre de vaca) ★</td><td>Molares inferiores com coroa muito destruída: ponta afilada que entra na furca (ENARE 2026, questão 32)</td></tr>
+<tr><td>Fórceps 210 / 69</td><td>Terceiros molares superiores / raízes e fragmentos</td></tr>
+<tr><td>Alavancas</td><td>Reta (luxar), Cryer ou triangular (remove uma raiz depois da outra pelo alvéolo vazio), apicais</td></tr>
+<tr><td>Lâmina 15 / 12 / 11 ★</td><td>15: a mais usada. 12: curva, para regiões posteriores e sulco. 11: reta e pontiaguda, para pequenas incisões e drenagem de abscesso. Todas no cabo número 3 (ENARE 2026, questão 40).</td></tr>
 </tbody></table></div>
 <ul>
-<li><b>Músculos da mastigação:</b> masseter, temporal e pterigoideo medial elevam; o pterigoideo lateral protrui, abre e faz lateralidade.</li>
-<li><b>Nervo lingual:</b> fica na lingual do 3º molar inferior; recebe a corda do tímpano (VII), que leva o paladar dos 2/3 anteriores da língua.</li>
-<li><b>Luxação da ATM:</b> côndilo à frente da eminência, boca travada aberta. Redução pela manobra de Nélaton: polegares nos molares, pressão para baixo e para trás. Recidivante: eminectomia ou outras técnicas cirúrgicas.</li>
-<li><b>Anquilose:</b> causa mais comum é trauma na infância; leva a micrognatia e assimetria. Tratamento: artroplastia em gap ou interposicional, com fisioterapia precoce.</li>
-<li><b>DTM:</b> o exame de imagem para posição do disco é a ressonância magnética. Tratamento inicial conservador (placa, fisioterapia, analgésicos).</li>
-</ul></div>
+<li><b>Retalhos:</b>
+ <ul>
+ <li>Envelope: sem relaxante.</li>
+ <li>Triangular: 1 relaxante.</li>
+ <li>Trapezoidal: 2 relaxantes.</li>
+ <li>Semilunar: dá acesso ao ápice, mas com acesso limitado à raiz (ENARE 2026, questão 33).</li>
+ <li>Regras: base mais larga que o ápice, apoiado em osso sadio, relaxante longe da eminência canina e do forame mentual.</li>
+ </ul></li>
+<li><b>Suturas:</b> o colchoeiro horizontal une duas papilas vizinhas com um só ponto (ENARE 2025, questão 38). O colchoeiro vertical everte as bordas. A simples é a mais usada.</li>
+<li><b>Deiscência:</b> separação das margens da ferida na primeira semana, por falha do tecido ou da técnica de sutura (ENARE 2025, questão 34).</li>
+<li><b>Cicatrização:</b>
+ <ul>
+ <li>Fase inflamatória (dias 0 a 5): os neutrófilos chegam nas primeiras 24 horas (ENARE 2026, questão 75); depois, os macrófagos.</li>
+ <li>Fase proliferativa (dias 3 a 21): fibroblastos, angiogênese e colágeno III.</li>
+ <li>Remodelação (meses): colágeno I.</li>
+ <li>Angiogênese, fibroblastos, colágeno e remodelação formam o reparo tecidual (ENARE 2026, questão 74).</li>
+ <li>Primeira intenção: bordas aproximadas, pouca cicatriz. Segunda intenção: ferida aberta, mais tecido de granulação e contração.</li>
+ <li>O alvéolo se enche de osso trançado em cerca de 6 a 8 semanas.</li>
+ </ul></li>
+<li><b>Hemostáticos locais</b> (ENARE 2025, questão 35; 2026, questão 39):
+ <ul>
+ <li>Celulose oxidada regenerada (Surgicel): quando umedecida com sangue, fica pegajosa, adere à cavidade e vira uma massa gelatinosa.</li>
+ <li>Esponja de gelatina (Gelfoam): serve de matriz para o coágulo.</li>
+ <li>Colágeno microfibrilar: atrai plaquetas.</li>
+ <li>Trombina tópica, ácido tranexâmico (antifibrinolítico) e cera para osso.</li>
+ <li>Na questão de 2025, o gabarito aceitou celulose oxidada e colágeno microfibrilar, mas não o vasoconstritor.</li>
+ </ul></li>
+<li><b>Alveolite:</b> começa 2 a 4 dias após a exodontia, com dor que piora e irradia, coágulo cinza desintegrado e mau cheiro (ENARE 2024, questão 99).
+ <ul>
+ <li>Fatores de risco: tabagismo, contraceptivo oral, 3º molar inferior e trauma cirúrgico.</li>
+ <li>Conduta: irrigação com soro, curativo no alvéolo (como o Alvogyl) e analgesia; não curetar com vigor. Antibiótico não é rotina.</li>
+ </ul></li>
+<li><b>Comunicação bucossinusal:</b>
+ <ul>
+ <li>Até 2 mm: fecha sozinha. De 2 a 6 mm: sutura em 8 e cuidados. Acima de 7 mm: fechamento com retalho.</li>
+ <li>O retalho rotatório palatino é o indicado para defeitos grandes, porque é mais espesso e bem vascularizado (artéria palatina maior) (ENARE 2025, questão 40). Outras opções: retalho de avanço vestibular, que reduz a profundidade do vestíbulo, e bola de Bichat.</li>
+ <li>Cuidados sinusais: não assoar o nariz, espirrar de boca aberta, não usar canudo, descongestionante e antibiótico.</li>
+ </ul></li>
+<li><b>Enxertos ósseos:</b> autógeno (do próprio paciente; é o padrão-ouro), homólogo ou alógeno (banco de osso humano; ENARE 2025, questão 97), xenógeno (outra espécie, como o bovino) e aloplástico (sintético).</li>
+<li><b>Implante (Misch):</b>
+ <ul>
+ <li>D1: cortical densa (mandíbula anterior).</li>
+ <li>D2: cortical porosa e espessa com trabeculado grosso.</li>
+ <li>D3: cortical porosa e fina com trabeculado fino (maxila anterior).</li>
+ <li>D4: trabeculado fino, quase sem cortical (maxila posterior).</li>
+ </ul></li>
+</ul>
+</div>
 
-<div class="rs" id="r-pato"><h3>Cistos e tumores odontogênicos (Neville)</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Lesão</th><th>Onde e em quem</th><th>Imagem</th><th>Chave para a prova</th></tr></thead><tbody>
-<tr><td>Cisto radicular</td><td>Ápice de dente não vital; o mais comum</td><td>Radiolúcida unilocular periapical</td><td>Origem nos restos epiteliais de Malassez</td></tr>
-<tr><td>Cisto dentígero</td><td>Coroa de dente incluso, sobretudo 3º molar inferior</td><td>Unilocular em torno da coroa, preso à junção amelocementária</td><td>Pode virar ameloblastoma; tratamento: enucleação ou marsupialização</td></tr>
-<tr><td>Cisto periodontal lateral</td><td>Lateral à raiz de dente vital, região de canino e pré-molares inferiores, adulto</td><td>Pequena radiolucidez bem delimitada entre raízes</td><td>Restos da lâmina dentária; variante policística: cisto odontogênico botrioide</td></tr>
-<tr><td>Ceratocisto odontogênico</td><td>Mandíbula posterior e ramo, 10 a 40 anos</td><td>Uni ou multilocular, cresce no sentido anteroposterior</td><td>Epitélio paraceratinizado com basal em paliçada; alta recidiva</td></tr>
-<tr><td>Síndrome de Gorlin-Goltz</td><td>Mutação do gene PTCH1</td><td>Múltiplos ceratocistos</td><td>Carcinomas basocelulares, costela bífida, calcificação da foice cerebral, depressões palmoplantares</td></tr>
-<tr><td>Ameloblastoma</td><td>Mandíbula posterior, adultos de 30 a 60 anos</td><td>Multilocular em "bolhas de sabão", reabsorção radicular, expansão</td><td>Benigno, localmente agressivo; unicístico em jovens</td></tr>
-</tbody></table></div></div>
+<div class="rs" id="r-anat"><h3>ATM: doenças e DTM</h3>
+<p class="muted">A anatomia da ATM está em "Revisão das aulas que você já viu".</p>
+<ul>
+<li><b>Luxação anterior:</b> o côndilo passa à frente da eminência e trava a boca aberta (por bocejo, intubação ou abertura ampla) (ENARE 2024, questão 21).
+ <ul>
+ <li>Redução pela manobra de Nélaton: polegares nos molares inferiores, pressão para baixo e depois para trás. Pode ser preciso anestesia local ou sedação.</li>
+ <li>Luxação recidivante: toxina botulínica no pterigóideo lateral, eminectomia ou técnica de Dautrey (osteotomia do arco para criar um obstáculo).</li>
+ </ul></li>
+<li><b>DC/TMD (critérios diagnósticos):</b> desordens da articulação, desordens dos músculos mastigatórios e cefaleia atribuída à DTM (ENARE 2024, questão 74).
+ <ul>
+ <li>Deslocamento de disco com redução: estalido na abertura e no fechamento.</li>
+ <li>Sem redução: travamento fechado, com abertura abaixo de 40 mm e desvio para o lado afetado.</li>
+ <li>Doença degenerativa: crepitação.</li>
+ <li>Subluxação: o côndilo passa a eminência, mas o próprio paciente reduz.</li>
+ </ul></li>
+<li><b>Exames:</b> a ressonância magnética avalia o disco e os tecidos moles (ENARE 2024, questão 70). A tomografia avalia o osso. A cintilografia (SPECT) mostra se a hiperplasia condilar está ativa.</li>
+<li><b>Tratamento da DTM muscular:</b> conservador e reversível primeiro: orientação, termoterapia, placa estabilizadora, fisioterapia, laser, AINE ou relaxante muscular. Evite procedimentos irreversíveis, como o desgaste oclusal, de início (ENARE 2024, questão 71). Para a dor articular que não melhora, artrocentese e, depois, artroscopia.</li>
+<li><b>Anquilose:</b> adesão fibrosa ou óssea que limita a abertura (ENARE 2026, questão 31).
+ <ul>
+ <li>A causa mais comum é o trauma na infância, seguido de infecção. Leva a micrognatia, assimetria e retrognatia.</li>
+ <li>Protocolo de Kaban: ressecção agressiva, coronoidectomia do mesmo lado (e do outro se a abertura ficar abaixo de 35 mm), interposição (fáscia temporal), enxerto costocondral na criança, mobilização precoce e fisioterapia longa.</li>
+ </ul></li>
+<li><b>Contraturas:</b> a miostática vem do músculo mantido encurtado, sem estiramento, e é reversível. A miofibrótica vem de fibrose após inflamação ou trauma.</li>
+<li><b>Hiperplasia condilar:</b> assimetria e mordida cruzada progressivas. Se a cintilografia mostrar atividade, faz-se condilectomia alta.</li>
+</ul>
+</div>
+
+<div class="rs" id="r-pato"><h3>Cistos, tumores, glândulas salivares e ossos (Neville)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Cisto</th><th>Onde e em quem</th><th>Imagem</th><th>Chave para a prova</th></tr></thead><tbody>
+<tr><td>Radicular (inflamatório)</td><td>Ápice de dente não vital; é o cisto mais comum</td><td>Radiolúcida, unilocular, periapical</td><td>Vem dos restos epiteliais de Malassez. Se ficar depois da extração, é o cisto residual.</td></tr>
+<tr><td>Da bifurcação vestibular (inflamatório) ★</td><td>Vestibular do 1º ou 2º molar inferior em criança</td><td>Radiolucidez na furca, com o dente inclinado</td><td>Cisto inflamatório incomum (ENARE 2026, questão 68).</td></tr>
+<tr><td>Dentígero</td><td>Coroa de dente incluso, sobretudo o 3º molar inferior e o canino superior</td><td>Unilocular em volta da coroa, preso à junção amelocementária</td><td>Vem do epitélio reduzido do esmalte. Pode dar origem a ameloblastoma. Tratamento: enucleação ou marsupialização. O cisto de erupção é a versão no tecido mole.</td></tr>
+<tr><td>Periodontal lateral ★</td><td>Lateral à raiz de dente vital, entre canino e pré-molares inferiores, em adultos</td><td>Pequena radiolucidez com halo radiopaco entre as raízes</td><td>Vem dos restos da lâmina dentária (ENARE 2024, questão 42). A variante policística é o cisto botrioide. O cisto gengival do adulto é a versão no tecido mole.</td></tr>
+<tr><td>Ceratocisto odontogênico</td><td>Mandíbula posterior e ramo, entre 10 e 40 anos</td><td>Uni ou multilocular, cresce no sentido anteroposterior (pouca expansão)</td><td>Epitélio paraceratinizado e ondulado, com camada basal em paliçada. Recidiva muito. Ligado ao gene PTCH1.</td></tr>
+<tr><td>Odontogênico glandular</td><td>Mandíbula anterior em adultos</td><td>Multilocular</td><td>Raro, agressivo e com tendência a recidivar (ENARE 2026, questão 80).</td></tr>
+<tr><td>Ducto nasopalatino</td><td>Linha média do palato anterior</td><td>Radiolucidez "em coração"</td><td>É o cisto não odontogênico mais comum.</td></tr>
+<tr><td>Pseudocistos</td><td>Cisto ósseo simples (traumático) em jovens; defeito de Stafne abaixo do canal, no ângulo</td><td>Simples: festonado entre as raízes. Stafne: oval</td><td>Não têm epitélio. O cisto simples se resolve com a exploração cirúrgica; o Stafne só se acompanha.</td></tr>
+</tbody></table></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Tumor odontogênico</th><th>Perfil</th><th>Chave para a prova</th></tr></thead><tbody>
+<tr><td>Ameloblastoma</td><td>Mandíbula posterior, adultos de 30 a 60 anos; multilocular em "bolhas de sabão", com reabsorção radicular e expansão</td><td>Benigno, mas localmente agressivo: ressecção com margem. O unicístico aparece em jovens, muitas vezes em volta de um 3º molar.</td></tr>
+<tr><td>Odontoma</td><td>É o tumor odontogênico mais comum; o composto fica na maxila anterior, o complexo na mandíbula posterior</td><td>É um hamartoma; costuma impedir a erupção de um dente. Tratamento: enucleação.</td></tr>
+<tr><td>Adenomatoide (TOA)</td><td>Maxila anterior, mulheres jovens, com canino incluso</td><td>A "regra dos 2/3". É encapsulado e não recidiva.</td></tr>
+<tr><td>Epitelial calcificante (Pindborg)</td><td>Mandíbula posterior, adultos</td><td>Tem amiloide e calcificações "em neve".</td></tr>
+<tr><td>Mixoma odontogênico ★</td><td>Mandíbula, adultos jovens; multilocular em "favo de mel" ou "raquete de tênis"</td><td>Localmente agressivo e recidiva (ENARE 2026, questão 80).</td></tr>
+<tr><td>Cementoblastoma</td><td>Preso à raiz do 1º molar inferior; dói</td><td>Massa radiopaca com halo radiolúcido, fundida à raiz.</td></tr>
+<tr><td>Fibroma ameloblástico</td><td>Crianças e jovens, mandíbula posterior</td><td>Misto (epitélio e mesênquima), sem tecido duro.</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Síndrome de Gorlin-Goltz (carcinoma nevoide basocelular, gene PTCH1)</b> (ENARE 2025, questão 69):
+ <ul>
+ <li>Maiores: carcinomas basocelulares (múltiplos ou antes dos 20 anos), ceratocistos múltiplos, depressões palmoplantares, calcificação da foice do cérebro e parente de 1º grau afetado.</li>
+ <li>Menores: macrocefalia com bossa frontal, costela bífida, hipertelorismo, fenda labial ou palatina e meduloblastoma.</li>
+ </ul></li>
+<li><b>Glândulas salivares:</b>
+ <ul>
+ <li>Mucocele: extravasamento de muco, mais no lábio inferior. A rânula é a do assoalho (sublingual), e a mergulhante atravessa o milo-hióideo.</li>
+ <li>Sialolito: cerca de 80% na submandibular (ducto de Wharton).</li>
+ <li>Síndrome de Sjögren: boca seca e olho seco; biópsia das glândulas salivares menores do lábio.</li>
+ <li>Sialometaplasia necrosante: úlcera no palato que imita carcinoma e cura sozinha.</li>
+ </ul></li>
+<li><b>Tumores de glândulas salivares:</b>
+ <ul>
+ <li>Adenoma pleomórfico: o mais comum (parótida e palato).</li>
+ <li>Tumor de Warthin: parótida, homem idoso fumante, pode ser bilateral.</li>
+ <li>Mucoepidermoide: o maligno mais comum.</li>
+ <li>Carcinoma adenoide cístico: invasão perineural, aspecto em "queijo suíço", palato.</li>
+ <li>Adenocarcinoma polimorfo: palato.</li>
+ <li>Quanto menor a glândula, maior a chance de o tumor ser maligno.</li>
+ </ul></li>
+<li><b>Ossos:</b>
+ <ul>
+ <li>Displasia fibrosa: "vidro despolido", mutação GNAS, para de crescer depois da puberdade; na síndrome de McCune-Albright, vem com manchas café com leite e puberdade precoce.</li>
+ <li>Displasia cemento-óssea periapical: mulheres negras, incisivos inferiores com dentes vitais. Não se trata.</li>
+ <li>Lesão central de células gigantes: mandíbula anterior em jovens. Peça PTH para afastar o tumor marrom do hiperparatireoidismo.</li>
+ <li>Querubismo: bilateral, em crianças.</li>
+ <li>Osteossarcoma: alargamento simétrico do ligamento periodontal e imagem em "raios de sol".</li>
+ <li>Doença de Paget: imagem em "algodão", hipercementose e fosfatase alcalina alta.</li>
+ <li>Histiocitose de células de Langerhans: "dentes flutuando".</li>
+ </ul></li>
+<li><b>Mieloma múltiplo</b> (ENARE 2026, questão 65): lesões em "saca-bocado", proteína de Bence-Jones, e amiloide de cadeia leve que se acumula na língua (macroglossia).</li>
+<li><b>Metástases para a boca</b> (ENARE 2025, questão 71): nos tecidos moles, a gengiva é o local mais comum, e as origens mais frequentes são pulmão (homens) e rim. No osso, o mais comum é a mandíbula posterior, e a mama é a origem principal na mulher.</li>
+<li><b>Tumores neurais e vasculares:</b>
+ <ul>
+ <li>Neuroma traumático: forame mentual, língua e lábio inferior; dói (ENARE 2026, questão 66).</li>
+ <li>Neurilemoma (schwannoma): dois padrões, Antoni A e B, com corpos de Verocay.</li>
+ <li>Neurofibroma: múltiplos na neurofibromatose tipo 1, com manchas café com leite.</li>
+ <li>Linfangioma: língua de criança, macroglossia e vesículas translúcidas em "pudim de tapioca" (ENARE 2026, questão 67).</li>
+ </ul></li>
+</ul>
+</div>
 
 <div class="rs" id="r-estoma"><h3>Estomatologia</h3>
 <ul>
-<li><b>Queilite actínica:</b> lábio inferior, pessoa de pele clara exposta ao sol; perda do limite entre vermelhão e pele, áreas brancas e descamação. Potencialmente maligna: biópsia das áreas suspeitas, proteção solar.</li>
-<li><b>Leucoplasia:</b> placa branca que não se classifica como outra lesão (diagnóstico de exclusão); biópsia obrigatória. Eritroplasia tem o maior risco de transformação.</li>
-<li><b>Carcinoma espinocelular:</b> borda lateral posterior da língua e assoalho; úlcera endurecida e indolor. Fatores: tabaco e álcool (sinérgicos), sol no lábio, HPV-16 na orofaringe.</li>
-<li><b>TNM de cavidade oral (AJCC 8ª):</b> T1 ≤ 2 cm e profundidade de invasão (DOI) ≤ 5 mm; T2 ≤ 2 cm com DOI &gt; 5 mm ou 2–4 cm com DOI ≤ 10 mm; T3 &gt; 4 cm ou DOI &gt; 10 mm; T4a invade osso cortical, seio maxilar ou pele.</li>
-<li><b>Sífilis:</b> primária: cancro duro indolor no local de inoculação, cerca de 3 semanas após o contato. Secundária: placas mucosas, lesões cutâneas, linfadenopatia. Terciária: goma no palato, glossite intersticial. Congênita: incisivos de Hutchinson, molares em amora; tríade de Hutchinson (dentes, ceratite intersticial, surdez). VDRL (não treponêmico) acompanha tratamento; teste rápido e FTA-Abs (treponêmicos) continuam reagentes. Tratamento: penicilina benzatina.</li>
-<li><b>HIV:</b> candidose, leucoplasia pilosa (vírus Epstein-Barr, borda lateral da língua, não sai à raspagem), sarcoma de Kaposi (HHV-8, palato e gengiva), gengivite e periodontite necrosantes, linfoma não Hodgkin.</li>
-<li><b>Gengiva, lesões reacionais:</b> granuloma piogênico (sangra fácil, comum na gestação), lesão periférica de células gigantes, fibroma ossificante periférico e fibroma traumático (o mais comum, na linha de oclusão).</li>
-<li><b>Imunomediadas:</b> pênfigo vulgar: bolha intraepitelial por acantólise, autoanticorpos contra desmogleína 3, Nikolsky positivo, células de Tzanck. Penfigoide das membranas mucosas: bolha subepitelial, gengivite descamativa. Lúpus: lesões discoides com estrias brancas irradiadas.</li>
-</ul></div>
+<li><b>Lesões fundamentais:</b>
+ <ul>
+ <li>Mácula: mancha plana.</li>
+ <li>Pápula: elevação menor que 5 mm; nódulo: maior que 5 mm.</li>
+ <li>Placa: elevação larga e plana.</li>
+ <li>Vesícula: bolha com líquido, até cerca de 5 mm; acima disso, é uma bolha.</li>
+ <li>Erosão: perda parcial do epitélio; úlcera: perda total.</li>
+ </ul></li>
+<li><b>Exames</b> (ENARE 2025, questões 76 e 80):
+ <ul>
+ <li>Citologia esfoliativa: candidose e células de Tzanck no pênfigo.</li>
+ <li>Punção aspirativa por agulha fina: nódulos profundos, linfonodos e glândulas.</li>
+ <li>Biópsia cirúrgica: a incisional é para lesões grandes ou suspeitas; a excisional, para lesões pequenas com aspecto benigno.</li>
+ <li>Na lesão branca e vermelha, biopse a área VERMELHA ou endurecida, não a branca. Evite as áreas de necrose. Fixe em formol 10% com 10 a 20 vezes o volume da peça.</li>
+ </ul></li>
+</ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Lesão potencialmente maligna</th><th>Clínica</th><th>Chave para a prova</th></tr></thead><tbody>
+<tr><td>Leucoplasia</td><td>Placa branca que não se encaixa em outro diagnóstico (diagnóstico de exclusão)</td><td>Biópsia obrigatória. A não homogênea tem mais risco. A proliferativa verrucosa aparece em mulheres idosas, muitas vezes não fumantes, com lesões múltiplas e corrugadas, e progride muito (ENARE 2024, questão 34).</td></tr>
+<tr><td>Eritroplasia</td><td>Placa vermelha</td><td>É a de maior risco: a maioria já tem displasia grave ou carcinoma.</td></tr>
+<tr><td>Queilite actínica ★</td><td>Lábio inferior de pessoa de pele clara exposta ao sol, com o limite entre o vermelhão e a pele apagado</td><td>Na histologia: displasia, epitélio atrófico ou acantótico e elastose solar, uma faixa basofílica no conjuntivo (ENARE 2024, questão 35; 2025, questão 67; 2026, questão 61). Conduta: protetor solar e biópsia das áreas suspeitas.</td></tr>
+<tr><td>Líquen plano</td><td>Estrias de Wickham (reticular) ou forma erosiva, bilateral na mucosa jugal</td><td>Infiltrado linfocitário em faixa. Trata-se com corticoide tópico.</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Carcinoma espinocelular:</b>
+ <ul>
+ <li>Locais: borda lateral posterior da língua e assoalho. É uma úlcera endurecida, indolor e persistente, muitas vezes com linfonodo duro e fixo (ENARE 2026, questão 79).</li>
+ <li>Fatores de risco: tabaco e álcool (sinérgicos), sol no lábio e HPV-16 na orofaringe (que tem melhor prognóstico, com p16 positivo).</li>
+ <li>No rebordo e na gengiva, o carcinoma pode imitar uma lesão reacional (ENARE 2025, questão 66).</li>
+ <li>O carcinoma verrucoso é exofítico, ligado ao tabaco de mascar, e tem bom prognóstico.</li>
+ </ul></li>
+<li><b>TNM da cavidade oral (AJCC, 8ª edição):</b>
+ <ul>
+ <li>T é o tumor primário, N são os linfonodos e M é a metástase a distância. T0 = sem tumor primário identificável; M0 = sem metástase; M1 = metástase presente. Quanto maior o estádio, pior o prognóstico (ENARE 2026, questão 69).</li>
+ <li>T1: até 2 cm, com profundidade de invasão (DOI) até 5 mm.</li>
+ <li>T2: até 2 cm com DOI acima de 5 mm, ou de 2 a 4 cm com DOI até 10 mm.</li>
+ <li>T3: acima de 4 cm ou DOI acima de 10 mm.</li>
+ <li>T4a: invade cortical óssea, seio maxilar ou pele.</li>
+ </ul></li>
+<li><b>Melanoma oral:</b> palato e gengiva superior; mancha castanho-enegrecida que cresce rápido, com bordas irregulares. Faça biópsia logo, porque o prognóstico é ruim (ENARE 2025, questão 68).</li>
+<li><b>Sífilis:</b>
+ <ul>
+ <li>Primária: cancro duro indolor no local do contato, cerca de 3 semanas depois.</li>
+ <li>Secundária: febre, linfadenopatia, lesões maculopapulares na pele, placas mucosas e condiloma plano (lesões papilares parecidas com papiloma) (ENARE 2025, questão 61; 2026, questão 62).</li>
+ <li>Terciária: goma no palato e glossite intersticial.</li>
+ <li>Congênita: incisivos de Hutchinson, molares em amora, rágades e a tríade de Hutchinson (dentes, ceratite e surdez). O condiloma plano NÃO é sinal da congênita (ENARE 2024, questão 67).</li>
+ <li>O VDRL (não treponêmico) acompanha o tratamento. O teste rápido e o FTA-Abs (treponêmicos) continuam reagentes. Trata-se com penicilina benzatina.</li>
+ </ul></li>
+<li><b>Fungos:</b>
+ <ul>
+ <li>Candidose: a pseudomembranosa sai na raspagem e é comum com antibiótico de amplo espectro, prótese e imunossupressão (ENARE 2024, questão 69). Há também a eritematosa, a hiperplásica, a queilite angular e a estomatite protética.</li>
+ <li>Paracoccidioidomicose: estomatite moriforme em trabalhador rural; levedura em "roda de leme".</li>
+ <li>Histoplasmose: a aguda é pulmonar e passa sozinha em cerca de 2 semanas; a crônica atinge homens idosos com enfisema; a disseminada atinge imunossuprimidos e causa úlceras na boca (ENARE 2026, questão 64).</li>
+ <li>Mucormicose: diabético em cetoacidose, necrose do palato, hifas largas sem septo em ângulo reto.</li>
+ <li>Aspergilose: hifas septadas em ângulo de 45°.</li>
+ </ul></li>
+<li><b>Vírus:</b>
+ <ul>
+ <li>Herpes: a gengivoestomatite primária aparece na criança; a recorrência é labial.</li>
+ <li>Herpes-zóster: idoso, vesículas unilaterais no trajeto de um ramo do trigêmeo, com dor nevrálgica. Trata-se com aciclovir ou valaciclovir em dose alta; o risco é a neuralgia pós-herpética (ENARE 2024, questão 68).</li>
+ <li>HPV: papiloma, verruga, condiloma acuminado e hiperplasia epitelial multifocal (Heck).</li>
+ </ul></li>
+<li><b>HIV:</b>
+ <ul>
+ <li>Lesões fortemente associadas: candidose, leucoplasia pilosa (EBV, na borda lateral da língua, não sai na raspagem), sarcoma de Kaposi (HHV-8, palato e gengiva), doenças periodontais necrosantes e linfoma não Hodgkin (ENARE 2025, questão 63; 2026, questão 72).</li>
+ <li>Doença periodontal necrosante: dor intensa e de início súbito, papilas "invertidas" (crateras), sangramento, mau hálito e linfonodos aumentados (ENARE 2026, questão 100).</li>
+ </ul></li>
+<li><b>Lesões reacionais</b> (ENARE 2025, questões 77 a 79; 2026, questão 77):
+ <ul>
+ <li>Fibroma: a lesão mais comum, nódulo firme na mucosa jugal, na linha de oclusão.</li>
+ <li>Granuloma piogênico: sangra fácil; é comum na gengiva e na gestação, mas não é exclusivo da gengiva. Tem aspecto de tecido de granulação e se trata com excisão conservadora.</li>
+ <li>Lesão periférica de células gigantes: só na gengiva e no rebordo; a histologia é igual à da lesão central.</li>
+ <li>Fibroma ossificante periférico: só na gengiva, na papila, em jovens.</li>
+ <li>Hiperplasia fibrosa inflamatória: causada por prótese mal adaptada.</li>
+ <li>Hiperplasia gengival por medicamento: fenitoína, ciclosporina, nifedipina e anlodipino; o biofilme piora o quadro.</li>
+ </ul></li>
+<li><b>Doenças imunomediadas</b> (ENARE 2025, questões 73 e 74; 2026, questões 70 e 76):
+ <ul>
+ <li>Pênfigo vulgar: bolha intraepitelial por acantólise, anticorpos contra a desmogleína 3 e sinal de Nikolsky positivo. As lesões na boca costumam ser as primeiras. Na úlcera crônica e múltipla de um idoso, pense nele.</li>
+ <li>Pênfigo paraneoplásico: ligado a linfoma e leucemia linfocítica crônica.</li>
+ <li>Penfigoide das membranas mucosas: bolha subepitelial e gengivite descamativa. A complicação mais séria é a ocular (simbléfaro).</li>
+ <li>Estomatite ulcerativa crônica: não responde ao corticoide; responde à hidroxicloroquina.</li>
+ <li>Lúpus eritematoso sistêmico: fadiga, artralgia, fotossensibilidade, eritema malar e úlceras no palato, na mucosa jugal e na gengiva.</li>
+ <li>Eritema multiforme: lábios com crostas e lesões em alvo, após herpes ou medicamento.</li>
+ </ul></li>
+<li><b>Síndromes com pigmento:</b> a de Peutz-Jeghers tem máculas castanhas nos lábios e na região perioral, sardas nas mãos e pólipos intestinais (ENARE 2026, questão 63).</li>
+</ul>
+</div>
 
 <div class="rs" id="r-hosp"><h3>Odontologia hospitalar e oncologia</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Estágio de ONM (AAOMS 2022)</th><th>Achados</th><th>Conduta</th></tr></thead><tbody>
 <tr><td>Em risco</td><td>Usou antirreabsortivo ou antiangiogênico, sem lesão</td><td>Prevenção e educação</td></tr>
-<tr><td>0</td><td>Sem osso exposto; dor, alterações radiográficas inespecíficas</td><td>Tratar sintomas e controlar fatores locais</td></tr>
-<tr><td>1</td><td>Osso exposto ou fístula que sonda até osso, sem dor nem infecção</td><td>Bochecho antimicrobiano (clorexidina 0,12%), acompanhamento</td></tr>
-<tr><td>2</td><td>Osso exposto com dor e infecção</td><td>Antibiótico, bochecho, analgesia, debridamento</td></tr>
-<tr><td>3</td><td>Estágio 2 mais fratura patológica, fístula extraoral, comunicação com seio ou nariz, ou osteólise até a borda inferior</td><td>Ressecção cirúrgica</td></tr>
+<tr><td>0</td><td>Sem osso exposto; dor ou alterações radiográficas inespecíficas</td><td>Tratar os sintomas e controlar os fatores locais</td></tr>
+<tr><td>1</td><td>Osso exposto, ou fístula que sonda até o osso, sem dor nem infecção</td><td>Bochecho antimicrobiano (clorexidina 0,12%) e acompanhamento</td></tr>
+<tr><td>2</td><td>Osso exposto com dor e infecção</td><td>Antibiótico, bochecho, analgesia e debridamento</td></tr>
+<tr><td>3</td><td>Estágio 2 mais fratura patológica, fístula extraoral, comunicação com o seio ou o nariz, ou osteólise até a borda inferior</td><td>Ressecção cirúrgica</td></tr>
 </tbody></table></div>
 <ul>
-<li><b>Risco maior:</b> bifosfonato venoso em dose oncológica (ácido zoledrônico) e denosumabe; risco baixo com bifosfonato oral para osteoporose, que sobe após 4 anos de uso.</li>
-<li><b>PENTO:</b> pentoxifilina + tocoferol (vitamina E); com clodronato vira PENTOCLO. Usado na ONM e na osteorradionecrose.</li>
-<li><b>Osteorradionecrose:</b> mais na mandíbula, risco alto acima de 60 Gy. Fazer exodontias necessárias 2 a 3 semanas antes da radioterapia; evitar extrair em campo irradiado.</li>
-<li><b>Radio e quimioterapia:</b> mucosite (prevenção com laser de baixa potência, ou fotobiomodulação), xerostomia, cárie de radiação (flúor diário em moldeira), trismo, candidose.</li>
-<li><b>UTI:</b> higiene bucal com clorexidina 0,12% reduz pneumonia associada à ventilação mecânica.</li>
-</ul></div>
+<li><b>Definição de ONM:</b> osso exposto, ou que se sonda por fístula, por mais de 8 semanas, em quem usou antirreabsortivo ou antiangiogênico e nunca fez radioterapia na região.
+ <ul>
+ <li>A mandíbula é mais afetada que a maxila, e a lesão pode surgir de forma espontânea. O tratamento começa conservador (ENARE 2026, questão 78).</li>
+ <li>Bisfosfonatos venosos: zoledronato e pamidronato (ENARE 2026, questão 38). O risco é maior com eles em dose oncológica e com o denosumabe. É baixo com o bisfosfonato oral para osteoporose, mas sobe depois de 4 anos de uso.</li>
+ <li>Antes de começar o bisfosfonato, faça a avaliação e trate os focos de infecção (ENARE 2024, questão 32).</li>
+ </ul></li>
+<li><b>PENTO:</b> pentoxifilina com tocoferol (vitamina E). Com clodronato, vira PENTOCLO. Usado na ONM e na osteorradionecrose (ENARE 2026, questão 91).</li>
+<li><b>Osteorradionecrose:</b>
+ <ul>
+ <li>Mecanismo: endarterite obliterante, que gera o tecido hipóxico, hipocelular e hipovascular da teoria dos 3 H de Marx (ENARE 2026, questão 37).</li>
+ <li>É mais comum na mandíbula, e o risco é alto acima de 60 Gy.</li>
+ <li>Faça as exodontias necessárias 2 a 3 semanas antes da radioterapia e evite extrair no campo irradiado depois dela.</li>
+ </ul></li>
+<li><b>Efeitos da radioterapia de cabeça e pescoço:</b> mucosite, hipossalivação e xerostomia (não sialorreia; ENARE 2025, questão 84), cárie de radiação (cervical e incisal; previna com flúor diário em moldeira), trismo, disgeusia, candidose e osteorradionecrose.</li>
+<li><b>Quimioterapia</b> (ENARE 2024, questões 31 e 33; 2025, questão 85):
+ <ul>
+ <li>Causa mucosite, mielossupressão (infecção e sangramento), infecções oportunistas (candidose, herpes) e neurotoxicidade.</li>
+ <li>Procedimentos invasivos dependem do hemograma: com neutrófilos abaixo de cerca de 1.000/mm³ ou plaquetas abaixo de cerca de 50.000/mm³, adie ou converse com o oncologista.</li>
+ <li>O melhor momento costuma ser antes do ciclo ou quando o hemograma se recupera.</li>
+ </ul></li>
+<li><b>Laser de baixa potência (fotobiomodulação):</b> previne e trata a mucosite, alivia a dor e ajuda na ONM e na hipossalivação (ENARE 2025, questão 87). A crioterapia oral (gelo) ajuda na mucosite pelo 5-fluorouracil em bolus.</li>
+<li><b>Adequação do meio bucal antes da oncologia</b> (ENARE 2025, questão 83): eliminar focos de infecção, fazer as exodontias com antecedência, profilaxia, flúor e orientação de higiene.</li>
+<li><b>Leucemia aguda:</b> aumento gengival por infiltração, sangramento, petéquias, úlceras e infecções. Hemangioma NÃO é sinal de leucemia (ENARE 2024, questão 86).</li>
+<li><b>UTI:</b>
+ <ul>
+ <li>A principal complicação da má higiene bucal é a pneumonia associada à ventilação mecânica (ENARE 2025, questão 86).</li>
+ <li>Prevenção: higiene bucal com escovação e aspiração; a clorexidina 0,12% é a mais citada.</li>
+ <li>O cirurgião-dentista atua na equipe multiprofissional (ENARE 2025, questão 82; a habilitação em odontologia hospitalar é da Resolução CFO 162/2015).</li>
+ <li>O controle de infecção hospitalar tem um dia nacional, 15 de maio (ENARE 2024, questão 85).</li>
+ </ul></li>
+<li><b>Transplantes:</b> antes, elimine os focos de infecção e oriente a higiene. Depois, lembre que a imunossupressão aumenta as infecções e que a ciclosporina causa hiperplasia gengival (ENARE 2024, questão 93; 2026, questão 96).</li>
+<li><b>Idoso:</b> hipossalivação por medicamentos, cárie radicular (o flúor e o controle da dieta são a base), candidose e estomatite protética, além de trauma por prótese (ENARE 2026, questões 41 a 44).</li>
+</ul>
+</div>
 
 <div class="rs" id="r-iadt"><h3>Trauma dentoalveolar (IADT 2020)</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Lesão (dente permanente)</th><th>Conduta</th><th>Contenção flexível</th></tr></thead><tbody>
-<tr><td>Subluxação</td><td>Contenção só se houver desconforto</td><td>2 semanas</td></tr>
-<tr><td>Luxação extrusiva</td><td>Reposicionar</td><td>2 semanas</td></tr>
-<tr><td>Luxação lateral</td><td>Reposicionar (desencaixar do osso)</td><td>4 semanas</td></tr>
-<tr><td>Avulsão</td><td>Reimplantar o quanto antes; meio de transporte: leite, soro, saliva ou HBSS; endodontia em até 2 semanas se o ápice estiver fechado</td><td>2 semanas</td></tr>
-<tr><td>Fratura radicular</td><td>Reposicionar</td><td>4 semanas (até 4 meses se cervical)</td></tr>
-<tr><td>Fratura do processo alveolar</td><td>Reposicionar o segmento</td><td>4 semanas</td></tr>
+<p>As diretrizes da IADT de 2020 (Bourguignon, Fouad, Day e colaboradores) são a referência da banca. Use contenção <b>flexível e passiva</b>, de fio de até 0,4 mm ou de náilon, colada nos dentes vizinhos. Oriente dieta mole, escova macia e clorexidina 0,12% por 1 a 2 semanas. Confira a vacina antitetânica sempre que houver contato com o solo.</p>
+<h4>Dentes permanentes</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Lesão</th><th>Achado</th><th>Conduta</th><th>Contenção</th></tr></thead><tbody>
+<tr><td>Fratura de esmalte ou de esmalte e dentina</td><td>Sem mobilidade; teste de sensibilidade em geral positivo</td><td>Colar o fragmento ou restaurar com resina. Proteja a dentina com ionômero se estiver perto da polpa.</td><td>Não</td></tr>
+<tr><td>Fratura com exposição pulpar</td><td>Polpa exposta</td><td>Em ápice aberto, preserve a polpa com capeamento ou pulpotomia parcial (de Cvek), usando material à base de silicato de cálcio. Em ápice fechado, a pulpotomia também é opção; a pulpectomia fica para quando a polpa não for viável.</td><td>Não</td></tr>
+<tr><td>Fratura coronorradicular</td><td>Fragmento móvel preso à gengiva</td><td>Estabilize o fragmento e depois decida entre remover e restaurar, extrusão, gengivectomia ou extração.</td><td>Provisória, se preciso</td></tr>
+<tr><td>Concussão</td><td>Sensível à percussão, sem mobilidade e sem sangramento</td><td>Só acompanhar</td><td>Não</td></tr>
+<tr><td>Subluxação</td><td>Mobilidade aumentada, sangramento no sulco, sem deslocamento</td><td>Acompanhar</td><td>Só se houver desconforto, por até 2 semanas</td></tr>
+<tr><td>Luxação extrusiva ★</td><td>Dente alongado, muito móvel; espaço periapical aumentado na radiografia</td><td>Reposicionar com pressão digital suave e conter (ENARE 2024, questão 77)</td><td><b>2 semanas</b></td></tr>
+<tr><td>Luxação lateral ★</td><td>Coroa deslocada, em geral para palatina; dente <b>travado no osso</b>, sem mobilidade, com som metálico à percussão</td><td>Anestesiar, desencaixar o ápice da cortical e reposicionar (ENARE 2026, questão 25)</td><td><b>4 semanas</b></td></tr>
+<tr><td>Luxação intrusiva</td><td>Dente para dentro do osso, imóvel, com som metálico</td><td>Ápice aberto: esperar a reerupção espontânea, e reposicionar com ortodontia se não houver movimento em 4 semanas. Ápice fechado: até 3 mm, esperar; se não houver movimento em 8 semanas, reposicionar. De 3 a 7 mm, reposição cirúrgica ou ortodôntica. Acima de 7 mm, reposição cirúrgica.</td><td>4 semanas após reposição cirúrgica</td></tr>
+<tr><td>Avulsão</td><td>Dente fora do alvéolo</td><td>Veja o quadro abaixo</td><td><b>2 semanas</b></td></tr>
+<tr><td>Fratura radicular</td><td>Fragmento coronário móvel; na radiografia, a linha de fratura pode exigir mais de uma angulação</td><td>Reposicionar o fragmento coronário. O fragmento apical costuma manter a polpa viva.</td><td>4 semanas; <b>até 4 meses</b> se a fratura for cervical</td></tr>
+<tr><td>Fratura do processo alveolar</td><td>Vários dentes se movem em bloco</td><td>Reposicionar o segmento</td><td>4 semanas</td></tr>
 </tbody></table></div>
-<p><b>Decíduos:</b> dente decíduo avulsionado não se reimplanta. Na intrusão do decíduo, em geral se espera a reerupção espontânea.</p></div>
+<h4>Avulsão do dente permanente</h4>
+<ul>
+<li><b>Reimplante imediato</b> no local do acidente é a melhor conduta. Segure pela coroa, lave rapidamente com leite ou soro se sujo e recoloque.</li>
+<li><b>Meio de transporte</b>, se não der para reimplantar: leite, HBSS, soro fisiológico ou saliva (no vestíbulo da boca). Não use água, porque é hipotônica e mata as células do ligamento periodontal.</li>
+<li><b>Tempo extraoral a seco de mais de 60 minutos:</b> o ligamento está morto e se espera reabsorção por substituição, ou anquilose. Ainda assim se reimplanta, porque mantém o volume do osso. Em crianças, a anquilose gera infraoclusão, e a decoronação é a saída planejada.</li>
+<li><b>Endodontia:</b> no ápice fechado, comece em até 2 semanas, com hidróxido de cálcio ou pasta de corticoide e antibiótico como medicação intracanal. No ápice aberto, a polpa pode revascularizar; acompanhe e só trate se houver necrose.</li>
+<li><b>Antibiótico sistêmico</b> é recomendado. A tetraciclina (doxiciclina) mancha os dentes antes dos 12 anos; nessa idade, use amoxicilina ou penicilina.</li>
+</ul>
+<h4>Dentes decíduos</h4>
+<ul>
+<li>O que mais importa é <b>não lesar o germe do permanente</b>. Por isso, a conduta é mais conservadora.</li>
+<li><b>Avulsão:</b> o decíduo <b>não se reimplanta</b> (ENARE 2024, questão 78).</li>
+<li><b>Intrusão:</b> espere a reerupção espontânea, qualquer que seja a direção. Extraia só se o ápice invadir o germe do permanente.</li>
+<li><b>Luxação lateral:</b> sem interferência oclusal, espere o reposicionamento espontâneo. Com deslocamento grande, reposicione ou extraia.</li>
+<li><b>Extrusão maior que 3 mm</b> em decíduo: extraia.</li>
+<li><b>Fratura radicular:</b> se o fragmento coronário estiver deslocado, remova só ele e deixe o apical, que é reabsorvido.</li>
+</ul>
+<h4>Acompanhamento e sequelas</h4>
+<ul>
+<li>Teste de sensibilidade logo após o trauma pode dar <b>falso negativo</b> por semanas. Necrose se confirma com outros sinais: escurecimento persistente, lesão periapical ou fístula.</li>
+<li>Sequelas: necrose pulpar, obliteração do canal (calcificação), reabsorção inflamatória (tratada com endodontia) e reabsorção por substituição (anquilose, que não tem tratamento).</li>
+<li>Retornos típicos na luxação: 2 semanas (remover contenção), 4 e 8 semanas, 3 e 6 meses, 1 ano e depois uma vez por ano até 5 anos.</li>
+</ul>
+</div>
 
-<div class="rs" id="r-perio"><h3>Periodontia (classificação 2018) e cariologia</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Estágio</th><th>Perda de inserção interproximal</th><th>Perda óssea</th><th>Perda dentária por periodontite</th></tr></thead><tbody>
-<tr><td>I</td><td>1–2 mm</td><td>Terço coronal (&lt; 15%)</td><td>Nenhuma</td></tr>
-<tr><td>II</td><td>3–4 mm</td><td>Terço coronal (15–33%)</td><td>Nenhuma</td></tr>
-<tr><td>III</td><td>≥ 5 mm</td><td>Terço médio ou apical</td><td>Até 4 dentes</td></tr>
-<tr><td>IV</td><td>≥ 5 mm</td><td>Terço médio ou apical</td><td>5 dentes ou mais, com necessidade de reabilitação complexa</td></tr>
-</tbody></table></div>
-<p><b>Graus (velocidade de progressão):</b> A lento (% de perda óssea ÷ idade &lt; 0,25), B moderado (0,25–1,0), C rápido (&gt; 1,0). Modificadores: fumo &lt; 10 cigarros/dia = B, ≥ 10 = C; HbA1c &lt; 7% = B, ≥ 7% = C.</p>
-<p><b>Flúor:</b> o efeito principal é tópico: com flúor na saliva, a desmineralização diminui e a remineralização aumenta. Fluorose depende da dose ingerida durante a formação do esmalte.</p></div>
+<div class="rs" id="r-perio"><h3>Periodontia, cariologia e urgência endodôntica</h3>
+<h4>Classificação periodontal de 2018 (AAP e EFP)</h4>
+<ul>
+<li><b>Saúde e gengivite:</b> gengivite induzida por biofilme se define por sangramento à sondagem em 10% ou mais dos sítios, sem perda de inserção. Abaixo de 10%, é saúde clínica.</li>
+<li><b>Periodontite</b> se define por perda de inserção clínica <b>interproximal</b> em 2 ou mais dentes não adjacentes, ou vestibular ou lingual de 3 mm ou mais com bolsa acima de 3 mm em 2 ou mais dentes (ENARE 2026, questão 83). Sangramento sozinho não define periodontite.</li>
+<li><b>Estágios</b> (gravidade e complexidade): I, perda de inserção de 1 a 2 mm; II, de 3 a 4 mm; III, de 5 mm ou mais com perda de até 4 dentes por periodontite; IV, perda de inserção igual à do III, com perda de 5 ou mais dentes e necessidade de reabilitação complexa. Complexidade conta: bolsas de 6 mm ou mais, defeito vertical e furca de grau II ou III levam ao estágio III (ENARE 2025, questão 99).</li>
+<li><b>Graus</b> (velocidade de progressão): A lento, B moderado, C rápido. A referência é a perda óssea dividida pela idade (menos de 0,25, de 0,25 a 1, mais de 1). Fumar 10 cigarros ou mais por dia, ou diabetes com HbA1c de 7% ou mais, sobem o grau para C.</li>
+<li><b>Extensão:</b> localizada se menos de 30% dos dentes; generalizada se 30% ou mais; padrão molar e incisivo é o antigo quadro da periodontite agressiva localizada.</li>
+<li><b>Doenças necrosantes</b> (gengivite, periodontite e estomatite): dor, sangramento e necrose das papilas, que ficam "em cratera", com mau hálito. Associadas a estresse, fumo, desnutrição e HIV. Tratamento: desbridamento, clorexidina e, se houver sinais sistêmicos, metronidazol (ENARE 2025, questão 90).</li>
+<li><b>Lesões de furca</b> (Hamp): grau I, perda horizontal de até 3 mm; II, mais de 3 mm sem atravessar; III, a sonda atravessa de lado a lado (ENARE 2025, questão 89).</li>
+<li><b>Peri-implantite</b>: sangramento ou supuração à sondagem, bolsa maior que no exame anterior e perda óssea além da remodelação inicial. Sem exame anterior: bolsa de 6 mm ou mais e osso 3 mm ou mais abaixo da plataforma (ENARE 2026, questão 84). Mucosite peri-implantar tem sangramento sem perda óssea e é reversível.</li>
+</ul>
+<h4>Tratamento (diretriz da EFP, 2020)</h4>
+<ul>
+<li>Em etapas: 1) controle de biofilme e de fatores de risco; 2) raspagem e alisamento; 3) reavaliação e cirurgia nas bolsas residuais de 6 mm ou mais; 4) manutenção a cada 3 a 12 meses.</li>
+<li><b>Antibiótico sistêmico</b> não é de rotina. Pode entrar como adjuvante em grupos específicos, como periodontite generalizada de grau C em adulto jovem. O esquema clássico é amoxicilina com metronidazol (ENARE 2026, questão 81).</li>
+<li><b>Cicatrização</b> após cirurgia: a ferida periodontal se repara sobretudo por epitélio juncional longo; regeneração verdadeira (cemento, ligamento e osso novos) exige técnica regenerativa, como membrana ou derivado da matriz do esmalte (ENARE 2026, questão 92).</li>
+</ul>
+<h4>Cariologia e fluoretos</h4>
+<ul>
+<li><b>Cárie</b> é doença causada pelo biofilme e <b>dependente de açúcar</b>, crônica, não transmissível no sentido clássico, resultado do desequilíbrio entre desmineralização e remineralização (ENARE 2024, questão 36; 2025, questão 50).</li>
+<li>Conta mais a <b>frequência</b> do consumo de açúcar do que a quantidade total (ENARE 2026, questão 60).</li>
+<li><b>Mancha branca ativa</b> é opaca, rugosa e sem brilho, em área de acúmulo de biofilme. A inativa é lisa e brilhante. Ativa se paralisa com controle do biofilme e flúor (ENARE 2024, questão 37). Os critérios de Nyvad separam lesões ativas e inativas, com ou sem cavidade (ENARE 2026, questão 57).</li>
+<li><b>Fluoreto</b> age sobretudo depois da erupção, na boca: mantém baixa concentração no biofilme e na saliva, reduz a desmineralização e aumenta a remineralização. O efeito antes da erupção é pequeno (ENARE 2025, questão 47; 2026, questão 58).</li>
+<li><b>Dentifrício</b> com pelo menos 1.000 ppm de flúor é a forma mais racional de usar o fluoreto, porque junta o flúor à remoção do biofilme. Em criança pequena, use quantidade de um grão de arroz até 3 anos e de uma ervilha de 3 a 6 anos.</li>
+<li><b>Água fluoretada</b> no Brasil: obrigatória por lei (Lei 6.050/1974), em torno de 0,7 ppm. Fluorose é o risco do excesso na fase de formação do esmalte.</li>
+<li><b>Erosão dentária</b> é perda de tecido duro por ácido sem bactéria (dieta ácida, refluxo, bulimia), com superfície lisa e "em taça" (ENARE 2024, questão 95).</li>
+<li><b>Educação em saúde</b> eficaz é dialógica, adaptada ao grupo e busca autonomia; só passar informação não muda comportamento de forma duradoura (ENARE 2026, questão 59).</li>
+</ul>
+<h4>Urgência endodôntica</h4>
+<ul>
+<li><b>Pulpite irreversível sintomática:</b> dor espontânea, que persiste depois do estímulo. Conduta: pulpectomia ou pulpotomia de urgência. Antibiótico não tem indicação (ENARE 2024, questão 40).</li>
+<li><b>Abscesso periapical agudo:</b> drenar por via do canal ou incisão. Antibiótico só com disseminação ou sinais sistêmicos, como febre, trismo ou linfadenopatia (ENARE 2024, questão 39).</li>
+</ul>
+</div>
 
 <div class="rs" id="r-bio"><h3>Imagem, biossegurança e ética</h3>
+<h4>Radiologia e tomografia</h4>
 <ul>
-<li><b>Unidades Hounsfield:</b> ar −1000, água 0, osso cortical acima de +1000. Pixel é 2D; voxel é o volume 3D. TCFC tem voxel isotrópico, dose menor e boa resolução para osso, mas não dá HU confiável e mostra mal tecido mole. FOV (campo de visão): quanto menor, menor a dose e maior a resolução.</li>
-<li><b>Spaulding:</b> artigo crítico (penetra tecido: fórceps, brocas cirúrgicas) → esterilização; semicrítico (toca mucosa: espelho, moldeira) → esterilização ou desinfecção de alto nível; não crítico (toca pele íntegra) → limpeza e desinfecção de nível baixo ou intermediário. Para serviços odontológicos, a norma cobrada é a RDC 1002/2025 da Anvisa (caiu em 3 questões da prova de 2026); a RDC 15/2012 trata do processamento de produtos para saúde em geral.</li>
-<li><b>NR-32:</b> proibido reencapar ou desconectar agulhas com as mãos; perfurocortantes em recipiente rígido no local de uso; vacinação gratuita contra hepatite B, tétano e difteria; proibido usar adornos e comer no posto de trabalho.</li>
-<li><b>Código de Ética Odontológica (Resolução CFO 118/2012):</b> penas de advertência confidencial, censura confidencial, censura pública, suspensão do exercício por até 30 dias e cassação (com referendo do CFO), podendo somar multa. O prontuário pertence ao paciente, fica sob guarda do profissional, e deve ser entregue em cópia quando solicitado.</li>
-</ul></div>
+<li><b>Técnica da bissetriz:</b> o feixe central fica perpendicular à bissetriz do ângulo entre o longo eixo do dente e o filme. Erros de angulação vertical alongam ou encurtam a imagem (ENARE 2024, questão 50). A técnica do paralelismo distorce menos.</li>
+<li><b>Regra de Clark</b> (do objeto vestibular): o objeto lingual acompanha o movimento do tubo e o vestibular vai para o lado oposto.</li>
+<li><b>Formação da imagem na tomografia:</b> a imagem é uma <b>matriz</b> de linhas e colunas de pixels; cada pixel representa um voxel, o volume do tecido (ENARE 2024, questão 82).</li>
+<li><b>Coeficiente de atenuação</b> é quanto o tecido absorve o feixe; ele vira a escala de Hounsfield, em que água vale 0, ar -1.000 e osso cortical acima de +1.000 (ENARE 2026, questões 94 e 95).</li>
+<li><b>Tomografia de feixe cônico</b> comparada à tomografia médica (multislice): menos radiação, voxel menor e mais resolução para dente e osso, mas pior contraste de tecido mole e valores de cinza que não são unidades Hounsfield confiáveis (ENARE 2024, questão 83).</li>
+<li><b>Sinusite maxilar odontogênica:</b> em geral unilateral, ligada a dente com lesão periapical ou a comunicação oroantral. Trate a causa no dente junto do seio (ENARE 2025, questão 92).</li>
+</ul>
+<h4>Biossegurança</h4>
+<ul>
+<li><b>Assepsia</b> evita a contaminação; <b>antissepsia</b> reduz micro-organismos em tecido vivo; <b>desinfecção</b> elimina a maioria em objetos, mas não esporos; <b>esterilização</b> elimina todos, incluindo esporos (ENARE 2024, questão 28).</li>
+<li><b>Classificação de Spaulding:</b> artigo crítico (penetra tecido) deve ser esterilizado; semicrítico (toca mucosa) esterilizado ou com desinfecção de alto nível; não crítico (toca pele íntegra) limpeza ou desinfecção de nível baixo ou intermediário.</li>
+<li><b>Autoclave</b> é o método de escolha. Controle: indicador químico em cada pacote, biológico (Geobacillus stearothermophilus) pelo menos uma vez por semana e teste de Bowie-Dick diário nas autoclaves com pré-vácuo. A estufa não é recomendada.</li>
+<li><b>Manual de Biossegurança do CFO (2020)</b> e normas da ANVISA (ENARE 2024, questão 29). Moldes devem ser lavados e desinfetados antes de ir ao laboratório, com hipoclorito ou outro desinfetante compatível com o material (ENARE 2024, questão 30).</li>
+<li><b>RDC 1002/2025 da ANVISA</b> é a norma nova de serviços odontológicos e de processamento de produtos que caiu em 2026 (questões 45 a 47).</li>
+<li><b>NR-32</b> protege o trabalhador da saúde: proíbe reencapar agulha com as duas mãos, exige coletor de perfurocortante, vacina contra hepatite B, tétano e difteria, e proíbe adornos.</li>
+<li><b>Acidente com material biológico:</b> lave com água e sabão, sem espremer; avalie o paciente-fonte; profilaxia contra HIV nas primeiras 2 horas, no máximo até 72 horas, por 28 dias; notifique.</li>
+</ul>
+<h4>Ética: Código de Ética Odontológica (Resolução CFO 118/2012)</h4>
+<ul>
+<li><b>Direitos:</b> recusar-se a trabalhar em condições indignas, inseguras ou insalubres, no serviço público ou privado (ENARE 2026, questão 49).</li>
+<li><b>Deveres:</b> elaborar e manter o prontuário atualizado sempre, também no serviço público; preservar a dignidade e a privacidade do paciente em tudo, não só no prontuário (ENARE 2026, questão 50).</li>
+<li><b>Prontuário</b> pertence ao paciente, e ele tem direito a cópia. O original fica com o profissional ou com o serviço (ENARE 2026, questão 51).</li>
+<li><b>Consentimento:</b> o tratamento só começa com o consentimento livre e esclarecido do paciente ou do responsável, salvo urgência (ENARE 2026, questão 52).</li>
+<li><b>Honorários</b> (artigo 19): consideram condição socioeconômica do paciente, complexidade, tempo e local. É falta ética aviltá-los ou cobrar valores abusivos (ENARE 2024, questão 48).</li>
+<li><b>Penas</b> (artigo 51): advertência confidencial em aviso reservado, censura confidencial, censura pública em publicação oficial, suspensão do exercício por até 30 dias e cassação do exercício, que depende de referendo do Conselho Federal (ENARE 2024, questão 49).</li>
+<li>Também caiu atuação apropriada do profissional e bioética (ENARE 2025, questões 43 e 45).</li>
+<li><b>Bioética principialista:</b> autonomia (consentimento), beneficência (fazer o bem), não maleficência (não causar dano) e justiça (distribuir com equidade). O sigilo pode ser quebrado por justa causa, dever legal ou autorização do paciente (ENARE 2025, questão 48).</li>
+</ul>
+</div>
 
-<div class="rs" id="r-sus"><h3>SUS (Conhecimentos Gerais)</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Norma</th><th>O que cai</th></tr></thead><tbody>
-<tr><td>Lei 8.080/1990</td><td>Organização e funcionamento do SUS; princípios doutrinários (universalidade, integralidade, equidade) e organizativos (descentralização, regionalização, hierarquização, participação da comunidade)</td></tr>
-<tr><td>Lei 8.142/1990</td><td>Participação da comunidade: Conferência a cada 4 anos (avalia e propõe diretrizes) e Conselho permanente e deliberativo, com 50% de usuários; transferências fundo a fundo</td></tr>
-<tr><td>Decreto 7.508/2011</td><td>Região de Saúde, Contrato Organizativo da Ação Pública (COAP), RENASES, RENAME, comissões CIT, CIB e CIR. Portas de entrada: atenção primária, urgência e emergência, atenção psicossocial e serviços especiais de acesso aberto</td></tr>
-<tr><td>8ª Conferência Nacional de Saúde (1986)</td><td>Marco da Reforma Sanitária; saúde como direito de todos e dever do Estado</td></tr>
-<tr><td>PNAB (Portaria 2.436/2017)</td><td>Atributos da atenção primária: primeiro contato, longitudinalidade (vínculo ao longo do tempo), integralidade e coordenação do cuidado</td></tr>
-<tr><td>Política Nacional de Saúde Bucal</td><td>Brasil Sorridente (2004), lei 14.572/2023. CEO tipo I: 3 cadeiras; tipo II: 4 a 6; tipo III: 7 ou mais</td></tr>
-<tr><td>Segurança do Paciente</td><td>PNSP (Portaria 529/2013), Núcleo de Segurança do Paciente (RDC 36/2013). Seis protocolos básicos do Ministério da Saúde (Portarias 1.377 e 2.095/2013): identificação do paciente, higiene das mãos, cirurgia segura, prescrição e uso de medicamentos, prevenção de quedas e de úlcera por pressão</td></tr>
-<tr><td>Vigilância em Saúde</td><td>Política Nacional de Vigilância em Saúde: Resolução CNS 588/2018</td></tr>
-</tbody></table></div></div>
+<div class="rs" id="r-sus"><h3>SUS e saúde bucal coletiva</h3>
+<h4>Bases legais</h4>
+<ul>
+<li><b>8ª Conferência Nacional de Saúde (1986):</b> marco da Reforma Sanitária e base da Constituição de 1988, que diz "saúde é direito de todos e dever do Estado" (artigos 196 a 200).</li>
+<li><b>Lei 8.080/1990:</b> organização e funcionamento.
+ <ul>
+ <li>Princípios doutrinários: universalidade, integralidade e equidade. Organizativos: descentralização com direção única em cada esfera, regionalização, hierarquização e participação da comunidade.</li>
+ <li><b>Integralidade</b> é o conjunto articulado e contínuo de ações preventivas e curativas, individuais e coletivas, em todos os níveis (ENARE 2026, questão 53).</li>
+ <li>A <b>União</b> pode executar ações de vigilância epidemiológica e sanitária em situações especiais, como agravos que escapam do controle do estado ou que ameaçam se espalhar no país (ENARE 2026, questão 54).</li>
+ <li>Também caiu na prova de 2025 (questão 49).</li>
+ </ul></li>
+<li><b>Lei 8.142/1990:</b> participação da comunidade e financiamento.
+ <ul>
+ <li><b>Conferência de Saúde</b> a cada 4 anos, para avaliar a situação e propor diretrizes. <b>Conselho de Saúde</b> permanente e deliberativo, com metade dos membros usuários.</li>
+ <li>Para receber os repasses fundo a fundo, o município precisa ter fundo de saúde, conselho, plano de saúde, relatório de gestão, contrapartida no orçamento e comissão para o plano de carreira.</li>
+ </ul></li>
+<li><b>Decreto 7.508/2011:</b> região de saúde, Contrato Organizativo da Ação Pública (COAP), RENASES (ações e serviços) e RENAME (medicamentos), comissões intergestores (CIT, CIB, CIR). Portas de entrada: atenção primária, urgência e emergência, atenção psicossocial e serviços especiais de acesso aberto.</li>
+<li><b>Lei Complementar 141/2012:</b> mínimo em saúde de 15% da receita de impostos dos municípios e 12% dos estados.</li>
+</ul>
+<h4>Atenção primária e redes</h4>
+<ul>
+<li><b>PNAB (Portaria 2.436/2017):</b> atributos da atenção primária de Starfield: primeiro contato, longitudinalidade, integralidade e coordenação; e os derivados, que são orientação familiar, comunitária e competência cultural. A equipe de saúde bucal pode ser de modalidade I (dentista e auxiliar) ou II (com técnico).</li>
+<li><b>Redes de Atenção à Saúde</b> (Portaria 4.279/2010): a atenção primária é o centro de comunicação que coordena o cuidado. A saúde bucal deve estar em todas as redes e níveis (ENARE 2025, questão 42).</li>
+<li><b>Consultório na Rua</b> atende população em situação de rua; pode ter dentista na equipe.</li>
+<li><b>Determinantes sociais da saúde:</b> o modelo de Dahlgren e Whitehead põe as condições de vida e trabalho em camadas em volta do indivíduo.</li>
+</ul>
+<h4>Política Nacional de Saúde Bucal (Brasil Sorridente)</h4>
+<ul>
+<li>Lançada em 2004 e transformada em lei em 2023 (Lei 14.572). Também caiu a história das conferências de saúde bucal desde 1986 (ENARE 2025, questão 46).</li>
+<li>A atenção primária é a porta de entrada e quem coordena. O <b>CEO</b> (Centro de Especialidades Odontológicas) atende, entre outros, diagnóstico bucal com ênfase no câncer, periodontia, endodontia, cirurgia oral menor e pacientes com necessidades especiais. Tipo I tem 3 cadeiras, tipo II de 4 a 6 e tipo III 7 ou mais.</li>
+<li>Lesão suspeita de câncer, como úlcera endurecida há mais de 2 semanas, é encaminhada com prioridade para diagnóstico, sem esperar as extrações, e o paciente continua acompanhado pela equipe da atenção primária (ENARE 2026, questão 55).</li>
+<li>O <b>LRPD</b> (Laboratório Regional de Prótese Dentária) faz as próteses.</li>
+<li>No hospital, o dentista presta assistência integral e multiprofissional a pacientes internados, inclusive os críticos (ENARE 2025, questão 41).</li>
+<li><b>SB Brasil 2020</b> foi o último levantamento nacional de saúde bucal (ENARE 2024, questão 94). Índices: CPO-D (dentes cariados, perdidos e obturados) aos 12 anos, que é a idade-índice da OMS.</li>
+</ul>
+<h4>Outras políticas que caem nas questões gerais</h4>
+<ul>
+<li><b>Política Nacional de Humanização (HumanizaSUS, 2003):</b> acolhimento, clínica ampliada, cogestão e ambiência.</li>
+<li><b>Educação Permanente em Saúde (Portaria 198/2004):</b> aprender no trabalho, a partir dos problemas do serviço.</li>
+<li><b>Segurança do Paciente:</b> PNSP (Portaria 529/2013) e Núcleo de Segurança do Paciente (RDC 36/2013). Seis protocolos: identificar o paciente, higiene das mãos, cirurgia segura, prescrição e uso de medicamentos, prevenção de quedas e de lesão por pressão.</li>
+<li><b>Vigilância em Saúde:</b> Política Nacional (Resolução CNS 588/2018). Notificação compulsória pela lista nacional; as doenças de notificação imediata vão em até 24 horas.</li>
+</ul>
+</div>
+
 </div></section>
 </main>
 
