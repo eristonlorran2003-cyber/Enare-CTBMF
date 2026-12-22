@@ -95,7 +95,7 @@ button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
 .srow.ok .st{color:var(--ok)}
 .abar{position:relative}
 .abar em{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
-details.adi{margin:14px 0}details.adi summary{cursor:pointer;font-weight:600}.rs h4{margin:20px 0 6px;font-size:16px}
+details.adi{margin:14px 0}details.adi summary{cursor:pointer;font-weight:600}.err li[data-eo]{cursor:pointer}.err li[data-eo]:hover{background:#f3f4f6}.rs h4{margin:20px 0 6px;font-size:16px}
 .rs ul ul,.rs ol{margin:4px 0 6px}
 .vip{margin-top:18px;border-top:1px solid var(--line);padding-top:4px}
 .vip h4{margin:14px 0 4px;font-size:15px}
@@ -1738,7 +1738,7 @@ $("hbox").addEventListener("click",e=>{
 
 function route(){
  const h=location.hash.slice(1); const v=["hoje","questoes","flashcards","resumos","provas","erros"].includes(h)?h:(h.startsWith("r-")?"resumos":st.view);
- const chg=st.view!==v;st.view=v;if(chg&&v==="hoje"&&typeof hDraw==="function")try{hDraw()}catch(e){}if(chg&&v==="erros"&&typeof eDraw==="function")try{eDraw()}catch(e){}
+ const chg=st.view!==v;st.view=v;if(chg&&v==="hoje"&&typeof hDraw==="function")try{hDraw()}catch(e){}if(chg&&v==="erros"&&typeof eDraw==="function")try{eDraw()}catch(e){}if(chg&&v!=="erros")st.eres={};
  document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id===v));
  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(h.startsWith("r-"))$(h)?.scrollIntoView();
@@ -1770,24 +1770,25 @@ function errList(){const L=Object.entries(S.erro).map(([id,e])=>Object.assign({i
 function errDue(){return errList().filter(e=>!e.dom&&e.due<=TODAY)}
 if(!st.ef)st.ef="hoje";$("ef").value=st.ef;$("ef").onchange=e=>{st.ef=e.target.value;eDraw()};
 function eItem(e){
- const sh=st.eopen===e.id;let h='<div class="err" data-e="'+e.id+'">';
+ const rs=(st.eres||{})[e.id],sh=st.eopen===e.id||!!rs,ch=rs?rs.ch:e.a;let h='<div class="err" data-e="'+e.id+'">';
  const tagL=(e.duv?'<span class="tag">acertei com dúvida</span> ':'')+'<span class="late">'+(e.dom?'dominado':e.due<TODAY?'atrasado':e.due===TODAY?'para hoje':'próxima: '+fmt(e.due))+'</span>';
  if(e.id.startsWith("q|")){const q=Q.find(x=>x[0]===e.id.slice(2));if(!q)return '';
-  h+='<span class="tag">Banco · '+AREAS[q[1]]+'</span> '+tagL+'<p class="stem">'+q[2]+'</p><ul class="ol">'+P[q[0]].map((i,k)=>'<li class="'+(sh&&i===q[3]?'ok':sh&&i===e.a?'no':'')+'">'+L5[k]+') '+q[4][i]+'</li>').join("")+'</ul>';
-  if(sh)h+='<div class="com"><b>Gabarito: '+letter(q)+'.</b> Você tinha marcado '+L5[P[q[0]].indexOf(e.a)]+'. '+q[5]+'</div>';
+  h+='<span class="tag">Banco · '+AREAS[q[1]]+'</span> '+tagL+'<p class="stem">'+q[2]+'</p><ul class="ol">'+P[q[0]].map((i,k)=>'<li'+(rs?'':' data-eo="'+i+'"')+' class="'+(sh&&i===q[3]?'ok':sh&&i===ch?'no':'')+'">'+L5[k]+') '+q[4][i]+'</li>').join("")+'</ul>'+(rs?'':'<p class="muted">Toque na alternativa para responder.</p>');
+  if(sh)h+='<div class="com">'+(rs?'<b>'+(rs.ok?'Acertou! Volta em '+fmt(e.due)+'.':'Errou de novo: volta amanhã.')+'</b> ':'')+'<b>Gabarito: '+letter(q)+'.</b> '+(rs?'':'Você tinha marcado '+L5[P[q[0]].indexOf(e.a)]+'. ')+q[5]+'</div>';
  }else{const [,y,n]=e.id.split("|");const p=PV.find(x=>x.y===y);if(!p)return '';
-  h+='<span class="tag">Prova FGV '+y+' · questão '+n+(+n<=20?' (SUS)':' (Odontologia)')+'</span> '+tagL+'<p class="stem">Releia a questão '+n+' no caderno oficial e tente de novo antes de ver a resposta.</p><div class="plinks"><a href="'+p.p+'" target="_blank" rel="noopener">Abrir caderno '+y+'</a></div>';
-  if(sh)h+='<div class="com"><b>Gabarito: '+p.k[+n-1]+'.</b> Você tinha marcado '+esc(e.a)+'.</div>';
+  h+='<span class="tag">Prova FGV '+y+' · questão '+n+(+n<=20?' (SUS)':' (Odontologia)')+'</span> '+tagL+'<p class="stem">Releia a questão '+n+' no caderno oficial e tente de novo antes de ver a resposta.</p><div class="plinks"><a href="'+p.p+'" target="_blank" rel="noopener">Abrir caderno '+y+'</a></div>'+(rs?'':'<div class="vq">'+['A','B','C','D','E'].map(L=>'<button data-ep="'+L+'">'+L+'</button>').join('')+'</div><p class="muted">Marque a letra para responder.</p>');
+  if(sh)h+='<div class="com">'+(rs?'<b>'+(rs.ok?'Acertou! Volta em '+fmt(e.due)+'.':'Errou de novo: volta amanhã.')+'</b> ':'')+'<b>Gabarito: '+p.k[+n-1]+'.</b> '+(rs?'Você marcou '+esc(rs.ch)+'.':'Você tinha marcado '+esc(e.a)+'.')+'</div>';
  }
  h+='<label class="muted" for="en_'+e.id+'">O que aprendi</label><textarea id="en_'+e.id+'" data-en="'+e.id+'" rows="2" placeholder="A regra ou o detalhe que me fez errar">'+esc(e.n||"")+'</textarea>';
  if(st.cfe===e.id)h+=cfForm("e",e.id.startsWith("q|")?Q.find(x=>x[0]===e.id.slice(2)):null,e.id);
- h+='<div class="acts">'+(sh?'':'<button data-ea="ver">Ver resposta</button>')+(st.cfe===e.id?'':'<button data-ea="cf">Criar flashcard</button>')+(e.dom?'':'<button class="pri" data-ea="ok">Acertei agora</button><button data-ea="no">Errei de novo</button>')+'</div></div>';
+ h+='<div class="acts">'+(sh?'':'<button data-ea="ver">Ver resposta</button>')+(st.cfe===e.id?'':'<button data-ea="cf">Criar flashcard</button>')+(e.dom||rs?'':'<button data-ea="ok">Acertei de cabeça</button><button data-ea="no">Errei de novo</button>')+'</div></div>';
  return h;
 }
+function eRes(e,ok){if(ok){e.s=(e.s||0)+1;if(e.s>=EI.length){e.dom=true;e.due="9999-12-31"}else{const nd=addD(e.d,EI[e.s]);e.due=nd>TODAY?nd:addD(TODAY,1)}}else{e.d=TODAY;e.s=0;e.due=addD(TODAY,1)}}
 function eDraw(){
  const all=errList(),due=errDue(),dom=all.filter(e=>e.dom),act=all.filter(e=>!e.dom);
- const L=st.ef==="hoje"?due:st.ef==="dom"?dom:act;
- let h='<h3 style="margin-top:0">Caderno de erros</h3><p class="muted">'+act.length+' erros ativos · '+due.length+' para revisar hoje · '+dom.length+' dominados</p>';
+ const R=st.eres||{},L=st.ef==="hoje"?all.filter(e=>R[e.id]||(!e.dom&&e.due<=TODAY)):st.ef==="dom"?dom:act,feitos=Object.keys(R).length;
+ let h='<h3 style="margin-top:0">Caderno de erros</h3><p class="muted">'+act.length+' erros ativos · '+due.length+' para revisar hoje · '+dom.length+' dominados</p>'+(feitos?'<p><b>Feitas agora: '+feitos+'</b> ('+(n=>n+(n===1?' certa':' certas'))(Object.values(R).filter(r=>r.ok).length)+'). Quando terminar, elas saem da lista ao trocar de aba.</p>':'');
  if(!L.length)h+='<p class="muted">'+(all.length?'Nada neste filtro agora.':'Ainda não há erros. Quando você errar uma questão do banco ou corrigir uma prova oficial, ela aparece aqui.')+'</p>';
  h+=L.slice(0,40).map(eItem).join("");
  if(L.length>40)h+='<p class="muted">E mais '+(L.length-40)+'.</p>';
@@ -1795,11 +1796,11 @@ function eDraw(){
 }
 $("ebox").addEventListener("click",ev=>{
  if(cfClick(ev,()=>{st.cfe=null;eDraw()}))return;
+ const eo=ev.target.closest("[data-eo],[data-ep]");if(eo){const id=eo.closest("[data-e]").dataset.e,e=S.erro[id];if(!e)return;let ok,ch;if(id.startsWith("q|")){const q=Q.find(x=>x[0]===id.slice(2));ch=+eo.dataset.eo;ok=ch===q[3];if(typeof logQ==="function")try{logQ(q[1],ok)}catch(_){}}else{const [,y,n]=id.split("|"),p=PV.find(x=>x.y===y);ch=eo.dataset.ep;ok=ch===p.k[+n-1]}eRes(e,ok);st.eres=st.eres||{};st.eres[id]={ok,ch};save("erro");eDraw();hDraw();return}
  const b=ev.target.closest("[data-ea]");if(!b)return;const id=b.closest("[data-e]").dataset.e,e=S.erro[id];if(!e)return;
  if(b.dataset.ea==="ver"){st.eopen=id;eDraw();return}
  if(b.dataset.ea==="cf"){st.cfe=id;eDraw();return}
- if(b.dataset.ea==="ok"){e.s=(e.s||0)+1;if(e.s>=EI.length){e.dom=true;e.due="9999-12-31"}else{const nd=addD(e.d,EI[e.s]);e.due=nd>TODAY?nd:addD(TODAY,1)}}
- else{e.d=TODAY;e.s=0;e.due=addD(TODAY,1)}
+ eRes(e,b.dataset.ea==="ok");
  st.eopen=null;save("erro");eDraw();hDraw();
 });
 let eT=null;$("ebox").addEventListener("input",ev=>{const t=ev.target.closest("[data-en]");if(!t)return;const e=S.erro[t.dataset.en];if(!e)return;e.n=t.value;clearTimeout(eT);eT=setTimeout(()=>save("erro"),600)});
