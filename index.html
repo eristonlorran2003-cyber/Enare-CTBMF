@@ -32,7 +32,7 @@ header p{margin:0;max-width:70ch;color:#dfe6fb}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:4px;padding:0 max(5vw,16px);overflow-x:auto}
 nav.tabs a{flex:none;padding:14px 16px;color:var(--soft);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;min-height:48px}
-@media(max-width:520px){nav.tabs .wrap{gap:0;padding:0 4px}nav.tabs a{padding:14px 6px;font-size:14px}}
+@media(max-width:520px){nav.tabs .wrap{gap:0;padding:0 4px}nav.tabs a{padding:14px 5px;font-size:13.5px}}
 .err{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.err .stem{margin:8px 0}.err .ol{margin:6px 0;padding-left:0;list-style:none}.err .ol li{padding:4px 0;font-size:15px}.err .ol li.ok{color:var(--ok);font-weight:600}.err .ol li.no{color:var(--red);text-decoration:line-through}.err textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:8px;margin:8px 0;background:var(--card);color:var(--ink)}.err .acts{padding-left:0;border:0}.cff{border:1px dashed var(--blue);border-radius:12px;padding:12px;margin:12px 0}.cff textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0;background:var(--card);color:var(--ink)}
 nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--red)}
 section.view{display:none}section.view.on{display:block}
@@ -83,6 +83,8 @@ button.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px;margin:14px 0}.prow{display:flex;align-items:center;gap:4px;font-size:14px}.prow b{width:30px;text-align:right;flex:none}.prow button{min-height:30px;min-width:24px;padding:0 5px;font-size:13px;border-radius:6px}.prow button.on{background:var(--blue);color:#fff;border-color:var(--blue)}.prow.ok b{color:var(--ok)}.prow.ko b{color:var(--red)}.prow i{font-style:normal;font-size:12px;color:var(--soft);width:20px}.plinks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.plinks a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}.plinks a.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 10px 34px;border-bottom:1px solid var(--line)}.go{min-height:36px;padding:4px 12px;font-size:14px}
 
+
+.evbig{display:flex;align-items:baseline;gap:12px;margin:6px 0 10px}.evbig b{font-size:48px;line-height:1}.evbig.ok b{color:#047857}.evbig.mid b{color:#b45309}.evbig.ko b{color:#b91c1c}.evbig span{color:var(--soft)}.evscale{position:relative;height:10px;border-radius:6px;background:linear-gradient(90deg,#fecaca 0 50%,#fde68a 50% 76%,#bbf7d0 76% 100%)}.evscale i{position:absolute;top:-3px;width:2px;height:16px;background:#374151}.evscale em{position:absolute;top:-6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#111827;border:2px solid #fff}.evrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.evrow div{background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}.evrow b{display:block;font-size:22px}.evrow span{font-size:12px;color:var(--soft)}.evf{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.evf small{display:block;color:var(--soft);font-size:13px}.evf.top b{color:#b91c1c}.evf .acts{flex:none}@media(max-width:560px){.evrow{grid-template-columns:repeat(2,1fr)}.evf{flex-direction:column;align-items:flex-start}}
 .sim{border-top:1px solid var(--line);margin-top:8px}
 .srow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .srow>span:first-child{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -119,6 +121,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 </div></header>
 <nav class="tabs" aria-label="Seções"><div class="wrap">
 <a href="#hoje" data-v="hoje">Hoje</a>
+<a href="#evolucao" data-v="evolucao">Evolução</a>
 <a href="#questoes" data-v="questoes">Questões</a>
 <a href="#flashcards" data-v="flashcards">Flashcards</a>
 <a href="#resumos" data-v="resumos">Resumos</a>
@@ -133,6 +136,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <aside class="side"><h3>Como funciona</h3><p>Marque cada aula quando assistir. A página agenda sozinha as revisões de 1, 7, 30, 90 e 180 dias e libera os flashcards dos temas que você já viu.</p><p><b>Como revisar:</b> primeiro tente lembrar (flashcards ou questões da área, sem olhar nada); depois leia o resumo só para conferir o que errou. Puxar da memória fixa muito mais do que reler. As revisões de 90 e 180 dias são curtas: 5 minutos de flashcards.</p><p>Os cartões que você acerta voltam cada vez mais tarde (1, 3, 7, 14, 30 e 60 dias); os que você erra voltam no mesmo dia.</p><p class="muted" id="sync" role="status">Carregando seu progresso…</p><div id="bk"><h3>Backup do progresso</h3><p class="muted">Guarde uma cópia do que você já fez. Serve para levar o progresso para a versão no celular ou para outro aparelho.</p><div class="acts"><button type="button" id="bkOut">Salvar backup</button><button type="button" id="bkIn">Restaurar backup</button></div><div id="bkBox" hidden><label for="bkTxt" class="muted" id="bkLbl"></label><textarea id="bkTxt" rows="5" style="width:100%;box-sizing:border-box;font:13px/1.4 monospace;border:1px solid var(--line);border-radius:10px;padding:8px;margin:8px 0"></textarea><div class="acts"><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden><button type="button" id="bkPick">Escolher arquivo</button><button type="button" id="bkGo">Restaurar agora</button></div></div><p class="muted" id="bkMsg" role="status"></p></div></aside>
 </div>
 </div></section>
+<section class="view band" id="evolucao"><div class="wrap"><div class="card" id="evbox"></div></div></section>
 <section class="view band" id="questoes"><div class="wrap">
 <div class="tools">
 <label for="qt" class="muted">Área</label><select id="qt"></select>
@@ -1793,13 +1797,64 @@ $("hbox").addEventListener("click",e=>{
 });
 
 function route(){
- const h=location.hash.slice(1); const v=["hoje","questoes","flashcards","resumos","provas","erros"].includes(h)?h:(h.startsWith("r-")?"resumos":st.view);
- const chg=st.view!==v;st.view=v;if(chg&&v==="hoje"&&typeof hDraw==="function")try{hDraw()}catch(e){}if(chg&&v==="erros"&&typeof eDraw==="function")try{eDraw()}catch(e){}if(chg&&v!=="erros")st.eres={};
+ const h=location.hash.slice(1); const v=["hoje","questoes","flashcards","resumos","provas","erros","evolucao"].includes(h)?h:(h.startsWith("r-")?"resumos":st.view);
+ const chg=st.view!==v;st.view=v;if(chg&&v==="hoje"&&typeof hDraw==="function")try{hDraw()}catch(e){}if(chg&&v==="erros"&&typeof eDraw==="function")try{eDraw()}catch(e){}if(chg&&v!=="erros")st.eres={};if(chg&&v==="evolucao")try{evDraw()}catch(e){}
  document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id===v));
  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(h.startsWith("r-"))$(h)?.scrollIntoView();
 }
-function drawAll(){cfSync();hDraw();qDraw();fDraw();pDraw();eDraw()}
+/* Aba Evolução */
+const EXAM="2027-10-10";
+let _AW=null;const AWf=()=>_AW||(_AW=(()=>{const c={};for(const y in PA)for(let i=0;i<100;i++){const a=PAK[PA[y][i]]||"ger";c[a]=(c[a]||0)+1}const n=Object.values(c).reduce((s,v)=>s+v,0);for(const k in c)c[k]=100*c[k]/n;return c})());
+function evStats(){const R={};const add=(k,ok,w)=>{const v=R[k]=R[k]||[0,0,0];v[0]+=ok?w:0;v[1]+=w;v[2]++};
+ Q.forEach(q=>{if(q[0] in S.ans)add(q[1],S.ans[q[0]]===q[3],+q[0].slice(1)>=83?1:0.5)});
+ PV.forEach(p=>{const a=S.prova[p.y];if(!a)return;for(let i=1;i<=100;i++){const x=a[i];if(!x)continue;const ar=PAK[(PA[p.y]||"")[i-1]]||(i<=20?"sus":"ger"),k=p.k[i-1];add(ar,k==="*"||x===k,1)}});
+ return R}
+function evDraw(){
+ const box=$("evbox");if(!box)return;const AW=AWf();
+ const R=evStats();let tw=0,tr=0,tn=0;for(const k in R){tr+=R[k][0];tw+=R[k][1];tn+=R[k][2]}
+ const gacc=tw?tr/tw:null;
+ let X=0,low=[];Object.keys(AREAS).forEach(k=>{const v=R[k],ok=v&&v[2]>=5;if(!ok)low.push(k);X+=AW[k]*(ok?v[0]/v[1]:(gacc??0))});
+ X=Math.round(X);
+ const lo=Math.min(...CUT.map(c=>c[3])),hi=Math.max(...CUT.map(c=>c[3])),mid=80;
+ const days=diffD(EXAM,TODAY),months=Math.max(1,days/30.4);
+ let h='<h3 style="margin-top:0">Estou no caminho certo?</h3>';
+ if(!tn){h+='<p class="muted">Ainda não há respostas. Faça questões do banco (de preferência as do nível ENARE) ou marque uma prova oficial na aba Provas, e esta aba passa a mostrar sua projeção.</p>';box.innerHTML=h;return}
+ const cls=X>=hi?'ok':X>=lo?'mid':'ko';
+ h+='<div class="evbig '+cls+'"><b>'+X+'</b><span>de 100 é a sua nota estimada hoje</span></div>';
+ h+='<div class="evscale"><i style="left:'+lo+'%"></i><i style="left:'+hi+'%"></i><em style="left:'+Math.min(99,X)+'%"></em></div><p class="muted" style="margin-top:4px">Faixa de corte de CTBMF no ENARE 2025: de '+lo+' (programa mais fácil) a '+hi+' (mais concorrido), na ampla concorrência. Mínimo do ENARE: 50.</p>';
+ h+='<p><b>'+(X>=hi?'Hoje você passaria em todos os programas de CTBMF. Agora é manter.':X>=lo?'Hoje você já passaria em alguns programas. Faltam '+(hi-X)+' pontos para os mais concorridos.':X>=50?'Hoje você ainda está abaixo do corte: faltam '+(lo-X)+' pontos para o programa mais fácil e '+(hi-X)+' para os mais concorridos.':'Hoje a nota ainda ficaria abaixo do mínimo de 50.')+'</b></p>';
+ if(X<mid)h+='<p>Até a prova (estimada para outubro de 2027, daqui a '+Math.round(months)+' meses) você precisa subir cerca de <b>'+((mid-X)/months).toFixed(1).replace(".",",")+' pontos por mês</b> para chegar a '+mid+', o nível que passa na maioria dos programas.</p>';
+ h+='<p class="muted">Como calculo: seu acerto em cada área, pesado pelo quanto cada área cai no ENARE (provas 2024 a 2026). Questões oficiais e as do nível ENARE contam inteiras; as do banco antigo, mais simples, contam metade. Base: '+tn+' respostas'+(tn<60?'. Ainda são poucas: a estimativa fica confiável a partir de umas 60, ou com uma prova oficial completa.':'.')+(low.length?' Sem dados suficientes em: '+low.map(k=>AREAS[k]).join(", ")+' (usei sua média geral).':'')+'</p>';
+ h+='<details><summary>Onde eu passaria com '+X+' acertos</summary>'+simList(X)+'</details>';
+ /* tendência */
+ const W={};for(const key in S.log){const d=key.slice(0,10),dt=pd(d);dt.setDate(dt.getDate()-((dt.getDay()+6)%7));const wk=ymd(dt),o=S.log[key];W[wk]=W[wk]||[0,0];for(const a in o){W[wk][0]+=o[a][0];W[wk][1]+=o[a][1]}}
+ const ws=Object.keys(W).sort().slice(-8);
+ h+='<h3>Minha evolução por semana</h3>';
+ if(ws.length){h+='<div class="bars">'+ws.map(k=>{const [r,t]=W[k],v=pct(r,t),dt=pd(k);return '<div><span><span>Semana de '+dt.getDate()+'/'+(dt.getMonth()+1)+'</span><span>'+v+'% de '+t+'</span></span><div class="bar abar"><i'+(v<50?' class="r"':'')+' style="width:'+v+'%"></i><em style="left:80%"></em></div></div>'}).join("")+'</div>';
+  if(ws.length>=4){const s=a=>a.reduce((x,k)=>[x[0]+W[k][0],x[1]+W[k][1]],[0,0]),A=s(ws.slice(-2)),B=s(ws.slice(-4,-2)),d=pct(A[0],A[1])-pct(B[0],B[1]);h+='<p><b>Tendência:</b> '+(d>=3?'subindo ('+d+' pontos nas últimas 2 semanas).':d<=-3?'caindo ('+(-d)+' pontos nas últimas 2 semanas). Vale reforçar as áreas abaixo.':'estável.')+'</p>'}
+  else h+='<p class="muted">A tendência aparece depois de 4 semanas com questões.</p>'}
+ else h+='<p class="muted">Aparece quando você responder questões.</p>';
+ /* ritmo do plano */
+ h+='<h3>Meu ritmo no plano</h3>';
+ const act=new Set();const mark=d=>{if(d&&d.length>=10)act.add(d.slice(0,10))};Object.keys(S.log).forEach(mark);Object.keys(S.task).forEach(mark);Object.values(S.aula).forEach(mark);Object.values(S.rev).forEach(mark);
+ const last14=[...act].filter(d=>d<=TODAY&&diffD(TODAY,d)<14).length;
+ if(TODAY<START){h+='<p>O plano começa em 4 de janeiro. Por enquanto, você estudou em <b>'+last14+' dos últimos 14 dias</b>.</p>'}
+ else{const plan=AULAS.filter(a=>a.date<=TODAY).length,done=AULAS.filter(a=>S.aula[a.id]).length,late=revDue().filter(r=>r.due<TODAY).length,tot=AULAS.length;
+  h+='<div class="evrow"><div><b>'+done+'</b><span>aulas feitas</span></div><div><b>'+plan+'</b><span>previstas até hoje</span></div><div><b>'+last14+'/14</b><span>dias com estudo</span></div><div><b>'+late+'</b><span>revisões atrasadas</span></div></div>';
+  const wk=Math.max(1,diffD(TODAY,START)/7),rate=done/wk,fin=rate>0?addD(TODAY,Math.ceil((tot-done)/rate*7)):null;
+  h+='<p><b>'+(done>=plan?'Você está em dia com o plano'+(done>plan?' (adiantado em '+(done-plan)+')':'')+'.':'Você está '+(plan-done)+' aula'+(plan-done>1?'s':'')+' atrás do plano.')+'</b> '+(fin?'No ritmo atual, termina as '+tot+' aulas em '+fmt(fin)+(fin<=EXAM?', antes da prova.':', depois da data estimada da prova: precisa acelerar um pouco.'):'')+'</p>'}
+ /* foco */
+ h+='<h3>Onde focar</h3><p class="muted">Ordenado pelos pontos que você está deixando na mesa: peso da área na prova × o que você erra nela.</p><div class="evfoco">';
+ const L=Object.keys(AREAS).map(k=>{const v=R[k],has=v&&v[2]>=5,acc=has?v[0]/v[1]:null;return {k,w:AW[k],acc,lost:AW[k]*(1-(has?acc:0.5)),n:v?v[2]:0}}).sort((a,b)=>b.lost-a.lost);
+ L.forEach((a,i)=>{h+='<div class="evf'+(i<2?' top':'')+'"><div><b>'+AREAS[a.k]+'</b><small>'+Math.round(a.w)+' questões por prova · '+(a.acc==null?'poucos dados ('+a.n+' respostas)':'acerto '+Math.round(100*a.acc)+'% em '+a.n)+'</small><small>'+(a.acc==null?'Faça questões para medir':'Perde cerca de '+a.lost.toFixed(1).replace(".",",")+' pontos')+'</small></div><div class="acts"><button class="go pri" data-go="questoes,'+a.k+',new">Questões</button><button class="go" data-go="fcarea,'+a.k+'">Flashcards</button></div></div>'});
+ h+='</div>';
+ {const E=errList().filter(e=>!e.dom);if(E.length){const c={};E.forEach(e=>{let ar;if(e.id.startsWith("q|")){const q=Q.find(x=>x[0]===e.id.slice(2));ar=q&&q[1]}else{const [,y,n]=e.id.split("|");ar=PAK[(PA[y]||"")[+n-1]]||"ger"}if(ar)c[ar]=(c[ar]||0)+1});const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];h+='<p class="muted">Caderno de erros: '+E.length+' ativos'+(top?', a maioria em '+AREAS[top[0]]+' ('+top[1]+')':'')+'.</p>'}}
+ box.innerHTML=h;
+}
+$("evbox").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const c=b.cloneNode(true);c.hidden=true;$("hbox").appendChild(c);c.click();c.remove()});
+
+function drawAll(){cfSync();hDraw();qDraw();fDraw();pDraw();eDraw();try{evDraw()}catch(e){}}
 /* Flashcards criados pelo usuário */
 const strip=s=>{const d=document.createElement("div");d.innerHTML=s;return d.textContent.replace(/\s+/g," ").trim()};
 function cfSync(){const have=new Set(F.map(f=>f[0]));Object.entries(S.cf).forEach(([id,c])=>{if(!have.has(id))F.push([id,c.area,esc(c.f),esc(c.b)])})}
