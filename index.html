@@ -1570,7 +1570,7 @@ let db=null,uid=null;const timers={};
 function save(kind){
  try{localStorage.setItem(LK[kind],JSON.stringify(S[kind]))}catch(e){}
  if(!db||!uid)return;clearTimeout(timers[kind]);
- timers[kind]=setTimeout(()=>db.doc("data/users/"+uid+"/"+kind).set({v:S[kind]}).then(()=>setSync("Progresso salvo na sua conta")).catch(()=>setSync("Não consegui salvar na conta; ficou salvo neste navegador")),800);
+ timers[kind]=setTimeout(()=>(kind==="erro"?db.doc("data/users/"+uid+"/erro").get().then(sn=>{const r=sn.exists?(sn.data().v||{}):{};for(const k in r)if(!(k in S.erro)||(r[k].t||0)>(S.erro[k].t||0))S.erro[k]=r[k];try{localStorage.setItem(LK.erro,JSON.stringify(S.erro))}catch(e){}}).catch(()=>{}):Promise.resolve()).then(()=>db.doc("data/users/"+uid+"/"+kind).set({v:S[kind]})).then(()=>setSync("Progresso salvo na sua conta")).catch(()=>setSync("Não consegui salvar na conta; ficou salvo neste navegador")),800);
 }
 const setSync=t=>{$("sync").textContent=t};
 (async()=>{
@@ -1584,7 +1584,7 @@ const setSync=t=>{$("sync").textContent=t};
    if(snap.metadata?.fromCache&&!snap.exists)continue;
    const remote=snap.exists?(snap.data().v||{}):{};
    let changed=false;
-   for(const k in S[kind])if(!(k in remote)){remote[k]=S[kind][k];changed=true}
+   for(const k in S[kind])if(!(k in remote)||(kind==="erro"&&(S[kind][k].t||0)>(remote[k].t||0))){remote[k]=S[kind][k];changed=true}
    S[kind]=Object.assign({},remote);
    try{localStorage.setItem(LK[kind],JSON.stringify(S[kind]))}catch(e){}
    if(changed)save(kind);
@@ -1607,6 +1607,7 @@ const CAP={fc:20,fn:8,er:6};
 function dueList(){
  const areas=studied(), w=weekOf(TODAY);
  const due=F.filter(f=>{const b=bx(f);return b&&b[1]<=TODAY}).sort((a,b)=>bx(a)[1]<bx(b)[1]?-1:1);
+ if(S.task[TODAY+"|fcdone"])return [];
  const newToday=+(S.task[TODAY+"|new"]||0), left=Math.max(0,CAP.fc-(+(S.task[TODAY+"|fcn"]||0)));
  const fresh=F.filter(f=>!bx(f)&&(VI.has(f[0])||areas.has(f[1])||(w<1&&false)));
  return due.concat(fresh.slice(0,Math.max(0,CAP.fn-newToday))).slice(0,left);
@@ -1626,10 +1627,10 @@ function fPick(){
 function fDraw(){
  if(!st.fcur||!fList().some(f=>f[0]===st.fcur))st.fcur=fPick();
  const f=F.find(x=>x[0]===st.fcur);
- if(!f){$("fcbox").innerHTML='<span class="tag">Tudo em dia</span><p class="front">'+(st.fp==="hoje"?((+(S.task[TODAY+"|fcn"]||0))>=CAP.fc?'Meta de hoje cumprida ('+CAP.fc+' cartões). O resto fica para os próximos dias.':'Nenhum cartão para hoje nesta área.'):'Sem cartões neste filtro.')+'</p><p class="muted">Os cartões novos aparecem conforme você marca as aulas como vistas na aba Hoje. Para estudar mais, troque o filtro para outra opção.</p>';fBars();return}
+ if(!f){$("fcbox").innerHTML='<span class="tag">Tudo em dia</span><p class="front">'+(st.fp==="hoje"?S.task[TODAY+"|fcdone"]?'✓ Flashcards de hoje concluídos. O que sobrou volta nos próximos dias.':((+(S.task[TODAY+"|fcn"]||0))>=CAP.fc?'Meta de hoje cumprida ('+CAP.fc+' cartões). O resto fica para os próximos dias.':'Nenhum cartão para hoje nesta área.'):'Sem cartões neste filtro.')+'</p><p class="muted">Os cartões novos aparecem conforme você marca as aulas como vistas na aba Hoje. Para estudar mais, troque o filtro para outra opção.</p>';fBars();return}
  const b=bx(f)?bx(f)[0]:0;
  $("fcbox").innerHTML='<span class="tag">'+AREAS[f[1]]+' · '+(prio(f)===0?'criado por você':prio(f)===1?'caiu nas 3 provas':'caiu em 2 de 3')+' · '+(b?'caixa '+b:'novo')+'</span><p class="front">'+f[2]+'</p>'+
-  (st.show?'<div class="back">'+f[3]+'</div><div class="row"><button id="f0">Errei</button><button id="f1">Quase</button><button class="pri" id="f2">Acertei</button></div>':'<div class="row"><button class="pri" id="fshow">Mostrar resposta</button><span class="muted">'+fList().length+' neste filtro</span></div>');
+  (st.show?'<div class="back">'+f[3]+'</div><div class="row"><button id="f0">Errei</button><button id="f1">Quase</button><button class="pri" id="f2">Acertei</button></div>':'<div class="row"><button class="pri" id="fshow">Mostrar resposta</button><span class="muted">'+fList().length+' neste filtro</span></div>')+(st.fp==="hoje"?'<div class="row" style="margin-top:14px"><button id="fdone">Pronto por hoje</button></div>':'');
  fBars();
 }
 function fBars(){
@@ -1640,6 +1641,7 @@ function fBars(){
 $("fcbox").addEventListener("click",e=>{
  const id=e.target.id, f=st.fcur;
  if(id==="fshow"){st.show=true;fDraw();return}
+ if(id==="fdone"){S.task[TODAY+"|fcdone"]=1;save("task");st.show=false;st.fcur=null;fDraw();hDraw();return}
  if(/^f[012]$/.test(id)){
   const was=S.box[f], b=was?was[0]:0;
   if(!was)S.task[TODAY+"|new"]=(+(S.task[TODAY+"|new"]||0))+1;if(st.fp==="hoje")S.task[TODAY+"|fcn"]=(+(S.task[TODAY+"|fcn"]||0))+1;save("task");
@@ -1742,8 +1744,8 @@ function hDraw(){
   if(t.kind==="aula")h+=chk("a_"+t.a.id,!!S.aula[t.a.id],(t.rep?'<b>Reposição:</b> ':'<b>Aula:</b> ')+esc(t.a.t)+(t.rep?' <span class="late">era de '+fmt(t.a.date)+'</span>':''))+(LQ[t.a.id]?'<div class="acts"><button class="go" data-go="aulaq,'+t.a.id+'">Questões da aula (nível ENARE)</button></div>':'');
   else{const id=TODAY+"|"+t.k;h+=chk("t_"+id,!!S.task[id],esc(t.t))+(t.go?'<div class="acts"><button class="go" data-go="'+t.go.join(",")+'">'+(t.gl||"Abrir questões")+'</button></div>':'')}
  });
- h+='<p class="muted">Meta do dia, para caber em 1 hora com a aula: até '+CAP.fc+' flashcards (cerca de 10 min) e '+CAP.er+' questões do caderno de erros (cerca de 10 min). O que passar disso fica para os próximos dias.</p>';h+='<div class="it fc"><span><b>Flashcards:</b> '+due+' para hoje</span><button class="go pri" data-go="flashcards">Fazer agora</button></div>';
- {const ed=errDue().length;if(ed)h+='<div class="it fc"><span><b>Caderno de erros:</b> '+ed+(ed===1?' questão':' questões')+' para revisar</span><button class="go pri" data-go="erros">Revisar</button></div>'}
+ h+='<p class="muted">Meta do dia, para caber em 1 hora com a aula: até '+CAP.fc+' flashcards (cerca de 10 min) e '+CAP.er+' questões do caderno de erros (cerca de 10 min). O que passar disso fica para os próximos dias.</p>';h+=S.task[TODAY+"|fcdone"]?'<div class="it fc"><span><b>Flashcards:</b> ✓ feitos hoje</span></div>':'<div class="it fc"><span><b>Flashcards:</b> '+due+' para hoje</span><button class="go pri" data-go="flashcards">Fazer agora</button></div>';
+ {const ed=errDue().length;if(S.task[TODAY+"|erdone"])h+='<div class="it fc"><span><b>Caderno de erros:</b> ✓ revisado hoje</span></div>';else if(ed)h+='<div class="it fc"><span><b>Caderno de erros:</b> '+ed+(ed===1?' questão':' questões')+' para revisar</span><button class="go pri" data-go="erros">Revisar</button></div>'}
  if(rv.length){
   h+='<h3>Revisões de hoje</h3><p class="muted">Cada aula volta 1, 7, 30, 90 e 180 dias depois de assistida. Primeiro tente lembrar com os flashcards da área; depois leia o resumo só para conferir. Leva de 5 a 10 minutos (90 e 180 dias: só 5 min de flashcards).</p>';
   rv.forEach(r=>{h+=chk("r_"+r.a.id+"|"+r.k,false,'<b>'+r.k+(r.k===1?' dia':' dias')+':</b> '+esc(r.a.t)+(r.due<TODAY?' <span class="late">atrasada</span>':''))+'<div class="acts"><button class="go" data-go="fcarea,'+r.a.area+'">1. Flashcards da área</button><button class="go" data-go="resumo,'+r.a.r+'">2. Conferir no resumo</button></div>'});
@@ -1819,9 +1821,9 @@ function cfClick(ev,done){
 function alertMsg(box,t){let p=box.querySelector(".cf-msg");if(!p){p=document.createElement("p");p.className="cf-msg late";box.appendChild(p)}p.textContent=t}
 /* Caderno de erros */
 const EI=[1,7,30,90];
-function errAdd(id,x){const o=S.erro[id]||{};S.erro[id]=Object.assign(o,x,{d:TODAY,s:0,due:addD(TODAY,1),dom:false});save("erro")}
+function errAdd(id,x){const o=S.erro[id]||{};S.erro[id]=Object.assign(o,x,{d:TODAY,s:0,due:addD(TODAY,1),dom:false,t:Date.now()});save("erro")}
 function errList(){const L=Object.entries(S.erro).map(([id,e])=>Object.assign({id},e));L.sort((a,b)=>a.due<b.due?-1:1);return L}
-function errDue(){return errList().filter(e=>!e.dom&&e.due<=TODAY).slice(0,Math.max(0,CAP.er-(+(S.task[TODAY+"|ern"]||0))))}
+function errDue(){if(S.task[TODAY+"|erdone"])return [];return errList().filter(e=>!e.dom&&e.due<=TODAY).slice(0,Math.max(0,CAP.er-(+(S.task[TODAY+"|ern"]||0))))}
 if(!st.ef)st.ef="hoje";$("ef").value=st.ef;$("ef").onchange=e=>{st.ef=e.target.value;eDraw()};
 function eItem(e){
  const rs=(st.eres||{})[e.id],sh=st.eopen===e.id||!!rs,ch=rs?rs.ch:e.a;let h='<div class="err" data-e="'+e.id+'">';
@@ -1838,18 +1840,20 @@ function eItem(e){
  h+='<div class="acts">'+(sh?'':'<button data-ea="ver">Ver resposta</button>')+(st.cfe===e.id?'':'<button data-ea="cf">Criar flashcard</button>')+(e.dom||rs?'':'<button data-ea="ok">Acertei de cabeça</button><button data-ea="no">Errei de novo</button>')+'</div></div>';
  return h;
 }
-function eRes(e,ok){S.task[TODAY+"|ern"]=(+(S.task[TODAY+"|ern"]||0))+1;save("task");if(ok){e.s=(e.s||0)+1;if(e.s>=EI.length){e.dom=true;e.due="9999-12-31"}else{const nd=addD(e.d,EI[e.s]);e.due=nd>TODAY?nd:addD(TODAY,1)}}else{e.d=TODAY;e.s=0;e.due=addD(TODAY,1)}}
+function eRes(e,ok){e.t=Date.now();S.task[TODAY+"|ern"]=(+(S.task[TODAY+"|ern"]||0))+1;save("task");if(ok){e.s=(e.s||0)+1;if(e.s>=EI.length){e.dom=true;e.due="9999-12-31"}else{const nd=addD(e.d,EI[e.s]);e.due=nd>TODAY?nd:addD(TODAY,1)}}else{e.d=TODAY;e.s=0;e.due=addD(TODAY,1)}}
 function eDraw(){
  const all=errList(),due=errDue(),dom=all.filter(e=>e.dom),act=all.filter(e=>!e.dom);
  const R=st.eres||{},L=st.ef==="hoje"?(D=>all.filter(e=>R[e.id]||D.has(e.id)))(new Set(due.map(e=>e.id))):st.ef==="dom"?dom:act,feitos=Object.keys(R).length;
- let h='<h3 style="margin-top:0">Caderno de erros</h3><p class="muted">'+act.length+' erros ativos · '+due.length+' para revisar hoje (meta: '+CAP.er+' por dia) · '+dom.length+' dominados</p>'+(feitos?'<p><b>Feitas agora: '+feitos+'</b> ('+(n=>n+(n===1?' certa':' certas'))(Object.values(R).filter(r=>r.ok).length)+'). Quando terminar, elas saem da lista ao trocar de aba.</p>':'');
- if(!L.length)h+='<p class="muted">'+(all.length?'Nada neste filtro agora.':'Ainda não há erros. Quando você errar uma questão do banco ou corrigir uma prova oficial, ela aparece aqui.')+'</p>';
+ let h='<h3 style="margin-top:0">Caderno de erros</h3><p class="muted">'+act.length+' erros ativos · '+due.length+' para revisar hoje (meta: '+CAP.er+' por dia) · '+dom.length+' dominados</p>'+(feitos?'<p><b>Feitas agora: '+feitos+'</b> ('+(n=>n+(n===1?' certa':' certas'))(Object.values(R).filter(r=>r.ok).length)+'). Quando terminar, toque em Pronto por hoje.</p>':'');
+ if(st.ef==="hoje"&&S.task[TODAY+"|erdone"]&&!feitos)h+='<p class="front">✓ Revisão do caderno de erros concluída hoje.</p>';else if(st.ef==="hoje"&&(L.length||feitos))h+='<div class="row"><button class="pri" id="edone">Pronto por hoje</button><span class="muted">Ao terminar, toque aqui: as feitas saem da lista e o resto fica para amanhã.</span></div>';
+ if(!(st.ef==="hoje"&&S.task[TODAY+"|erdone"]&&!feitos)&&!L.length)h+='<p class="muted">'+(all.length?'Nada neste filtro agora.':'Ainda não há erros. Quando você errar uma questão do banco ou corrigir uma prova oficial, ela aparece aqui.')+'</p>';
  h+=L.slice(0,40).map(eItem).join("");
  if(L.length>40)h+='<p class="muted">E mais '+(L.length-40)+'.</p>';
  $("ebox").innerHTML=h;
 }
 $("ebox").addEventListener("click",ev=>{
  if(cfClick(ev,()=>{st.cfe=null;eDraw()}))return;
+ if(ev.target.id==="edone"){S.task[TODAY+"|erdone"]=1;save("task");st.eres={};eDraw();hDraw();return}
  const eo=ev.target.closest("[data-eo],[data-ep]");if(eo){const id=eo.closest("[data-e]").dataset.e,e=S.erro[id];if(!e)return;let ok,ch;if(id.startsWith("q|")){const q=Q.find(x=>x[0]===id.slice(2));ch=+eo.dataset.eo;ok=ch===q[3];if(typeof logQ==="function")try{logQ(q[1],ok)}catch(_){}}else{const [,y,n]=id.split("|"),p=PV.find(x=>x.y===y);ch=eo.dataset.ep;ok=ch===p.k[+n-1]}eRes(e,ok);st.eres=st.eres||{};st.eres[id]={ok,ch};save("erro");eDraw();hDraw();return}
  const b=ev.target.closest("[data-ea]");if(!b)return;const id=b.closest("[data-e]").dataset.e,e=S.erro[id];if(!e)return;
  if(b.dataset.ea==="ver"){st.eopen=id;eDraw();return}
