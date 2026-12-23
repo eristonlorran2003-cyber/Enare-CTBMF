@@ -1090,7 +1090,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <h4>Biossegurança</h4>
 <ul>
 <li><b>Assepsia</b> evita a contaminação; <b>antissepsia</b> reduz micro-organismos em tecido vivo; <b>desinfecção</b> elimina a maioria em objetos, mas não esporos; <b>esterilização</b> elimina todos, incluindo esporos (ENARE 2024, questão 28).</li>
-<li><b>Classificação de Spaulding:</b> artigo crítico (penetra tecido) deve ser esterilizado; semicrítico (toca mucosa) esterilizado ou com desinfecção de alto nível; não crítico (toca pele íntegra) limpeza ou desinfecção de nível baixo ou intermediário.</li>
+<li><b>Classificação de Spaulding</b> (classifica o artigo pelo risco de infecção no uso; sempre começa por limpeza, porque sujeira impede a esterilização):
+<ul>
+<li><b>Crítico:</b> penetra pele ou mucosa, atinge tecido subepitelial, osso ou sangue. Exemplos: bisturi, fórceps, alavancas, curetas, sindesmótomo, pinças e tesouras cirúrgicas, brocas cirúrgicas, limas endodônticas, instrumentos periodontais (raspadores, sondas). <b>Exige esterilização</b> (autoclave). Agulha e lâmina são de uso único: descarte, não se reprocessam.</li>
+<li><b>Semicrítico:</b> toca mucosa íntegra ou pele não íntegra, sem penetrar. Exemplos: espelho clínico, condensadores, moldeiras, porta-matriz, afastadores, pontas de fotopolimerizador. <b>Esterilização de preferência</b>; se não tolera calor, <b>desinfecção de alto nível</b>. As <b>peças de mão</b> (alta e baixa rotação), embora semicríticas, devem ser <b>esterilizadas</b> entre pacientes, pois retêm material por dentro.</li>
+<li><b>Não crítico:</b> toca só pele íntegra ou não toca o paciente. Exemplos: cabeçote do raio X, manguito de pressão, estetoscópio, refletor, cadeira, bancada. <b>Limpeza e desinfecção de nível baixo ou intermediário</b> (álcool 70%), e barreira plástica nas superfícies de toque, trocada a cada paciente.</li>
+</ul>
+<b>Regra para a prova:</b> classifica-se pelo uso de maior risco. Instrumento que pode cortar ou tocar osso ou sangue é crítico, mesmo que "pareça" de exame.</li>
+<li><b>Níveis de desinfecção:</b> <b>alto</b> elimina todas as formas vegetativas, micobactérias, vírus e fungos, mas não todos os esporos (glutaraldeído 2%, ortoftalaldeído, ácido peracético); <b>intermediário</b> elimina o bacilo da tuberculose, a maioria dos vírus e fungos, sem ação sobre esporos (álcool 70%, hipoclorito de sódio, fenólicos); <b>baixo</b> elimina bactérias vegetativas e alguns vírus e fungos, mas não micobactérias (quaternário de amônio). O mesmo glutaraldeído desinfeta em cerca de 30 minutos e só esteriliza após muitas horas de imersão: por isso a esterilização química é exceção, só para artigo que não tolera calor.</li>
 <li><b>Autoclave</b> é o método de escolha. Controle: indicador químico em cada pacote, biológico (Geobacillus stearothermophilus) pelo menos uma vez por semana e teste de Bowie-Dick diário nas autoclaves com pré-vácuo. A estufa não é recomendada.</li>
 <li><b>Manual de Biossegurança do CFO (2020)</b> e normas da ANVISA (ENARE 2024, questão 29). Moldes devem ser lavados e desinfetados antes de ir ao laboratório, com hipoclorito ou outro desinfetante compatível com o material (ENARE 2024, questão 30).</li>
 <li><b>RDC 1002/2025 da ANVISA</b> é a norma nova de serviços odontológicos e de processamento de produtos que caiu em 2026 (questões 45 a 47).</li>
@@ -1671,9 +1678,10 @@ function stats(){
  const seen=AULAS.filter(a=>S.aula[a.id]).length;
  $("stats").innerHTML=[[seen+" de "+AULAS.length,"aulas do plano feitas"],[done?Math.round(100*right/done)+"%":"—","acerto nas questões"],[dueList().length,"flashcards para hoje"],[revDue().length,"revisões para hoje"]].map(([b,s])=>'<div><b>'+b+'</b><span>'+s+'</span></div>').join("");
 }
+const SEEN=new Set();
 function qList(){
  if(st.qf==="aula"){const k=st.qa&&LQ[st.qa]?st.qa:null;return k?Q.filter(q=>LQ[k][0].includes(q[0])):[]}
- return Q.filter(q=>(!LQQ[q[0]]||lqOpen(LQQ[q[0]]))&&(st.qt==="all"||q[1]===st.qt)&&(st.qf==="all"||(st.qf==="new"&&!(q[0] in S.ans))||(st.qf==="wrong"&&q[0] in S.ans&&S.ans[q[0]]!==q[3])||(st.qf==="vi"&&VI.has(q[0]))));
+ return Q.filter(q=>(!LQQ[q[0]]||lqOpen(LQQ[q[0]]))&&(st.qt==="all"||q[1]===st.qt)&&(st.qf==="all"||(st.qf==="new"&&(!(q[0] in S.ans)||SEEN.has(q[0])))||(st.qf==="wrong"&&q[0] in S.ans&&S.ans[q[0]]!==q[3])||(st.qf==="vi"&&VI.has(q[0]))));
 }
 function qDraw(){
  const L=qList();
@@ -1683,7 +1691,7 @@ function qDraw(){
  $("qbox").innerHTML='<span class="tag">'+AREAS[q[1]]+' · '+(st.qi+1)+' de '+L.length+'</span><p class="stem">'+q[2]+'</p>'+
   P[q[0]].map((i,k)=>'<button class="opt'+(did&&i===q[3]?' ok':'')+(did&&i===a&&a!==q[3]?' no':'')+'" data-i="'+i+'"'+(did?' aria-disabled="true"':'')+'><b>'+L5[k]+')</b><span>'+q[4][i]+'</span></button>').join("")+
   (did?'<div class="com"><b>'+(a===q[3]?'Correta. ':'Gabarito: '+letter(q)+'. ')+'</b>'+q[5]+'</div>'+(st.cfq===q[0]?cfForm("q",q):'<div class="acts" style="padding-left:0;border:0"><button data-cfopen="'+q[0]+'">Criar flashcard desta questão</button>'+(a===q[3]?(S.erro["q|"+q[0]]&&!S.erro["q|"+q[0]].dom?'<span class="muted">No caderno de erros</span>':'<button data-doubt="'+q[0]+'">Acertei com dúvida: mandar para o caderno de erros</button>'):'')+'</div>'):'')+
-  '<div class="row"><button id="qprev">Anterior</button><button class="pri" id="qnext">Próxima</button></div>'+(st.qf==="vi"?vipHTML():st.qf==="aula"&&st.qa&&LQ[st.qa]?vipHTML([["Questões oficiais do ENARE sobre esta aula",LQ[st.qa][1]]],(AULAS.find(x=>x.id===st.qa)||{}).t):'');
+  '<div class="row"><button id="qprev">Anterior</button><button class="pri" id="qnext">Próxima</button></div><div class="row"><button id="qstop">Parar por hoje e voltar para Hoje</button></div>'+(st.qf==="vi"?vipHTML():st.qf==="aula"&&st.qa&&LQ[st.qa]?vipHTML([["Questões oficiais do ENARE sobre esta aula",LQ[st.qa][1]]],(AULAS.find(x=>x.id===st.qa)||{}).t):'');
  qBars();
 }
 function qBars(){
@@ -1697,11 +1705,11 @@ $("qbox").addEventListener("click",e=>{
   if(a[n]===x)delete a[n];else{const first=!a[n];a[n]=x;const ok=k==="*"||x===k;if(first)logQ(PAK[(PA[y]||"")[+n-1]]||"ger",ok);if(!ok)errAdd("p|"+y+"|"+n,{a:x})}
   save("prova");qDraw();pDraw();return}
  const o=e.target.closest(".opt"), L=qList(), q=L[st.qi];
- if(o&&q&&!(q[0] in S.ans)){S.ans[q[0]]=+o.dataset.i;save("ans");logQ(q[1],S.ans[q[0]]===q[3]);if(S.ans[q[0]]!==q[3])errAdd("q|"+q[0],{a:S.ans[q[0]]});qDraw();return}
+ if(o&&q&&!(q[0] in S.ans)){SEEN.add(q[0]);S.ans[q[0]]=+o.dataset.i;save("ans");logQ(q[1],S.ans[q[0]]===q[3]);if(S.ans[q[0]]!==q[3])errAdd("q|"+q[0],{a:S.ans[q[0]]});qDraw();return}
  const co=e.target.closest("[data-cfopen]");if(co){st.cfq=co.dataset.cfopen;qDraw();return}
  const db=e.target.closest("[data-doubt]");if(db){errAdd("q|"+db.dataset.doubt,{a:S.ans[db.dataset.doubt],duv:true});qDraw();hDraw();return}
  if(cfClick(e,()=>{st.cfq=null;qDraw()}))return;
- if(e.target.id==="qnext"){st.cfq=null;st.qi=(st.qi+1)%L.length;qDraw()}
+ if(e.target.id==="qstop"){const c=st.qret&&document.getElementById(st.qret);if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event("change",{bubbles:true}))}st.qret=null;st.cfq=null;location.hash="hoje";hDraw();return}if(e.target.id==="qnext"){st.cfq=null;st.qi=(st.qi+1)%L.length;qDraw()}
  if(e.target.id==="qprev"){st.cfq=null;st.qi=(st.qi-1+L.length)%L.length;qDraw()}
 });
 $("qt").onchange=e=>{st.qt=e.target.value;st.qi=0;qDraw()};
@@ -1784,7 +1792,7 @@ $("hbox").addEventListener("change",e=>{
  setTimeout(hDraw,300);
 });
 $("hbox").addEventListener("click",e=>{
- const g=e.target.closest("[data-go]")?.dataset.go;if(!g)return;
+ const g=e.target.closest("[data-go]")?.dataset.go;if(!g)return;{const pv=e.target.closest(".acts")?.previousElementSibling?.querySelector?.("input[id^='t_']");st.qret=pv?pv.id:null}
  const p=g.split(",");
  if(p[0]==="flashcards"){st.fp="hoje";st.ft="all";$("fp").value="hoje";$("ft").value="all";st.fcur=null;location.hash="flashcards"}
  else if(p[0]==="fcarea"){st.fp="all";st.ft=p[1];$("fp").value="all";$("ft").value=p[1];st.fcur=null;location.hash="flashcards"}
